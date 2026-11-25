@@ -265,4 +265,28 @@
     <string name="dialog_news_previous">Versions précédentes</string>
     <string name="dialog_news_version">Version %1$s</string>
 
+    <string name="dialog_library_preview">Aperçu</string>
+    <string name="dialog_preview_title">Aperçu · %1$s</string>
+    <string name="dialog_preview_error">Impossible de lire cette config : %1$s</string>
+    <string name="dialog_preview_empty">elle n\'a aucun scénario</string>
+    <string name="dialog_preview_adb_warning">Cette config lance des commandes ADB sur l\'ordinateur du bridge. Lisez-les, en rouge ci-dessous, avant de la télécharger.</string>
+    <string name="dialog_preview_screen">Faite pour %1$dx%2$d · %3$d événements</string>
+    <string name="dialog_preview_legend">Vert : images des conditions · Tirets bleus : zones de recherche · Orange : clics · Flèches bleues : glissements. Les numéros sont ceux des événements ci-dessous.</string>
+    <string name="dialog_preview_event">%1$d. %2$s</string>
+    <string name="dialog_preview_operator_and">Toutes les conditions doivent être remplies</string>
+    <string name="dialog_preview_operator_or">Une seule des conditions suffit</string>
+    <string name="dialog_preview_stop_after">arrête la config après %1$d fois</string>
+    <string name="dialog_preview_condition_present">%1$s : doit être à l\'écran, %2$s, seuil %3$d %%</string>
+    <string name="dialog_preview_condition_absent">%1$s : ne doit pas être à l\'écran, %2$s, seuil %3$d %%</string>
+    <string name="dialog_preview_where_exact">à sa position exacte</string>
+    <string name="dialog_preview_where_screen">n\'importe où à l\'écran</string>
+    <string name="dialog_preview_where_area">dans la zone [%1$d,%2$d] [%3$d,%4$d]</string>
+    <string name="dialog_preview_click">Clic à %1$d, %2$d (%3$d ms)</string>
+    <string name="dialog_preview_click_condition">Clic sur la condition trouvée (%1$d ms)</string>
+    <string name="dialog_preview_swipe">Glissement %1$d,%2$d → %3$d,%4$d (%5$d ms)</string>
+    <string name="dialog_preview_pause">Pause %1$d ms</string>
+    <string name="dialog_preview_intent">Intent : %1$s</string>
+    <string name="dialog_preview_adb">Commande ADB sur %1$s : %2$s</string>
+    <string name="dialog_preview_adb_bridge">le bridge des réglages</string>
+
 </resources>

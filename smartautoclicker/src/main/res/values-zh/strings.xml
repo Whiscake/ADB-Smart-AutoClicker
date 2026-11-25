@@ -293,4 +293,28 @@
     <string name="dialog_news_previous">以前的版本</string>
     <string name="dialog_news_version">版本 %1$s</string>
 
+    <string name="dialog_library_preview">预览</string>
+    <string name="dialog_preview_title">预览 · %1$s</string>
+    <string name="dialog_preview_error">无法读取此配置：%1$s</string>
+    <string name="dialog_preview_empty">其中没有场景</string>
+    <string name="dialog_preview_adb_warning">此配置会在桥接电脑上运行 ADB 命令。下载前请阅读下方红色的命令。</string>
+    <string name="dialog_preview_screen">适用于 %1$dx%2$d · %3$d 个事件</string>
+    <string name="dialog_preview_legend">绿色：条件图片 · 蓝色虚线：搜索区域 · 橙色：点击 · 蓝色箭头：滑动。数字对应下方的事件。</string>
+    <string name="dialog_preview_event">%1$d. %2$s</string>
+    <string name="dialog_preview_operator_and">必须满足所有条件</string>
+    <string name="dialog_preview_operator_or">满足其中一个条件即可</string>
+    <string name="dialog_preview_stop_after">执行 %1$d 次后停止配置</string>
+    <string name="dialog_preview_condition_present">%1$s：必须在屏幕上，%2$s，阈值 %3$d%%</string>
+    <string name="dialog_preview_condition_absent">%1$s：不能在屏幕上，%2$s，阈值 %3$d%%</string>
+    <string name="dialog_preview_where_exact">在其确切位置</string>
+    <string name="dialog_preview_where_screen">屏幕上的任意位置</string>
+    <string name="dialog_preview_where_area">在区域 [%1$d,%2$d] [%3$d,%4$d] 内</string>
+    <string name="dialog_preview_click">点击 %1$d, %2$d（%3$d 毫秒）</string>
+    <string name="dialog_preview_click_condition">点击找到的条件（%1$d 毫秒）</string>
+    <string name="dialog_preview_swipe">滑动 %1$d,%2$d → %3$d,%4$d（%5$d 毫秒）</string>
+    <string name="dialog_preview_pause">暂停 %1$d 毫秒</string>
+    <string name="dialog_preview_intent">Intent：%1$s</string>
+    <string name="dialog_preview_adb">在 %1$s 上的 ADB 命令：%2$s</string>
+    <string name="dialog_preview_adb_bridge">设置中的桥接</string>
+
 </resources>

@@ -16,6 +16,8 @@
  */
 package com.buzbuz.smartautoclicker.domain
 
+import android.graphics.Point
+
 /** State of a backup import/export. */
 sealed class Backup {
 
@@ -40,3 +42,18 @@ sealed class Backup {
     /** The backup has encountered an error and has stopped. */
     object Error : Backup()
 }
+
+/**
+ * A scenario read from a backup without importing it.
+ *
+ * @param id the identifier of the scenario in the backup. Its condition images are in a folder with this name.
+ * @param name the name of the scenario.
+ * @param screen the size of the screen the scenario was made on.
+ * @param events the events of the scenario, with their conditions and actions.
+ */
+data class BackupPreview(
+    val id: Long,
+    val name: String,
+    val screen: Point,
+    val events: List<Event>,
+)

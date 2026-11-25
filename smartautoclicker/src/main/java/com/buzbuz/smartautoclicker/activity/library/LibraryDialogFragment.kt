@@ -214,6 +214,10 @@ class LibraryDialogFragment : DialogFragment() {
             .setCustomTitle(title.root)
             .setView(info.root)
             .setPositiveButton(R.string.dialog_library_download) { _, _ -> viewModel.download(config) }
+            .setNeutralButton(R.string.dialog_library_preview) { _, _ ->
+                LibraryPreviewDialogFragment.newInstance(config)
+                    .show(childFragmentManager, LibraryPreviewDialogFragment.FRAGMENT_TAG_LIBRARY_PREVIEW)
+            }
             .setNegativeButton(R.string.dialog_library_close, null)
             .show()
     }

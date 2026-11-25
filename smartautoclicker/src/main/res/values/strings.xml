@@ -307,4 +307,28 @@
     <string name="dialog_news_previous">Previous versions</string>
     <string name="dialog_news_version">Version %1$s</string>
 
+    <string name="dialog_library_preview">Preview</string>
+    <string name="dialog_preview_title">Preview · %1$s</string>
+    <string name="dialog_preview_error">Can\'t read this config: %1$s</string>
+    <string name="dialog_preview_empty">it has no scenario</string>
+    <string name="dialog_preview_adb_warning">This config runs ADB commands on the computer of the bridge. Read them, in red below, before downloading it.</string>
+    <string name="dialog_preview_screen">Made for %1$dx%2$d · %3$d events</string>
+    <string name="dialog_preview_legend">Green: condition images · Blue dashes: search areas · Orange: clicks · Blue arrows: swipes. The numbers are the events below.</string>
+    <string name="dialog_preview_event">%1$d. %2$s</string>
+    <string name="dialog_preview_operator_and">All the conditions must be fulfilled</string>
+    <string name="dialog_preview_operator_or">One of the conditions is enough</string>
+    <string name="dialog_preview_stop_after">stops the config after %1$d times</string>
+    <string name="dialog_preview_condition_present">%1$s: must be on screen, %2$s, threshold %3$d%%</string>
+    <string name="dialog_preview_condition_absent">%1$s: must not be on screen, %2$s, threshold %3$d%%</string>
+    <string name="dialog_preview_where_exact">at its exact position</string>
+    <string name="dialog_preview_where_screen">anywhere on screen</string>
+    <string name="dialog_preview_where_area">in the area [%1$d,%2$d] [%3$d,%4$d]</string>
+    <string name="dialog_preview_click">Click at %1$d, %2$d (%3$d ms)</string>
+    <string name="dialog_preview_click_condition">Click on the condition found (%1$d ms)</string>
+    <string name="dialog_preview_swipe">Swipe %1$d,%2$d → %3$d,%4$d (%5$d ms)</string>
+    <string name="dialog_preview_pause">Pause %1$d ms</string>
+    <string name="dialog_preview_intent">Intent: %1$s</string>
+    <string name="dialog_preview_adb">ADB command on %1$s: %2$s</string>
+    <string name="dialog_preview_adb_bridge">the bridge of Settings</string>
+
 </resources>

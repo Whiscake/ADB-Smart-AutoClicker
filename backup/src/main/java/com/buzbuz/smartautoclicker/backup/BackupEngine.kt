@@ -22,6 +22,8 @@ import android.net.Uri
 
 import com.buzbuz.smartautoclicker.database.room.entity.CompleteScenario
 
+import java.io.File
+
 /** Handles the import/export of backup files. */
 interface BackupEngine {
 
@@ -64,6 +66,16 @@ interface BackupEngine {
     suspend fun loadBackup(zipFileUri: Uri, screenSize: Point, progress: BackupProgress)
 
     /**
+     * Read the scenarios of a backup without importing them.
+     *
+     * @param zipFile the backup archive.
+     * @param imagesDir the folder receiving the condition images, as imagesDir/scenarioId/conditionPath.
+     *
+     * @return the scenarios of the backup, with the screen size they were made on.
+     */
+    suspend fun readBackup(zipFile: File, imagesDir: File): List<BackupContent>
+
+    /**
      * Notifies for a backup progress and state.
      *
      * @param onProgressChanged called for each scenario processed.
@@ -78,3 +90,16 @@ interface BackupEngine {
         val onVerification: (suspend () -> Unit)? = null,
     )
 }
+
+/**
+ * A scenario read from a backup, not imported.
+ *
+ * @param screenWidth the width of the screen the scenario was made on.
+ * @param screenHeight the height of the screen the scenario was made on.
+ * @param scenario the scenario with its events, as written in the backup.
+ */
+data class BackupContent(
+    val screenWidth: Int,
+    val screenHeight: Int,
+    val scenario: CompleteScenario,
+)

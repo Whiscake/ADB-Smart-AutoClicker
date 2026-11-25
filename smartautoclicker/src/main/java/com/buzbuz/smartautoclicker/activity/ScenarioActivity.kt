@@ -22,6 +22,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 
 import com.buzbuz.smartautoclicker.R
+import com.buzbuz.smartautoclicker.activity.library.LibraryPreviewDialogFragment
 
 /**
  * Entry point activity for the application.
@@ -40,5 +41,6 @@ class ScenarioActivity : AppCompatActivity() {
 
         supportActionBar?.title = resources.getString(R.string.activity_scenario_title)
         scenarioViewModel.stopScenario()
+        if (savedInstanceState == null) LibraryPreviewDialogFragment.clearPreviews(this)
     }
 }

@@ -27,6 +27,8 @@ import com.buzbuz.smartautoclicker.database.room.ClickDatabase
 
 import kotlinx.coroutines.flow.Flow
 
+import java.io.File
+
 /**
  * Repository storing the information about the scenarios and their events.
  * Provide the access to the scenario, events, actions and conditions from the database and the conditions bitmap from
@@ -248,4 +250,14 @@ interface Repository {
      * @return a flow on the backup import progress.
      */
     fun restoreScenarioBackup(zipFileUri: Uri, screenSize: Point): Flow<Backup>
+
+    /**
+     * Read the scenarios of a backup without importing them.
+     *
+     * @param zipFile the backup archive.
+     * @param imagesDir the folder receiving the condition images, as imagesDir/scenarioId/conditionPath.
+     *
+     * @return the scenarios of the backup.
+     */
+    suspend fun previewScenarioBackup(zipFile: File, imagesDir: File): List<BackupPreview>
 }

@@ -29,6 +29,8 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
+import java.io.File
+
 /**
  * Repository for the database and bitmap manager.
  * Provide the access to the scenario, events, actions and conditions from the database and the conditions bitmap from
@@ -220,6 +222,16 @@ internal class RepositoryImpl internal constructor(
             )
         }
     }
+
+    override suspend fun previewScenarioBackup(zipFile: File, imagesDir: File): List<BackupPreview> =
+        backupEngine.readBackup(zipFile, imagesDir).map { content ->
+            BackupPreview(
+                id = content.scenario.scenario.id,
+                name = content.scenario.scenario.name,
+                screen = Point(content.screenWidth, content.screenHeight),
+                events = content.scenario.events.map { it.toEvent() },
+            )
+        }
 
     private suspend fun insertRestoredScenarios(completeScenarios: List<CompleteScenario>) {
         completeScenarios.forEach { completeScenario ->

@@ -227,6 +227,25 @@ internal class BackupEngineImpl(
      * @param zipStream the input stream the get the file from.
      * @param zipEntry the entry corresponding to the file.
      */
+    override suspend fun readBackup(zipFile: File, imagesDir: File): List<BackupContent> = withContext(Dispatchers.IO) {
+        val contents = mutableListOf<BackupContent>()
+        ZipInputStream(zipFile.inputStream()).use { zipStream ->
+            generateSequence { zipStream.nextEntry }.forEach { zipEntry ->
+                when {
+                    zipEntry.name.endsWith(FILE_EXTENSION_JSON) -> scenarioSerializer.deserialize(zipStream)?.let { backup ->
+                        contents.add(BackupContent(backup.screenWidth, backup.screenHeight, backup.scenario))
+                    }
+                    zipEntry.name.matches(conditionUnzipMatchRegex) -> File(imagesDir, zipEntry.name).apply {
+                        if (!canonicalPath.startsWith(imagesDir.canonicalPath + File.separator)) return@apply
+                        parentFile?.mkdirs()
+                        outputStream().use { zipStream.copyTo(it) }
+                    }
+                }
+            }
+        }
+        contents
+    }
+
     private fun extractConditionFromZip(
         zipStream: ZipInputStream,
         zipEntry: ZipEntry,

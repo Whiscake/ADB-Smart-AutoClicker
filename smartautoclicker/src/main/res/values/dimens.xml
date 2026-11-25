@@ -69,5 +69,9 @@
 
     <dimen name="level_badge_radius">8dp</dimen>
     <dimen name="level_badge_padding">6dp</dimen>
+    <dimen name="preview_map_height">260dp</dimen>
+    <dimen name="preview_condition_max_width">96dp</dimen>
+    <dimen name="preview_condition_max_height">64dp</dimen>
+    <dimen name="text_size_preview_small">13sp</dimen>
 
 </resources>
