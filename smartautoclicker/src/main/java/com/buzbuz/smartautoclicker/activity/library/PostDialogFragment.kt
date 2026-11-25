@@ -63,14 +63,14 @@ class PostDialogFragment : DialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val context = requireContext()
-        creator = context.creator() ?: return AlertDialog.Builder(context)
+        creator = context.activeCreator() ?: return AlertDialog.Builder(context)
             .setMessage(R.string.dialog_post_no_code)
             .setPositiveButton(android.R.string.ok, null)
             .create()
         val arguments = requireArguments()
         binding = DialogPostBinding.inflate(layoutInflater)
         binding.author.text = getString(R.string.dialog_post_author, creator.name)
-        binding.screen.text = getString(R.string.dialog_post_screen, screen())
+        binding.editScreen.setText(screen())
         LibraryTags.names.forEach { tag ->
             binding.tags.addView(CheckBox(context).apply {
                 text = LibraryTags.format(listOf(tag))
@@ -146,6 +146,11 @@ class PostDialogFragment : DialogFragment() {
             binding.editName.error = getString(R.string.dialog_post_file_taken, "$stem.zip")
             return
         }
+        val screen = parseScreen(binding.editScreen.text.toString())
+        if (screen == null) {
+            binding.editScreen.error = getString(R.string.dialog_post_screen_invalid)
+            return
+        }
         val tags = ((0 until binding.tags.childCount).map { binding.tags.getChildAt(it) as CheckBox }
             .filter { it.isChecked }.map { it.tag as String } +
             binding.editOtherTags.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() })
@@ -162,7 +167,7 @@ class PostDialogFragment : DialogFragment() {
                     .first { it is Backup.Completed || it is Backup.Error }
                 if (backup !is Backup.Completed || !zip.exists()) throw IllegalStateException(getString(R.string.dialog_post_zip_error))
 
-                creator.send(LibraryPost(stem, zip, name, binding.editDescription.text.toString().trim(), tags, screen()))
+                creator.send(LibraryPost(stem, zip, name, binding.editDescription.text.toString().trim(), tags, screen))
                 Toast.makeText(requireContext(), getString(R.string.dialog_post_sent, name), Toast.LENGTH_LONG).show()
                 dismiss()
             } catch (ex: Exception) {
@@ -184,6 +189,13 @@ class PostDialogFragment : DialogFragment() {
         binding.status.visibility = View.VISIBLE
         binding.status.text = text
         binding.status.setTextColor(ContextCompat.getColor(requireContext(), color))
+    }
+
+    /** @return the resolution written like 900x1600 or 1600 x 900, upright, or null when it isn't one. */
+    private fun parseScreen(text: String): String? {
+        val (width, height) = SCREEN.matchEntire(text.trim())?.destructured ?: return null
+        val sides = listOf(width.toInt(), height.toInt()).sorted()
+        return if (sides.first() > 0) "${sides[0]}x${sides[1]}" else null
     }
 
     /** @return the resolution of the config, like 900x1600: the one set on it, or this device screen. */
@@ -215,3 +227,4 @@ private const val ARG_NAME = "name"
 private const val ARG_WIDTH = "width"
 private const val ARG_HEIGHT = "height"
 private const val POST_FOLDER = "post"
+private val SCREEN = Regex("""(\d{2,5})\s*[xX×*]\s*(\d{2,5})""")

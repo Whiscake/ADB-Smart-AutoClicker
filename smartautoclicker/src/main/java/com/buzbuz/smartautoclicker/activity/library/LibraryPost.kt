@@ -71,36 +71,56 @@ suspend fun Creator.send(post: LibraryPost): String = withContext(Dispatchers.IO
         .put("tags", JSONArray(post.tags))
         .put("screen", post.screen)
         .toString(2) + "\n").toByteArray(Charsets.UTF_8)
+    push(ACTION_POST, file, "Post ${post.name} by $name", mapOf(
+        "configs/$file" to zipBytes,
+        "configs/${post.stem}.info.json" to info,
+    ))
+}
+
+/**
+ * Ask the library to remove a config posted by this creator, with a signed submission file on its own submit/ branch.
+ *
+ * @param stem the file name of the config, without extension.
+ * @return the branch the request was pushed to.
+ */
+suspend fun Creator.remove(stem: String): String = withContext(Dispatchers.IO) {
+    push(ACTION_REMOVE, "$stem.zip", "Remove $stem by $name", emptyMap())
+}
+
+/**
+ * Push the [files] and a signed submission file for an [action] on a [file], in one commit on a new submit/ branch
+ * made from main.
+ */
+private fun Creator.push(action: String, file: String, message: String, files: Map<String, ByteArray>): String {
     val time = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         .apply { timeZone = TimeZone.getTimeZone("UTC") }
         .format(Date())
-    val zipSha = sha256(zipBytes)
-    val infoSha = sha256(info)
+    val zipSha = files["configs/$file"]?.let(::sha256).orEmpty()
+    val infoSha = files.entries.firstOrNull { it.key.endsWith(INFO_SUFFIX) }?.value?.let(::sha256).orEmpty()
     val submission = (JSONObject()
+        .put("action", action)
         .put("author", name)
         .put("file", file)
         .put("zip_sha256", zipSha)
         .put("info_sha256", infoSha)
         .put("time", time)
-        .put("signature", sign(listOf(name, file, zipSha, infoSha, time).joinToString("\n")))
+        .put("signature", sign(listOf(action, name, file, zipSha, infoSha, time).joinToString("\n")))
         .toString(2) + "\n").toByteArray(Charsets.UTF_8)
 
     val main = github("GET", "git/ref/heads/main").getJSONObject("object").getString("sha")
     val baseTree = github("GET", "git/commits/$main").getJSONObject("tree").getString("sha")
     val tree = JSONArray()
-        .put(treeEntry("configs/$file", blob(zipBytes)))
-        .put(treeEntry("configs/${post.stem}.info.json", blob(info)))
-        .put(treeEntry(SUBMISSION_FILE, blob(submission)))
+    (files + (SUBMISSION_FILE to submission)).forEach { (path, content) -> tree.put(treeEntry(path, blob(content))) }
     val treeSha = github("POST", "git/trees", JSONObject().put("base_tree", baseTree).put("tree", tree)).getString("sha")
     val commit = github("POST", "git/commits", JSONObject()
-        .put("message", "Post ${post.name} by $name")
+        .put("message", message)
         .put("tree", treeSha)
         .put("parents", JSONArray().put(main))
     ).getString("sha")
 
     val branch = "submit/${branchName(name)}/${time.replace(Regex("[^0-9]"), "")}"
     github("POST", "git/refs", JSONObject().put("ref", "refs/heads/$branch").put("sha", commit))
-    branch
+    return branch
 }
 
 /** @return the config file name for a [name]: letters, digits, spaces and - _ ( ) only. */
@@ -161,5 +181,8 @@ private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 private const val LIBRARY_REPOSITORY = "barone138/ykwp-clicker-library"
 private const val GITHUB_API = "https://api.github.com"
 private const val SUBMISSION_FILE = "submission.json"
+private const val INFO_SUFFIX = ".info.json"
+private const val ACTION_POST = "post"
+private const val ACTION_REMOVE = "remove"
 private const val HMAC = "HmacSHA256"
 private const val TIMEOUT_MS = 30_000

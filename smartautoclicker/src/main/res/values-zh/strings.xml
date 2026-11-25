@@ -315,7 +315,7 @@
 
     <string name="dialog_settings_creator_title">创作者</string>
     <string name="dialog_settings_creator_hint">创作者代码</string>
-    <string name="dialog_settings_creator_none">填写创作者代码后，配置旁会出现发布按钮，可将其发送到配置库。</string>
+    <string name="dialog_settings_creator_none">填写创作者代码后，可通过配置的铅笔按钮将其发布到配置库。</string>
     <string name="dialog_settings_creator_valid">创作者：%1$s</string>
     <string name="dialog_settings_creator_invalid">这不是创作者代码</string>
     <string name="dialog_post_title">发布到配置库</string>
@@ -328,7 +328,7 @@
     <string name="dialog_post_file_new">新配置：%1$s</string>
     <string name="dialog_post_file_update">更新你的配置 %1$s</string>
     <string name="dialog_post_file_taken">%1$s 属于其他创作者，请换一个名称</string>
-    <string name="dialog_post_screen">分辨率：%1$s</string>
+    <string name="dialog_post_screen">分辨率</string>
     <string name="dialog_post_sending">正在发送…</string>
     <string name="dialog_post_sent">%1$s 已发送，几分钟后会出现在配置库中</string>
     <string name="dialog_post_error">发送失败：%1$s</string>
@@ -342,5 +342,19 @@
 
     <string name="dialog_preview_show_map">%1$s 在屏幕上显示</string>
     <string name="dialog_preview_hide_map">%1$s 隐藏屏幕</string>
+
+    <string name="menu_creator_item_title">创作者</string>
+    <string name="dialog_creator_title">创作者 · %1$s</string>
+    <string name="dialog_creator_post">发布配置</string>
+    <string name="dialog_creator_choose">要发布的配置</string>
+    <string name="dialog_creator_my_posts">我在配置库中的配置</string>
+    <string name="dialog_creator_no_posts">暂无。发布后几分钟会显示在这里。</string>
+    <string name="dialog_creator_error">无法读取配置库：%1$s</string>
+    <string name="dialog_creator_remove">移除</string>
+    <string name="dialog_creator_remove_message">要从配置库移除 %1$s 吗？几分钟后所有人都将看不到它。</string>
+    <string name="dialog_creator_removing">已发送移除请求，几分钟后消失</string>
+    <string name="dialog_settings_creator_mode">创作者模式：发布和创作者页面</string>
+    <string name="dialog_post_screen_hint">例如 900x1600</string>
+    <string name="dialog_post_screen_invalid">请写成 900x1600 的格式</string>
 
 </resources>

@@ -39,7 +39,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat.getSystemService
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -54,7 +53,11 @@ import com.buzbuz.smartautoclicker.activity.backup.BackupDialogFragment.Companio
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment.Companion.FRAGMENT_TAG_LIBRARY_DIALOG
 import com.buzbuz.smartautoclicker.activity.library.PostDialogFragment
+import com.buzbuz.smartautoclicker.activity.library.CreatorDialogFragment
+import com.buzbuz.smartautoclicker.activity.library.activeCreator
 import com.buzbuz.smartautoclicker.activity.library.creator
+import com.buzbuz.smartautoclicker.activity.library.isCreatorModeOn
+import com.buzbuz.smartautoclicker.activity.library.setCreatorModeOn
 import com.buzbuz.smartautoclicker.activity.library.creatorCode
 import com.buzbuz.smartautoclicker.activity.library.parseCreatorCode
 import com.buzbuz.smartautoclicker.activity.library.setCreatorCode
@@ -109,6 +112,8 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
     private lateinit var scenariosAdapter: ScenarioAdapter
     /** The action menu for this fragment. */
     private lateinit var menu: Menu
+    /** The last state of the menu, applied again when the creator mode changes. */
+    private var lastMenuState: MenuUiState? = null
     /** The result launcher for the projection permission dialog. */
     private lateinit var projectionActivityResult: ActivityResultLauncher<Intent>
 
@@ -131,7 +136,6 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             startScenarioListener = ::onStartClicked,
             editClickListener = ::onRenameClicked,
             exportClickListener = ::onExportClicked,
-            postClickListener = ::onPostClicked,
         )
 
         projectionActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -197,7 +201,6 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
             adapter = scenariosAdapter
         }
-        scenariosAdapter.canPost = requireContext().creator() != null
 
         listBinding.empty.setText(R.string.no_scenarios)
         viewBinding.add.setOnClickListener { onCreateClicked() }
@@ -261,6 +264,8 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             R.id.action_search -> scenarioViewModel.setMenuState(MenuState.SEARCH)
             R.id.action_select_all -> scenarioViewModel.toggleAllScenarioSelectionForBackup()
             R.id.action_settings -> showSettingsDialog()
+            R.id.action_creator -> CreatorDialogFragment()
+                .show(childFragmentManager, CreatorDialogFragment.FRAGMENT_TAG_CREATOR_DIALOG)
             R.id.action_delete ->
                 if (scenarioViewModel.menuState.value == MenuState.DELETE) {
                     onDeleteSelectedClicked()
@@ -278,7 +283,10 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
      * @param menuState the new ui state for the menu.
      */
     private fun updateMenu(menuState: MenuUiState) {
+        lastMenuState = menuState
         menu.apply {
+            findItem(R.id.action_creator).isVisible =
+                menuState.importBackupVisibility && requireContext().activeCreator() != null
             findItem(R.id.action_search).isVisible = menuState.searchVisibility
             findItem(R.id.action_import).isVisible = menuState.importBackupVisibility
             findItem(R.id.action_news).isVisible = menuState.importBackupVisibility
@@ -388,14 +396,23 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
         binding.checkNotifications.isChecked = context.areNotificationsEnabled()
         binding.editCreatorCode.setText(context.creatorCode())
         binding.editCreatorCode.hideSecret(binding.btnCreatorCodeEye)
-        binding.editCreatorCode.doAfterTextChanged { code ->
-            binding.textCreator.text = creatorStatus(code.toString())
-        }
-        binding.textCreator.text = creatorStatus(context.creatorCode())
-        showDialog(AlertDialog.Builder(context)
+        binding.textCreator.text = context.creator()?.let { getString(R.string.dialog_settings_creator_valid, it.name) }
+            ?: getString(R.string.dialog_settings_creator_none)
+        binding.checkCreatorMode.isChecked = context.isCreatorModeOn()
+        val dialog = AlertDialog.Builder(context)
             .setCustomTitle(R.layout.view_dialog_title, R.string.dialog_settings_title)
             .setView(binding.root)
-            .setPositiveButton(android.R.string.ok) { _: DialogInterface, _: Int ->
+            .setPositiveButton(android.R.string.ok, null)
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val code = binding.editCreatorCode.text.toString()
+                if (code.isNotBlank() && parseCreatorCode(code) == null) {
+                    binding.editCreatorCode.error = getString(R.string.dialog_settings_creator_invalid)
+                    binding.editCreatorCode.requestFocus()
+                    return@setOnClickListener
+                }
                 context.setAdbEnabled(binding.checkAdbEnabled.isChecked)
                 context.setBridge(
                     Bridge(
@@ -407,19 +424,14 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
                 context.setMenuCompact(binding.groupMenuMode.checkedRadioButtonId == R.id.radio_menu_compact)
                 context.setMenuScale(MENU_SCALE_MIN + binding.seekbarMenuScale.progress * MENU_SCALE_STEP)
                 RemoteStatus.setNotificationsEnabled(context, binding.checkNotifications.isChecked)
-                context.setCreatorCode(binding.editCreatorCode.text.toString())
-                scenariosAdapter.canPost = context.creator() != null
+                context.setCreatorCode(code)
+                context.setCreatorModeOn(binding.checkCreatorMode.isChecked)
+                lastMenuState?.let(::updateMenu)
                 if (binding.checkNotifications.isChecked) checkRemote()
+                dialog.dismiss()
             }
-            .setNegativeButton(android.R.string.cancel, null)
-            .create())
-    }
-
-    /** @return what the settings tell about a creator code: the creator it belongs to, or that it is not valid. */
-    private fun creatorStatus(code: String): String = when {
-        code.isBlank() -> getString(R.string.dialog_settings_creator_none)
-        else -> parseCreatorCode(code)?.let { getString(R.string.dialog_settings_creator_valid, it.name) }
-            ?: getString(R.string.dialog_settings_creator_invalid)
+        }
+        showDialog(dialog)
     }
 
     private fun showMediaProjectionWarning() {
@@ -515,6 +527,13 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             dialogViewBinding.editName.apply {
                 setText(scenario.name)
                 setSelection(0, scenario.name.length)
+            }
+        }
+        dialogViewBinding.btnPost.apply {
+            visibility = if (requireContext().activeCreator() != null) View.VISIBLE else View.GONE
+            setOnClickListener {
+                dialog.dismiss()
+                onPostClicked(scenario)
             }
         }
         showDialog(dialog)

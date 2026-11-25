@@ -329,7 +329,7 @@
 
     <string name="dialog_settings_creator_title">Creator</string>
     <string name="dialog_settings_creator_hint">Creator code</string>
-    <string name="dialog_settings_creator_none">With a creator code, the configs get a Post button to send them to the library.</string>
+    <string name="dialog_settings_creator_none">With a creator code, the pencil of a config can post it to the library.</string>
     <string name="dialog_settings_creator_valid">Creator: %1$s</string>
     <string name="dialog_settings_creator_invalid">This is not a creator code</string>
     <string name="dialog_post_title">Post to the library</string>
@@ -342,7 +342,7 @@
     <string name="dialog_post_file_new">New config: %1$s</string>
     <string name="dialog_post_file_update">Updates your config %1$s</string>
     <string name="dialog_post_file_taken">%1$s belongs to another creator, choose another name</string>
-    <string name="dialog_post_screen">Resolution: %1$s</string>
+    <string name="dialog_post_screen">Resolution</string>
     <string name="dialog_post_sending">Sending…</string>
     <string name="dialog_post_sent">%1$s is sent: it will be in the library in a few minutes</string>
     <string name="dialog_post_error">Not sent: %1$s</string>
@@ -356,5 +356,19 @@
 
     <string name="dialog_preview_show_map">%1$s Show on the screen</string>
     <string name="dialog_preview_hide_map">%1$s Hide the screen</string>
+
+    <string name="menu_creator_item_title">Creator</string>
+    <string name="dialog_creator_title">Creator · %1$s</string>
+    <string name="dialog_creator_post">Post a config</string>
+    <string name="dialog_creator_choose">Config to post</string>
+    <string name="dialog_creator_my_posts">My configs in the library</string>
+    <string name="dialog_creator_no_posts">None yet. A post shows here a few minutes after it is sent.</string>
+    <string name="dialog_creator_error">Can\'t read the library: %1$s</string>
+    <string name="dialog_creator_remove">Remove</string>
+    <string name="dialog_creator_remove_message">Remove %1$s from the library? Everyone stops seeing it a few minutes later.</string>
+    <string name="dialog_creator_removing">Removal sent, gone in a few minutes</string>
+    <string name="dialog_settings_creator_mode">Creator mode: Post and the Creator page</string>
+    <string name="dialog_post_screen_hint">Like 900x1600</string>
+    <string name="dialog_post_screen_invalid">Write it like 900x1600</string>
 
 </resources>

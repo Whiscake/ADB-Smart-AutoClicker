@@ -15,10 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; If not, see <http://www.gnu.org/licenses/>.
 -->
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/dialog_width"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <EditText
         android:id="@+id/edit_name"
@@ -37,4 +39,17 @@
 
     </EditText>
 
-</FrameLayout>
+    <Button
+        android:id="@+id/btn_post"
+        style="@style/Widget.AppCompat.Button.Colored"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_horizontal_default"
+        android:layout_marginEnd="@dimen/margin_horizontal_default"
+        android:drawableStart="@drawable/ic_post"
+        android:drawableTint="@color/textTitle"
+        android:text="@string/dialog_post_title"
+        android:visibility="gone"
+        tools:visibility="visible"/>
+
+</LinearLayout>

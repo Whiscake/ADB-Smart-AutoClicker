@@ -61,28 +61,10 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@id/details"
-        app:layout_constraintEnd_toStartOf="@id/btn_post"
+        app:layout_constraintEnd_toStartOf="@id/btn_rename"
         android:paddingStart="@dimen/margin_horizontal_mini"
         android:paddingEnd="@dimen/margin_horizontal_mini"
         android:visibility="gone"/>
-
-    <ImageButton
-        android:id="@+id/btn_post"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_marginStart="@dimen/margin_horizontal_default"
-        android:paddingStart="@dimen/margin_horizontal_mini"
-        android:paddingEnd="@dimen/margin_horizontal_mini"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btn_export"
-        app:layout_constraintEnd_toStartOf="@id/btn_rename"
-        android:scaleType="center"
-        android:src="@drawable/ic_post"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/dialog_post_title"
-        android:visibility="gone"
-        tools:visibility="visible"/>
 
     <ImageButton
         android:id="@+id/btn_rename"
@@ -96,7 +78,7 @@
         android:paddingEnd="@dimen/margin_horizontal_mini"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btn_post"
+        app:layout_constraintStart_toEndOf="@id/btn_export"
         app:layout_constraintEnd_toEndOf="parent"
         android:scaleType="center"
         android:src="@drawable/ic_rename"

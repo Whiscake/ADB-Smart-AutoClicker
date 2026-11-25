@@ -78,9 +78,11 @@ Android refuses the update, export your configs, uninstall it, install this one 
   and actions. ADB actions are shown in red with their command, so you
   can see what a config would run on your computer before downloading it. Nothing is imported, and the files of the
   preview are deleted when it closes.
-- **Post (creators)**: with a creator code in **Settings → Creator**, each config of the list has a **Post** button
-  that sends it to the library, online for everyone a few minutes later. The author comes from the code, and posting
-  again with the same name updates one's own config. See the library README for how codes are made.
+- **Post (creators)**: with a creator code in **Settings → Creator**, the pencil of a config has a **Post** button
+  that sends it to the library, online for everyone a few minutes later, with the resolution you choose. The author
+  comes from the code, and posting again with the same name updates one's own config. The **Creator** page (⋮ menu)
+  posts a config too and lists one's configs in the library, each with a button to remove it. The creator mode can be
+  turned off in the settings without removing the code. See the library README for how codes are made.
 - **Compact floating menu** (Settings): only the pause button stays while a config runs, dragged to move the menu; the
   whole menu comes back on pause. The size of the menu buttons goes from 50% to 150%.
 - **News by version**: the news page shows what is new in this version first, and the older versions below.

@@ -34,22 +34,12 @@ import com.buzbuz.smartautoclicker.databinding.ItemScenarioBinding
  * @param startScenarioListener listener upon the click on a scenario, outside of the export and delete selection.
  * @param editClickListener listener upon the rename button of a scenario.
  * @param exportClickListener listener upon the export button of a scenario.
- * @param postClickListener listener upon the post button of a scenario, shown to creators only.
  */
 class ScenarioAdapter(
     private val startScenarioListener: ((Scenario) -> Unit),
     private val editClickListener: ((Scenario) -> Unit),
     private val exportClickListener: ((Scenario) -> Unit),
-    private val postClickListener: ((Scenario) -> Unit),
 ) : ListAdapter<ScenarioItem, ScenarioViewHolder>(ScenarioDiffUtilCallback) {
-
-    /** True when a creator code is set in the settings: the configs can be posted to the library. */
-    var canPost: Boolean = false
-        set(value) {
-            if (field == value) return
-            field = value
-            notifyItemRangeChanged(0, itemCount)
-        }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ScenarioViewHolder =
         ScenarioViewHolder(
@@ -57,11 +47,10 @@ class ScenarioAdapter(
             startScenarioListener,
             editClickListener,
             exportClickListener,
-            postClickListener,
         )
 
     override fun onBindViewHolder(holder: ScenarioViewHolder, position: Int) {
-        holder.onBind(getItem(position), canPost)
+        holder.onBind(getItem(position))
     }
 }
 
@@ -79,10 +68,9 @@ class ScenarioViewHolder(
     private val startScenarioListener: ((Scenario) -> Unit),
     private val editClickListener: ((Scenario) -> Unit),
     private val exportClickListener: ((Scenario) -> Unit),
-    private val postClickListener: ((Scenario) -> Unit),
 ) : RecyclerView.ViewHolder(viewBinding.root) {
 
-    fun onBind(scenarioItem: ScenarioItem, canPost: Boolean) = viewBinding.apply {
+    fun onBind(scenarioItem: ScenarioItem) = viewBinding.apply {
         name.text = scenarioItem.scenario.name
         val context = itemView.context
         val scenario = scenarioItem.scenario
@@ -97,7 +85,6 @@ class ScenarioViewHolder(
             events
         }
 
-        btnPost.visibility = if (canPost && !scenarioItem.exportMode) View.VISIBLE else View.GONE
         if (scenarioItem.exportMode) {
             btnRename.visibility = View.GONE
             btnExport.apply {
@@ -115,6 +102,5 @@ class ScenarioViewHolder(
         }
         btnRename.setOnClickListener { editClickListener(scenarioItem.scenario) }
         btnExport.setOnClickListener { exportClickListener(scenarioItem.scenario) }
-        btnPost.setOnClickListener { postClickListener(scenarioItem.scenario) }
     }
 }

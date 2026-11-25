@@ -87,11 +87,20 @@
             android:importantForAutofill="no"/>
 
         <TextView
-            android:id="@+id/screen"
-            style="@style/LibraryInfoValue"
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/margin_vertical_small"
-            tools:text="@string/dialog_post_screen"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_vertical_default"
+            android:text="@string/dialog_post_screen"
+            android:labelFor="@+id/edit_screen"
+            style="@style/HeaderTitle"/>
+
+        <EditText
+            android:id="@id/edit_screen"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/item_height"
+            android:hint="@string/dialog_post_screen_hint"
+            android:inputType="text|textNoSuggestions"
+            android:importantForAutofill="no"/>
 
         <TextView
             android:id="@+id/status"

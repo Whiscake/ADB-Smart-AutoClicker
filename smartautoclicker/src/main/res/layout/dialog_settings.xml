@@ -168,6 +168,12 @@
             android:text="@string/dialog_settings_creator_none" />
 
         <CheckBox
+            android:id="@+id/check_creator_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_settings_creator_mode" />
+
+        <CheckBox
             android:id="@+id/check_notifications"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

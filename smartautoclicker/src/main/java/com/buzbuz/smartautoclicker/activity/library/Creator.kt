@@ -53,6 +53,15 @@ fun Context.creatorCode(): String = prefs().getString(PREF_CODE, null).orEmpty()
 /** @return the creator of the code saved in the settings, or null when there is no valid one. */
 fun Context.creator(): Creator? = parseCreatorCode(creatorCode())
 
+/** @return the creator of the settings while the creator mode is on, null otherwise. */
+fun Context.activeCreator(): Creator? = if (isCreatorModeOn()) creator() else null
+
+/** @return true when the creator mode is on: the Post button and My posts are shown for a valid code. */
+fun Context.isCreatorModeOn(): Boolean = prefs().getBoolean(PREF_MODE, true)
+
+/** Turn the creator mode on or off, keeping the creator code. */
+fun Context.setCreatorModeOn(on: Boolean) = prefs().edit().putBoolean(PREF_MODE, on).apply()
+
 /** Save the creator code of the settings; an empty code removes it. */
 fun Context.setCreatorCode(code: String) = prefs().edit().apply {
     val trimmed = code.trim()
@@ -68,3 +77,4 @@ private const val KEY_KEY = "k"
 private const val KEY_TOKEN = "t"
 private const val PREFERENCES_NAME = "Creator"
 private const val PREF_CODE = "Code"
+private const val PREF_MODE = "Mode"

@@ -287,7 +287,7 @@
 
     <string name="dialog_settings_creator_title">Créateur</string>
     <string name="dialog_settings_creator_hint">Code créateur</string>
-    <string name="dialog_settings_creator_none">Avec un code créateur, les configs ont un bouton Post pour les envoyer dans la bibliothèque.</string>
+    <string name="dialog_settings_creator_none">Avec un code créateur, le crayon d\'une config permet de la publier dans la bibliothèque.</string>
     <string name="dialog_settings_creator_valid">Créateur : %1$s</string>
     <string name="dialog_settings_creator_invalid">Ce n\'est pas un code créateur</string>
     <string name="dialog_post_title">Publier dans la bibliothèque</string>
@@ -300,7 +300,7 @@
     <string name="dialog_post_file_new">Nouvelle config : %1$s</string>
     <string name="dialog_post_file_update">Met à jour votre config %1$s</string>
     <string name="dialog_post_file_taken">%1$s appartient à un autre créateur, choisissez un autre nom</string>
-    <string name="dialog_post_screen">Résolution : %1$s</string>
+    <string name="dialog_post_screen">Résolution</string>
     <string name="dialog_post_sending">Envoi…</string>
     <string name="dialog_post_sent">%1$s est envoyée : elle sera dans la bibliothèque dans quelques minutes</string>
     <string name="dialog_post_error">Non envoyée : %1$s</string>
@@ -314,5 +314,19 @@
 
     <string name="dialog_preview_show_map">%1$s Voir sur l\'écran</string>
     <string name="dialog_preview_hide_map">%1$s Masquer l\'écran</string>
+
+    <string name="menu_creator_item_title">Créateur</string>
+    <string name="dialog_creator_title">Créateur · %1$s</string>
+    <string name="dialog_creator_post">Publier une config</string>
+    <string name="dialog_creator_choose">Config à publier</string>
+    <string name="dialog_creator_my_posts">Mes configs dans la bibliothèque</string>
+    <string name="dialog_creator_no_posts">Aucune pour l\'instant. Une publication apparaît ici quelques minutes après l\'envoi.</string>
+    <string name="dialog_creator_error">Impossible de lire la bibliothèque : %1$s</string>
+    <string name="dialog_creator_remove">Retirer</string>
+    <string name="dialog_creator_remove_message">Retirer %1$s de la bibliothèque ? Elle disparaît pour tous quelques minutes après.</string>
+    <string name="dialog_creator_removing">Retrait envoyé, disparaît dans quelques minutes</string>
+    <string name="dialog_settings_creator_mode">Mode créateur : Publier et la page Créateur</string>
+    <string name="dialog_post_screen_hint">Par exemple 900x1600</string>
+    <string name="dialog_post_screen_invalid">Écrivez-la comme 900x1600</string>
 
 </resources>

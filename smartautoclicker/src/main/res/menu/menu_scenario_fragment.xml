@@ -51,6 +51,13 @@
         android:title="@string/menu_delete_item_title" />
 
     <item
+        android:id="@+id/action_creator"
+        android:icon="@drawable/ic_post"
+        app:showAsAction="never"
+        android:title="@string/menu_creator_item_title"
+        android:visible="false"/>
+
+    <item
         android:id="@+id/action_news"
         android:icon="@drawable/ic_info"
         app:showAsAction="always"
