@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://github.com/Nain57/SmartAutoClicker/blob/master/smartautoclicker/src/main/ic_smart_auto_clicker-playstore.png?raw=true" height="64">
-  <h3 align="center">Smart AutoClicker</h3>
+  <h3 align="center">SmartAutoclicker+</h3>
   <p align="center">An open-source auto clicker on images for Android<p>
 </p>
 
@@ -10,7 +10,7 @@
 
 The clicker is light: detection pauses when the screen has nothing new, so it uses little processor and battery.
 It only reads the screen to find your images, and only contacts the computer you set as bridge and, for the
-library and the version check, GitHub. The code is open: you can read it, ask an AI assistant to review it, scan the
+library, the version check and the posts of creators, GitHub. The code is open: you can read it, ask an AI assistant to review it, scan the
 APK on [VirusTotal](https://www.virustotal.com), or build it yourself. If you have any doubt, ask the authors, Whiscake
 and barone138, directly on Discord: both are known in the YKWPP community.
 
@@ -18,6 +18,10 @@ and barone138, directly on Discord: both are known in the YKWPP community.
 with the bundled `adb_bridge.py` that means adb commands on your device. Don't post it, and hide it before sharing a
 screenshot (the settings show it as dots until you tap the eye). If you shared it, change it: with ADB-YKWP-Dual,
 delete the `token` in its `settings.json` and restart it; with the bundled bridge, start it with a new `--token`.
+The same goes for a **creator code**: it can write to the library, so keep it to yourself.
+
+**Look before you download.** A config can hold ADB actions, which run commands on the computer of your bridge. The
+Library **Preview** lists them in red: read them before downloading a config from someone you don't know.
 
 ## Introduction
 
@@ -60,9 +64,25 @@ Smart AutoClicker is an Android application allowing to automate repetitive task
 **Download:** [smartautoclicker.apk](https://github.com/barone138/ykwp-clicker-library/releases/latest/download/smartautoclicker.apk) (latest version). If another build of the clicker is already installed and
 Android refuses the update, export your configs, uninstall it, install this one and import them again.
 
-## What this fork adds (1.7.1)
+## What this fork adds (1.8.0)
 
 **New**
+- **Priority levels**: each event has a level from 0 to 5 (event settings, **Priority**). Higher levels are checked
+  first, events of the same level in list order, and a ★ shows the level in the event list. Only one event runs per
+  screen check, so an event with a high level that is always on screen keeps the ones below waiting.
+- **Search in an area**: besides its exact position or the whole screen, a condition can be searched anywhere in an
+  area drawn on the screen (tap the detection type until **Anywhere in an area**, then the area row). It is faster
+  than the whole screen, and a click on the condition goes where it was found.
+- **Library preview**: the info page of a config has a **Preview** with its events, condition images, actions and a
+  map of the screen with where it searches, clicks and swipes. ADB actions are shown in red with their command, so you
+  can see what a config would run on your computer before downloading it. Nothing is imported, and the files of the
+  preview are deleted when it closes.
+- **Post (creators)**: with a creator code in **Settings → Creator**, each config of the list has a **Post** button
+  that sends it to the library, online for everyone a few minutes later. The author comes from the code, and posting
+  again with the same name updates one's own config. See the library README for how codes are made.
+- **Compact floating menu** (Settings): only the pause button stays while a config runs, dragged to move the menu; the
+  whole menu comes back on pause. The size of the menu buttons goes from 70% to 150%.
+- **News by version**: the news page shows what is new in this version first, and the older versions below.
 - **Library** (button next to the settings): ready-made configs listed in
   [ykwp-clicker-library](https://github.com/barone138/ykwp-clicker-library), with an info page (author, resolution,
   events, tags, description), colored tags, a search and filters by resolution, author and tags. A downloaded config
@@ -71,9 +91,9 @@ Android refuses the update, export your configs, uninstall it, install this one 
   opened it. The library is updated online, with no new APK.
 - **News and tutorial** (the **i** button): what changed in this version, and a tour of the buttons of the config list.
   A red **!** on it means a new version of the clicker is out, with a Download button.
-- **Settings** (gear): the bridge address, port and token used by every ADB action whose fields are left empty, a
-  switch to turn ADB actions off, the library address and a switch for the notices above. The token is hidden behind
-  dots; the eye shows it.
+- **Settings** (gear): the bridge address, port and token used by every ADB action whose fields are left empty, shown
+  while ADB actions are on, a switch to turn ADB actions off, the floating menu, the creator code and a switch for the
+  notices above. The token and the creator code are hidden behind dots; the eye shows them.
 - **Config list**: each config shows the resolution it was made for (set it from the pencil, **Resolution**); several
   configs can be exported or deleted at once.
 - **Floating menu**: play and stop act on the first touch.
