@@ -366,8 +366,6 @@
     <string name="dialog_creator_remove_message">Remove %1$s from the library? Everyone stops seeing it a few minutes later.</string>
     <string name="dialog_creator_removing">Removal sent, gone in a few minutes</string>
     <string name="dialog_settings_creator_mode">Creator mode: Post and the Creator page</string>
-    <string name="dialog_post_screen_hint">Like 900x1600</string>
-    <string name="dialog_post_screen_invalid">Write it like 900x1600</string>
 
     <string name="tutorial_creator_title">Creator</string>
     <string name="tutorial_creator_text">For creators: post a config to the library, and see or remove the ones you posted.</string>

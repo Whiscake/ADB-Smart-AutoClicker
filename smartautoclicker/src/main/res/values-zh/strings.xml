@@ -352,8 +352,6 @@
     <string name="dialog_creator_remove_message">要从配置库移除 %1$s 吗？几分钟后所有人都将看不到它。</string>
     <string name="dialog_creator_removing">已发送移除请求，几分钟后消失</string>
     <string name="dialog_settings_creator_mode">创作者模式：发布和创作者页面</string>
-    <string name="dialog_post_screen_hint">例如 900x1600</string>
-    <string name="dialog_post_screen_invalid">请写成 900x1600 的格式</string>
 
     <string name="tutorial_creator_title">创作者</string>
     <string name="tutorial_creator_text">创作者专用：将配置发布到配置库，查看或移除已发布的配置。</string>

@@ -22,6 +22,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.CheckBox
 import android.widget.GridLayout
+import android.widget.RadioButton
 import android.widget.Toast
 
 import androidx.appcompat.app.AlertDialog
@@ -70,7 +71,15 @@ class PostDialogFragment : DialogFragment() {
         val arguments = requireArguments()
         binding = DialogPostBinding.inflate(layoutInflater)
         binding.author.text = getString(R.string.dialog_post_author, creator.name)
-        binding.editScreen.setText(screen())
+        val preset = screen().takeIf { it in SCREENS } ?: SCREENS[DEFAULT_SCREEN]
+        SCREENS.forEach { screen ->
+            binding.groupScreen.addView(RadioButton(context).apply {
+                id = View.generateViewId()
+                text = screen.replace("x", " x ")
+                tag = screen
+                isChecked = screen == preset
+            })
+        }
         LibraryTags.names.forEach { tag ->
             binding.tags.addView(CheckBox(context).apply {
                 text = LibraryTags.format(listOf(tag))
@@ -146,11 +155,8 @@ class PostDialogFragment : DialogFragment() {
             binding.editName.error = getString(R.string.dialog_post_file_taken, "$stem.zip")
             return
         }
-        val screen = parseScreen(binding.editScreen.text.toString())
-        if (screen == null) {
-            binding.editScreen.error = getString(R.string.dialog_post_screen_invalid)
-            return
-        }
+        val screen = binding.groupScreen.findViewById<RadioButton>(binding.groupScreen.checkedRadioButtonId)?.tag as String?
+            ?: SCREENS[DEFAULT_SCREEN]
         val tags = ((0 until binding.tags.childCount).map { binding.tags.getChildAt(it) as CheckBox }
             .filter { it.isChecked }.map { it.tag as String } +
             binding.editOtherTags.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() })
@@ -191,13 +197,6 @@ class PostDialogFragment : DialogFragment() {
         binding.status.setTextColor(ContextCompat.getColor(requireContext(), color))
     }
 
-    /** @return the resolution written like 900x1600 or 1600 x 900, upright, or null when it isn't one. */
-    private fun parseScreen(text: String): String? {
-        val (width, height) = SCREEN.matchEntire(text.trim())?.destructured ?: return null
-        val sides = listOf(width.toInt(), height.toInt()).sorted()
-        return if (sides.first() > 0) "${sides[0]}x${sides[1]}" else null
-    }
-
     /** @return the resolution of the config, like 900x1600: the one set on it, or this device screen. */
     private fun screen(): String {
         val arguments = requireArguments()
@@ -227,4 +226,6 @@ private const val ARG_NAME = "name"
 private const val ARG_WIDTH = "width"
 private const val ARG_HEIGHT = "height"
 private const val POST_FOLDER = "post"
-private val SCREEN = Regex("""(\d{2,5})\s*[xX×*]\s*(\d{2,5})""")
+/** The resolutions a config can be posted for, the ones of the emulators. */
+private val SCREENS = listOf("1080x1920", "900x1600", "720x1280", "540x960")
+private const val DEFAULT_SCREEN = 1

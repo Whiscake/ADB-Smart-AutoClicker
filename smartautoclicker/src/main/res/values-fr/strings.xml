@@ -324,8 +324,6 @@
     <string name="dialog_creator_remove_message">Retirer %1$s de la bibliothèque ? Elle disparaît pour tous quelques minutes après.</string>
     <string name="dialog_creator_removing">Retrait envoyé, disparaît dans quelques minutes</string>
     <string name="dialog_settings_creator_mode">Mode créateur : Publier et la page Créateur</string>
-    <string name="dialog_post_screen_hint">Par exemple 900x1600</string>
-    <string name="dialog_post_screen_invalid">Écrivez-la comme 900x1600</string>
 
     <string name="tutorial_creator_title">Créateur</string>
     <string name="tutorial_creator_text">Pour les créateurs : publier une configuration dans la bibliothèque, et voir ou retirer celles publiées.</string>
