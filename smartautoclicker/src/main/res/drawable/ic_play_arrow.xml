@@ -16,7 +16,7 @@
 
       <path
           android:name="iconPath"
-          android:pathData="@string/path_play"
+          android:pathData="M 34 22 L 34 106 L 100 64 Z"
           android:fillColor="@android:color/black"
           android:strokeLineCap="butt"
           android:strokeLineJoin="miter"

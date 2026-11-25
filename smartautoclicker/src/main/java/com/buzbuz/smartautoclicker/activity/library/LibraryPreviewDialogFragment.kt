@@ -152,11 +152,14 @@ class LibraryPreviewDialogFragment : DialogFragment() {
                 }
 
                 item.map.show(screen, marks)
-                item.arrow.text = ARROW_CLOSED
-                item.header.setOnClickListener {
+                item.showMap.text = getString(R.string.dialog_preview_show_map, ARROW_CLOSED)
+                item.showMap.setOnClickListener {
                     val open = item.map.visibility != View.VISIBLE
                     item.map.visibility = if (open) View.VISIBLE else View.GONE
-                    item.arrow.text = if (open) ARROW_OPEN else ARROW_CLOSED
+                    item.showMap.text = getString(
+                        if (open) R.string.dialog_preview_hide_map else R.string.dialog_preview_show_map,
+                        if (open) ARROW_OPEN else ARROW_CLOSED,
+                    )
                 }
             }
         }

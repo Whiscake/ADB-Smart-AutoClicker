@@ -250,8 +250,8 @@
     <string name="content_desc_show_token">Afficher ou masquer le jeton</string>
 
     <string name="dialog_event_config_level_title">Priorité</string>
-    <string name="dialog_event_config_level_normal">Normale : vérifié dans l\'ordre de la liste</string>
-    <string name="dialog_event_config_level_value">Niveau %1$d %2$s : vérifié avant les niveaux inférieurs</string>
+    <string name="dialog_event_config_level_normal">Normale · ordre de la liste</string>
+    <string name="dialog_event_config_level_value">Niveau %1$d %2$s · vérifié avant</string>
     <string name="dialog_condition_area">Cherchée dans la zone [%1$d,%2$d] [%3$d,%4$d]</string>
     <string name="dialog_settings_menu_title">Menu flottant</string>
     <string name="dialog_settings_menu_base">Normal : tous les boutons</string>
@@ -311,5 +311,10 @@
     <string name="dialog_condition_choice_whole_screen">Partout</string>
     <string name="dialog_condition_choice_in_area">Dans une zone</string>
     <string name="dialog_condition_select_area">Choisir la zone à l\'écran</string>
+
+    <string name="dialog_preview_show_map">%1$s Voir sur l\'écran</string>
+    <string name="dialog_preview_hide_map">%1$s Masquer l\'écran</string>
+    <string name="dialog_preview_conditions">Conditions</string>
+    <string name="dialog_preview_actions">Actions</string>
 
 </resources>

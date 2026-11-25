@@ -26,21 +26,11 @@
     <include layout="@layout/include_view_separator"/>
 
     <LinearLayout
-        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_vertical_small"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:background="?attr/selectableItemBackground">
-
-        <TextView
-            android:id="@+id/arrow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/margin_horizontal_small"
-            android:textSize="@dimen/text_size_list_item_text_big"
-            tools:text="▸"/>
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/name"
@@ -67,6 +57,18 @@
         android:textSize="@dimen/text_size_preview_small"
         tools:text="@string/dialog_preview_operator_and"/>
 
+    <TextView
+        android:id="@+id/show_map"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/margin_vertical_mini"
+        android:paddingBottom="@dimen/margin_vertical_mini"
+        android:background="?attr/selectableItemBackground"
+        android:textColor="@color/library"
+        android:textStyle="bold"
+        android:textSize="@dimen/text_size_preview_small"
+        tools:text="@string/dialog_preview_show_map"/>
+
     <com.buzbuz.smartautoclicker.activity.library.ScreenMapView
         android:id="@+id/map"
         android:layout_width="match_parent"
@@ -75,17 +77,26 @@
         android:visibility="gone"
         tools:visibility="visible"/>
 
+    <TextView
+        style="@style/PreviewSection"
+        android:textColor="@color/primary"
+        android:text="@string/dialog_preview_conditions"/>
+
     <LinearLayout
         android:id="@+id/conditions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"/>
 
+    <TextView
+        style="@style/PreviewSection"
+        android:textColor="@color/level"
+        android:text="@string/dialog_preview_actions"/>
+
     <LinearLayout
         android:id="@+id/actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_vertical_small"
         android:orientation="vertical"/>
 
 </LinearLayout>

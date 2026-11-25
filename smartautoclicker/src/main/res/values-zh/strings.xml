@@ -278,8 +278,8 @@
     <string name="content_desc_show_token">显示或隐藏令牌</string>
 
     <string name="dialog_event_config_level_title">优先级</string>
-    <string name="dialog_event_config_level_normal">普通：按列表顺序检查</string>
-    <string name="dialog_event_config_level_value">等级 %1$d %2$s：先于较低等级检查</string>
+    <string name="dialog_event_config_level_normal">普通 · 按列表顺序</string>
+    <string name="dialog_event_config_level_value">等级 %1$d %2$s · 优先检查</string>
     <string name="dialog_condition_area">在区域 [%1$d,%2$d] [%3$d,%4$d] 内搜索</string>
     <string name="dialog_settings_menu_title">悬浮菜单</string>
     <string name="dialog_settings_menu_base">标准：显示全部按钮</string>
@@ -339,5 +339,10 @@
     <string name="dialog_condition_choice_whole_screen">任意位置</string>
     <string name="dialog_condition_choice_in_area">区域内</string>
     <string name="dialog_condition_select_area">在屏幕上选择区域</string>
+
+    <string name="dialog_preview_show_map">%1$s 在屏幕上显示</string>
+    <string name="dialog_preview_hide_map">%1$s 隐藏屏幕</string>
+    <string name="dialog_preview_conditions">条件</string>
+    <string name="dialog_preview_actions">动作</string>
 
 </resources>

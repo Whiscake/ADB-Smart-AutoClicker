@@ -64,7 +64,7 @@ class ScreenMapView @JvmOverloads constructor(
     private val swipeLabel = fill(R.color.accent)
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.textTitle)
-        textSize = 10 * density
+        textSize = 7 * density
         textAlign = Paint.Align.CENTER
         isFakeBoldText = true
     }
@@ -117,7 +117,7 @@ class ScreenMapView @JvmOverloads constructor(
 
     /** A dot with a number in it. */
     private fun label(canvas: Canvas, number: Int, cx: Float, cy: Float, fill: Paint) {
-        canvas.drawCircle(cx, cy, textPaint.textSize * 0.8f, fill)
+        canvas.drawCircle(cx, cy, textPaint.textSize * 0.85f, fill)
         canvas.drawText(number.toString(), cx, cy - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
     }
 

@@ -292,8 +292,8 @@
     <string name="content_desc_show_token">Show or hide the token</string>
 
     <string name="dialog_event_config_level_title">Priority</string>
-    <string name="dialog_event_config_level_normal">Normal: checked in list order</string>
-    <string name="dialog_event_config_level_value">Level %1$d %2$s: checked before the lower levels</string>
+    <string name="dialog_event_config_level_normal">Normal · list order</string>
+    <string name="dialog_event_config_level_value">Level %1$d %2$s · checked first</string>
     <string name="dialog_condition_area">Searched in the area [%1$d,%2$d] [%3$d,%4$d]</string>
     <string name="dialog_settings_menu_title">Floating menu</string>
     <string name="dialog_settings_menu_base">Base: all the buttons</string>
@@ -353,5 +353,10 @@
     <string name="dialog_condition_choice_whole_screen">Anywhere</string>
     <string name="dialog_condition_choice_in_area">In an area</string>
     <string name="dialog_condition_select_area">Select the area on the screen</string>
+
+    <string name="dialog_preview_show_map">%1$s Show on the screen</string>
+    <string name="dialog_preview_hide_map">%1$s Hide the screen</string>
+    <string name="dialog_preview_conditions">Conditions</string>
+    <string name="dialog_preview_actions">Actions</string>
 
 </resources>

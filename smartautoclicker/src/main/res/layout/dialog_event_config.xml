@@ -81,6 +81,8 @@
 
                 <TextView
                     android:id="@+id/text_level"
+                    android:maxLines="1"
+                    android:ellipsize="end"
                     style="@style/ItemView.Small"
                     android:layout_marginStart="@dimen/margin_horizontal_small"
                     android:layout_marginEnd="@dimen/margin_horizontal_small"
