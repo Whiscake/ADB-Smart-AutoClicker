@@ -39,6 +39,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat.getSystemService
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -52,6 +53,11 @@ import com.buzbuz.smartautoclicker.activity.backup.BackupDialogFragment
 import com.buzbuz.smartautoclicker.activity.backup.BackupDialogFragment.Companion.FRAGMENT_TAG_BACKUP_DIALOG
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment.Companion.FRAGMENT_TAG_LIBRARY_DIALOG
+import com.buzbuz.smartautoclicker.activity.library.PostDialogFragment
+import com.buzbuz.smartautoclicker.activity.library.creator
+import com.buzbuz.smartautoclicker.activity.library.creatorCode
+import com.buzbuz.smartautoclicker.activity.library.parseCreatorCode
+import com.buzbuz.smartautoclicker.activity.library.setCreatorCode
 import com.buzbuz.smartautoclicker.activity.news.BadgeDrawable
 import com.buzbuz.smartautoclicker.activity.news.NewsDialogFragment
 import com.buzbuz.smartautoclicker.activity.news.NewsDialogFragment.Companion.FRAGMENT_TAG_NEWS_DIALOG
@@ -125,6 +131,7 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             startScenarioListener = ::onStartClicked,
             editClickListener = ::onRenameClicked,
             exportClickListener = ::onExportClicked,
+            postClickListener = ::onPostClicked,
         )
 
         projectionActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -190,6 +197,7 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
             adapter = scenariosAdapter
         }
+        scenariosAdapter.canPost = requireContext().creator() != null
 
         listBinding.empty.setText(R.string.no_scenarios)
         viewBinding.add.setOnClickListener { onCreateClicked() }
@@ -378,6 +386,12 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             binding.textMenuScale.text = getString(R.string.dialog_settings_menu_scale, context.menuScale())
         }
         binding.checkNotifications.isChecked = context.areNotificationsEnabled()
+        binding.editCreatorCode.setText(context.creatorCode())
+        binding.editCreatorCode.hideSecret(binding.btnCreatorCodeEye)
+        binding.editCreatorCode.doAfterTextChanged { code ->
+            binding.textCreator.text = creatorStatus(code.toString())
+        }
+        binding.textCreator.text = creatorStatus(context.creatorCode())
         showDialog(AlertDialog.Builder(context)
             .setCustomTitle(R.layout.view_dialog_title, R.string.dialog_settings_title)
             .setView(binding.root)
@@ -393,10 +407,19 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
                 context.setMenuCompact(binding.groupMenuMode.checkedRadioButtonId == R.id.radio_menu_compact)
                 context.setMenuScale(MENU_SCALE_MIN + binding.seekbarMenuScale.progress * MENU_SCALE_STEP)
                 RemoteStatus.setNotificationsEnabled(context, binding.checkNotifications.isChecked)
+                context.setCreatorCode(binding.editCreatorCode.text.toString())
+                scenariosAdapter.canPost = context.creator() != null
                 if (binding.checkNotifications.isChecked) checkRemote()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .create())
+    }
+
+    /** @return what the settings tell about a creator code: the creator it belongs to, or that it is not valid. */
+    private fun creatorStatus(code: String): String = when {
+        code.isBlank() -> getString(R.string.dialog_settings_creator_none)
+        else -> parseCreatorCode(code)?.let { getString(R.string.dialog_settings_creator_valid, it.name) }
+            ?: getString(R.string.dialog_settings_creator_invalid)
     }
 
     private fun showMediaProjectionWarning() {
@@ -412,6 +435,14 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
      */
     private fun onExportClicked(scenario: Scenario) {
         scenarioViewModel.toggleScenarioSelectionForBackup(scenario.id)
+    }
+
+    /**
+     * Called when a creator clicks on the post button of a scenario.
+     * @param scenario the scenario to post to the library.
+     */
+    private fun onPostClicked(scenario: Scenario) {
+        PostDialogFragment.newInstance(scenario).show(childFragmentManager, PostDialogFragment.FRAGMENT_TAG_POST_DIALOG)
     }
 
     /**

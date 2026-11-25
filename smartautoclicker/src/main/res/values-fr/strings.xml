@@ -289,4 +289,26 @@
     <string name="dialog_preview_adb">Commande ADB sur %1$s : %2$s</string>
     <string name="dialog_preview_adb_bridge">le bridge des réglages</string>
 
+    <string name="dialog_settings_creator_title">Créateur</string>
+    <string name="dialog_settings_creator_hint">Code créateur</string>
+    <string name="dialog_settings_creator_none">Avec un code créateur, les configs ont un bouton Post pour les envoyer dans la bibliothèque.</string>
+    <string name="dialog_settings_creator_valid">Créateur : %1$s</string>
+    <string name="dialog_settings_creator_invalid">Ce n\'est pas un code créateur</string>
+    <string name="dialog_post_title">Publier dans la bibliothèque</string>
+    <string name="dialog_post_send">Publier</string>
+    <string name="dialog_post_author">Publié par %1$s</string>
+    <string name="dialog_post_name">Nom dans la bibliothèque</string>
+    <string name="dialog_post_name_missing">Écrivez un nom</string>
+    <string name="dialog_post_description">Ce que fait la config</string>
+    <string name="dialog_post_other_tags">Autres tags, séparés par des virgules</string>
+    <string name="dialog_post_file_new">Nouvelle config : %1$s</string>
+    <string name="dialog_post_file_update">Met à jour votre config %1$s</string>
+    <string name="dialog_post_file_taken">%1$s appartient à un autre créateur, choisissez un autre nom</string>
+    <string name="dialog_post_screen">Résolution : %1$s</string>
+    <string name="dialog_post_sending">Envoi…</string>
+    <string name="dialog_post_sent">%1$s est envoyée : elle sera dans la bibliothèque dans quelques minutes</string>
+    <string name="dialog_post_error">Non envoyée : %1$s</string>
+    <string name="dialog_post_zip_error">la config n\'a pas pu être exportée</string>
+    <string name="dialog_post_no_code">Entrez un code créateur dans les réglages pour publier des configs.</string>
+
 </resources>

@@ -331,4 +331,26 @@
     <string name="dialog_preview_adb">ADB command on %1$s: %2$s</string>
     <string name="dialog_preview_adb_bridge">the bridge of Settings</string>
 
+    <string name="dialog_settings_creator_title">Creator</string>
+    <string name="dialog_settings_creator_hint">Creator code</string>
+    <string name="dialog_settings_creator_none">With a creator code, the configs get a Post button to send them to the library.</string>
+    <string name="dialog_settings_creator_valid">Creator: %1$s</string>
+    <string name="dialog_settings_creator_invalid">This is not a creator code</string>
+    <string name="dialog_post_title">Post to the library</string>
+    <string name="dialog_post_send">Post</string>
+    <string name="dialog_post_author">Posted as %1$s</string>
+    <string name="dialog_post_name">Name in the library</string>
+    <string name="dialog_post_name_missing">Write a name</string>
+    <string name="dialog_post_description">What the config does</string>
+    <string name="dialog_post_other_tags">Other tags, separated by commas</string>
+    <string name="dialog_post_file_new">New config: %1$s</string>
+    <string name="dialog_post_file_update">Updates your config %1$s</string>
+    <string name="dialog_post_file_taken">%1$s belongs to another creator, choose another name</string>
+    <string name="dialog_post_screen">Resolution: %1$s</string>
+    <string name="dialog_post_sending">Sending…</string>
+    <string name="dialog_post_sent">%1$s is sent: it will be in the library in a few minutes</string>
+    <string name="dialog_post_error">Not sent: %1$s</string>
+    <string name="dialog_post_zip_error">the config could not be exported</string>
+    <string name="dialog_post_no_code">Set a creator code in Settings to post configs.</string>
+
 </resources>

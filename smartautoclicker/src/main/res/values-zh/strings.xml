@@ -317,4 +317,26 @@
     <string name="dialog_preview_adb">在 %1$s 上的 ADB 命令：%2$s</string>
     <string name="dialog_preview_adb_bridge">设置中的桥接</string>
 
+    <string name="dialog_settings_creator_title">创作者</string>
+    <string name="dialog_settings_creator_hint">创作者代码</string>
+    <string name="dialog_settings_creator_none">填写创作者代码后，配置旁会出现发布按钮，可将其发送到配置库。</string>
+    <string name="dialog_settings_creator_valid">创作者：%1$s</string>
+    <string name="dialog_settings_creator_invalid">这不是创作者代码</string>
+    <string name="dialog_post_title">发布到配置库</string>
+    <string name="dialog_post_send">发布</string>
+    <string name="dialog_post_author">发布者：%1$s</string>
+    <string name="dialog_post_name">配置库中的名称</string>
+    <string name="dialog_post_name_missing">请填写名称</string>
+    <string name="dialog_post_description">配置的作用</string>
+    <string name="dialog_post_other_tags">其他标签，用逗号分隔</string>
+    <string name="dialog_post_file_new">新配置：%1$s</string>
+    <string name="dialog_post_file_update">更新你的配置 %1$s</string>
+    <string name="dialog_post_file_taken">%1$s 属于其他创作者，请换一个名称</string>
+    <string name="dialog_post_screen">分辨率：%1$s</string>
+    <string name="dialog_post_sending">正在发送…</string>
+    <string name="dialog_post_sent">%1$s 已发送，几分钟后会出现在配置库中</string>
+    <string name="dialog_post_error">发送失败：%1$s</string>
+    <string name="dialog_post_zip_error">无法导出配置</string>
+    <string name="dialog_post_no_code">请先在设置中填写创作者代码再发布配置。</string>
+
 </resources>

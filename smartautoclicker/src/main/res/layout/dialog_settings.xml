@@ -129,6 +129,44 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/item_height" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_vertical_default"
+            android:text="@string/dialog_settings_creator_title"
+            style="@style/HeaderTitle"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/edit_creator_code"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/item_height"
+                android:inputType="text|textNoSuggestions"
+                android:hint="@string/dialog_settings_creator_hint"
+                android:importantForAutofill="no" />
+
+            <ImageView
+                android:id="@+id/btn_creator_code_eye"
+                android:layout_width="@dimen/item_height"
+                android:layout_height="@dimen/item_height"
+                android:scaleType="center"
+                android:src="@drawable/ic_visibility"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/content_desc_show_token"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_creator"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_settings_creator_none" />
+
         <CheckBox
             android:id="@+id/check_notifications"
             android:layout_width="match_parent"
