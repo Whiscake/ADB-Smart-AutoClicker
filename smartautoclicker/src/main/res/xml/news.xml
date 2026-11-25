@@ -18,6 +18,10 @@
 <!-- One version block per release, the newest first. Each block holds feature, fix, balance and debug entries. -->
 <news>
 
+    <version name="1.8.1">
+        <feature>Creators: Post has the author shown in the library, your creator name unless you write another one; the config stays yours to update and remove</feature>
+    </version>
+
     <version name="1.8.0">
         <feature>New name: SmartAutoclicker+</feature>
         <feature>Priority: each event has a level from 0 to 5. Higher levels are checked first, events of the same level in list order. Up arrows show the level in the event list, one per level</feature>
