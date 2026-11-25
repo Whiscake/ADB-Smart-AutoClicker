@@ -57,8 +57,41 @@ DetectionResult Detector::detectCondition(JNIEnv *env, jobject conditionImage, i
     // Get the condition image information from the android bitmap format, and scale it to the processing size
     auto condition = scale(*bitmapRGBA888ToMat(env, conditionImage), scaleRatio);
 
-    // Get the matching results for the whole screen
-    auto matchingResults = matchTemplate(*currentImageScaled, *condition);
+    search(*currentImageScaled, *condition, threshold, Point(0, 0));
+    return detectionResult;
+}
+
+DetectionResult Detector::detectConditionInArea(JNIEnv *env, jobject conditionImage, int x, int y, int width, int height, int threshold) {
+    // Reset the results cache
+    detectionResult.reset();
+
+    // setScreenImage haven't been called first
+    if (currentImageScaled->empty()) {
+        __android_log_print(ANDROID_LOG_ERROR, "Detector",
+                            "detectConditionInArea caught an exception");
+        jclass je = env->FindClass("java/lang/Exception");
+        env->ThrowNew(je, "Can't detect condition, current image is null !");
+        return detectionResult;
+    }
+
+    // The area in the scaled image, kept inside of it.
+    Rect area = Rect(cvRound(x * scaleRatio), cvRound(y * scaleRatio),
+                     cvRound(width * scaleRatio), cvRound(height * scaleRatio))
+                & Rect(0, 0, currentImageScaled->cols, currentImageScaled->rows);
+
+    // Get the condition image information from the android bitmap format, and scale it to the processing size
+    auto condition = scale(*bitmapRGBA888ToMat(env, conditionImage), scaleRatio);
+
+    // The condition can't be found in an area smaller than itself.
+    if (area.width < condition->cols || area.height < condition->rows) return detectionResult;
+
+    search(Mat(*currentImageScaled, area), *condition, threshold, area.tl());
+    return detectionResult;
+}
+
+void Detector::search(const Mat& image, const Mat& condition, int threshold, const Point& offset) {
+    // Get the matching results for the whole image
+    auto matchingResults = matchTemplate(image, condition);
 
     Rect roi;
     detectionResult.isDetected = false;
@@ -71,13 +104,13 @@ DetectionResult Detector::detectCondition(JNIEnv *env, jobject conditionImage, i
 
         // Candidate region of interest
         roi = Rect(detectionResult.maxLoc.x, detectionResult.maxLoc.y,
-                   detectionResult.maxLoc.x + condition->cols <= matchingResults->cols ?
-                        condition->cols : matchingResults->cols - detectionResult.maxLoc.x,
-                   detectionResult.maxLoc.y + condition->rows <= matchingResults->rows ?
-                        condition->rows : matchingResults->rows - detectionResult.maxLoc.y);
+                   detectionResult.maxLoc.x + condition.cols <= matchingResults->cols ?
+                        condition.cols : matchingResults->cols - detectionResult.maxLoc.x,
+                   detectionResult.maxLoc.y + condition.rows <= matchingResults->rows ?
+                        condition.rows : matchingResults->rows - detectionResult.maxLoc.y);
 
         // Check if the colors are matching in the candidate area.
-        double colorDiff = getColorDiff(Mat(*currentImageScaled, roi), *condition);
+        double colorDiff = getColorDiff(Mat(image, roi), condition);
         if (colorDiff < threshold) {
             detectionResult.isDetected = true;
         } else {
@@ -86,16 +119,14 @@ DetectionResult Detector::detectCondition(JNIEnv *env, jobject conditionImage, i
         }
     }
 
-    // If the condition is detected, compute the position of the detection and add it to the results.
+    // If the condition is detected, compute the position of the detection in screen coordinates.
     if (detectionResult.isDetected) {
-        detectionResult.centerX = (detectionResult.maxLoc.x + (int)(condition->cols / 2)) / scaleRatio;
-        detectionResult.centerY = (detectionResult.maxLoc.y + (int)(condition->rows / 2)) / scaleRatio;
+        detectionResult.centerX = (offset.x + detectionResult.maxLoc.x + (int)(condition.cols / 2)) / scaleRatio;
+        detectionResult.centerY = (offset.y + detectionResult.maxLoc.y + (int)(condition.rows / 2)) / scaleRatio;
     } else {
         detectionResult.centerX = 0;
         detectionResult.centerY = 0;
     }
-
-    return detectionResult;
 }
 
 DetectionResult Detector::detectCondition(JNIEnv *env, jobject conditionImage, int x, int y, int width, int height, int threshold) {

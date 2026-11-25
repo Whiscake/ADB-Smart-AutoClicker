@@ -96,6 +96,8 @@ class EventConfigModel(context: Context) : OverlayViewModel(context) {
     val eventName: Flow<String?> = configuredEvent.map { it?.name }.take(1)
     /** The event condition operator currently edited by the user. */
     val conditionOperator: Flow<Int?> = configuredEvent.map { it?.conditionOperator }
+    /** The priority level of the configured event. */
+    val level: Flow<Int> = configuredEvent.mapNotNull { it?.level }
     /** Tells if the configured event is valid and can be saved. */
     val isValidEvent: Flow<Boolean> = configuredEvent.map { event ->
         event != null && event.name.isNotEmpty() && !event.actions.isNullOrEmpty() && !event.conditions.isNullOrEmpty()
@@ -119,6 +121,16 @@ class EventConfigModel(context: Context) : OverlayViewModel(context) {
      */
     fun getConfiguredEvent(): Event =
         configuredEvent.value ?: throw IllegalStateException("Can't get the configured event, none were defined.")
+
+    /**
+     * Set the priority level of the configured event.
+     * @param level the new level, from 0 (normal) to 5.
+     */
+    fun setLevel(level: Int) {
+        configuredEvent.value?.let { event ->
+            if (event.level != level) configuredEvent.value = event.copy(level = level)
+        }
+    }
 
     /**
      * Set the configured event name.

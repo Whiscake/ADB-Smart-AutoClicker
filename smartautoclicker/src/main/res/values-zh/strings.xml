@@ -277,4 +277,12 @@
     <string name="tutorial_end_title">准备就绪</string>
     <string name="tutorial_end_text">配置运行时，悬浮菜单负责启动和停止：点一下播放或停止即可立即生效。</string>
     <string name="content_desc_show_token">显示或隐藏令牌</string>
+
+    <string name="dialog_event_config_level_title">优先级</string>
+    <string name="dialog_event_config_level_normal">普通：按列表顺序检查</string>
+    <string name="dialog_event_config_level_value">等级 %1$d：先于较低等级检查</string>
+    <string name="event_level_badge">★%1$d</string>
+    <string name="dialog_condition_type_in_area">区域内的任意位置</string>
+    <string name="dialog_condition_area">区域 [%1$d,%2$d] [%3$d,%4$d]，点击在屏幕上选择</string>
+
 </resources>

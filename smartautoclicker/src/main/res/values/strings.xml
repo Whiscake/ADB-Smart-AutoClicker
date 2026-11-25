@@ -291,4 +291,12 @@
     <string name="tutorial_end_title">All set</string>
     <string name="tutorial_end_text">While a config runs, the floating menu starts and stops it: one tap on play or stop acts right away.</string>
     <string name="content_desc_show_token">Show or hide the token</string>
+
+    <string name="dialog_event_config_level_title">Priority</string>
+    <string name="dialog_event_config_level_normal">Normal: checked in list order</string>
+    <string name="dialog_event_config_level_value">Level %1$d: checked before the lower levels</string>
+    <string name="event_level_badge">★%1$d</string>
+    <string name="dialog_condition_type_in_area">Anywhere in an area</string>
+    <string name="dialog_condition_area">Area [%1$d,%2$d] [%3$d,%4$d], tap to select it on the screen</string>
+
 </resources>

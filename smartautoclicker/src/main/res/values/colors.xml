@@ -23,6 +23,7 @@
     <color name="accent">#448AFF</color>
     <color name="library">#0099CC</color>
     <color name="badge">#E53935</color>
+    <color name="level">#FB8C00</color>
 
     <color name="textTitle">#FFFFFF</color>
     <color name="textHint">#88FFFFFF</color>

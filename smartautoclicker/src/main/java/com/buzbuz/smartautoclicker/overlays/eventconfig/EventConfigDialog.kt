@@ -21,6 +21,7 @@ import android.content.Context
 import android.text.Editable
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.SeekBar
 
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Lifecycle
@@ -33,6 +34,8 @@ import com.buzbuz.smartautoclicker.baseui.dialog.OverlayDialogController
 import com.buzbuz.smartautoclicker.baseui.dialog.setCustomTitle
 import com.buzbuz.smartautoclicker.domain.AND
 import com.buzbuz.smartautoclicker.domain.Event
+import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MAX
+import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MIN
 import com.buzbuz.smartautoclicker.domain.OR
 import com.buzbuz.smartautoclicker.databinding.DialogEventConfigBinding
 import com.buzbuz.smartautoclicker.extensions.setLeftRightCompoundDrawables
@@ -140,6 +143,17 @@ class EventConfigDialog(
                 })
             }
 
+            seekbarLevel.apply {
+                max = EVENT_LEVEL_MAX - EVENT_LEVEL_MIN
+                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                        if (fromUser) viewModel?.setLevel(EVENT_LEVEL_MIN + progress)
+                    }
+                    override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+                    override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+                })
+            }
+
             listConditions.adapter = conditionsAdapter
             listActions.adapter = actionsAdapter
             itemTouchHelper.attachToRecyclerView(listActions)
@@ -154,6 +168,15 @@ class EventConfigDialog(
                             setText(name)
                             setSelection(name?.length ?: 0)
                         }
+                    }
+                }
+
+                launch {
+                    viewModel?.level?.collect { level ->
+                        viewBinding.seekbarLevel.progress = level - EVENT_LEVEL_MIN
+                        viewBinding.textLevel.text =
+                            if (level == EVENT_LEVEL_MIN) context.getString(R.string.dialog_event_config_level_normal)
+                            else context.getString(R.string.dialog_event_config_level_value, level)
                     }
                 }
 

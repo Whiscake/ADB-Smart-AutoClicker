@@ -47,6 +47,8 @@ import kotlinx.serialization.Serializable
  * @param priority the order in the scenario. Lowest priority will always be checked first when detecting.
  * @param stopAfter the number of executions of this click after which the scenario is stopped. Null if the scenario is
  *                  always continued after this click.
+ * @param level the priority level, from 0 to 5. Higher levels are checked first, events of the same level in the
+ *              [priority] order.
  */
 @Entity(
     tableName = "event_table",
@@ -66,6 +68,7 @@ data class EventEntity(
     @ColumnInfo(name = "operator") val conditionOperator: Int,
     @ColumnInfo(name = "priority") var priority: Int,
     @ColumnInfo(name = "stop_after") var stopAfter: Int?,
+    @ColumnInfo(name = "level", defaultValue = "0") val level: Int = 0,
 )
 
 /**

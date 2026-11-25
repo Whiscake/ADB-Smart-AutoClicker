@@ -29,10 +29,10 @@ import androidx.recyclerview.widget.RecyclerView
 
 import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.domain.Condition
-import com.buzbuz.smartautoclicker.domain.EXACT
 import com.buzbuz.smartautoclicker.databinding.ItemConditionCardBinding
 import com.buzbuz.smartautoclicker.databinding.ItemNewCopyCardBinding
 import com.buzbuz.smartautoclicker.overlays.utils.setIconTint
+import com.buzbuz.smartautoclicker.overlays.utils.getDetectionIconRes
 
 import kotlinx.coroutines.Job
 
@@ -162,7 +162,7 @@ class ConditionViewHolder(
         }
 
         viewBinding.conditionDetectionType.setImageResource(
-            if (condition.detectionType == EXACT) R.drawable.ic_detect_exact else R.drawable.ic_detect_whole_screen
+            condition.getDetectionIconRes()
         )
         viewBinding.conditionDetectionType.setIconTint(R.color.overlayMenuButtons)
 

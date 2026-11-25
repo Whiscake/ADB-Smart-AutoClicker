@@ -18,11 +18,14 @@ package com.buzbuz.smartautoclicker.overlays.eventconfig.condition
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Rect
 
 import com.buzbuz.smartautoclicker.baseui.OverlayViewModel
+import com.buzbuz.smartautoclicker.baseui.ScreenMetrics
 import com.buzbuz.smartautoclicker.domain.Repository
 import com.buzbuz.smartautoclicker.domain.Condition
 import com.buzbuz.smartautoclicker.domain.EXACT
+import com.buzbuz.smartautoclicker.domain.IN_AREA
 import com.buzbuz.smartautoclicker.domain.WHOLE_SCREEN
 
 import kotlinx.coroutines.Dispatchers
@@ -53,6 +56,10 @@ class ConditionConfigModel(context: Context) : OverlayViewModel(context) {
     val shouldBeDetected: Flow<Boolean> = configuredCondition.mapNotNull { it?.shouldBeDetected }
     /** The type of detection currently selected by the user. */
     val detectionType: Flow<Int> = configuredCondition.mapNotNull { it?.detectionType }
+    /** The area searched by an in area detection, null for the other detection types. */
+    val detectionArea: Flow<Rect?> = configuredCondition.map { condition ->
+        condition?.detectionArea?.takeIf { condition.detectionType == IN_AREA }
+    }
     /** The condition threshold value currently edited by the user. */
     val threshold: Flow<Int> = configuredCondition.mapNotNull { it?.threshold }
     /** Tells if the configured condition is valid and can be saved. */
@@ -72,9 +79,11 @@ class ConditionConfigModel(context: Context) : OverlayViewModel(context) {
         }
     }
 
-    /** @return the condition containing all user changes. */
+    /** @return the condition containing all user changes. The detection area is kept for in area detections only. */
     fun getConfiguredCondition(): Condition =
-        configuredCondition.value ?: throw IllegalStateException("Can't get the configured condition, none were defined.")
+        configuredCondition.value
+            ?.let { condition -> if (condition.detectionType == IN_AREA) condition else condition.copy(detectionArea = null) }
+            ?: throw IllegalStateException("Can't get the configured condition, none were defined.")
 
     /**
      * Set the configured condition name.
@@ -93,13 +102,43 @@ class ConditionConfigModel(context: Context) : OverlayViewModel(context) {
         } ?: throw IllegalStateException("Can't toggle condition should be detected, condition is null!")
     }
 
-    /** Toggle between exact and whole screen for the detection type. */
+    /**
+     * Go to the next detection type: exact, whole screen, in area. Entering in area without an area yet searches around
+     * the condition, its own size on every side.
+     */
     fun toggleDetectionType() {
         configuredCondition.value?.let { condition ->
-            configuredCondition.value = condition.copy(
-                detectionType = if (condition.detectionType == EXACT) WHOLE_SCREEN else EXACT
-            )
-        } ?: throw IllegalStateException("Can't toggle condition should be detected, condition is null!")
+            configuredCondition.value = when (condition.detectionType) {
+                EXACT -> condition.copy(detectionType = WHOLE_SCREEN)
+                WHOLE_SCREEN -> condition.copy(
+                    detectionType = IN_AREA,
+                    detectionArea = condition.detectionArea ?: fitted(condition, Rect(condition.area).apply {
+                        inset(-condition.area.width(), -condition.area.height())
+                    }),
+                )
+                else -> condition.copy(detectionType = EXACT)
+            }
+        } ?: throw IllegalStateException("Can't toggle condition detection type, condition is null!")
+    }
+
+    /**
+     * Set the area searched by an in area detection.
+     * @param area the area selected on the screen. It is grown around its center when smaller than the condition.
+     */
+    fun setDetectionArea(area: Rect) {
+        configuredCondition.value?.let { condition ->
+            configuredCondition.value = condition.copy(detectionArea = fitted(condition, area))
+        }
+    }
+
+    /** @return the [area] kept on the screen, and at least as big as the [condition] image. */
+    private fun fitted(condition: Condition, area: Rect): Rect {
+        val screen = ScreenMetrics(context).screenSize
+        val width = maxOf(area.width(), condition.area.width()).coerceAtMost(screen.x)
+        val height = maxOf(area.height(), condition.area.height()).coerceAtMost(screen.y)
+        val left = (area.centerX() - width / 2).coerceIn(0, screen.x - width)
+        val top = (area.centerY() - height / 2).coerceIn(0, screen.y - height)
+        return Rect(left, top, left + width, top + height)
     }
 
     /**

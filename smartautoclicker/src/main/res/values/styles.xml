@@ -213,6 +213,18 @@
         <item name="android:textSize">@dimen/text_size_big</item>
     </style>
 
+    <style name="LevelBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/margin_horizontal_small</item>
+        <item name="android:paddingStart">@dimen/level_badge_padding</item>
+        <item name="android:paddingEnd">@dimen/level_badge_padding</item>
+        <item name="android:background">@drawable/bg_level_badge</item>
+        <item name="android:textColor">@color/textTitle</item>
+        <item name="android:textSize">@dimen/text_size_list_item_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="LibraryInfoLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

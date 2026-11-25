@@ -17,6 +17,7 @@
 package com.buzbuz.smartautoclicker.engine
 
 import android.graphics.Bitmap
+import android.graphics.Rect
 import android.media.Image
 
 import com.buzbuz.smartautoclicker.detection.DetectionResult
@@ -27,8 +28,10 @@ import com.buzbuz.smartautoclicker.domain.ConditionOperator
 import com.buzbuz.smartautoclicker.domain.EndCondition
 import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.EXACT
+import com.buzbuz.smartautoclicker.domain.IN_AREA
 import com.buzbuz.smartautoclicker.domain.OR
 import com.buzbuz.smartautoclicker.domain.WHOLE_SCREEN
+import com.buzbuz.smartautoclicker.domain.inCheckOrder
 
 import kotlinx.coroutines.yield
 
@@ -37,7 +40,7 @@ import kotlinx.coroutines.yield
  *
  * @param imageDetector the detector for images.
  * @param detectionQuality the quality of the detection.
- * @param events the list of scenario events to be detected.
+ * @param events the list of scenario events to be detected, checked highest level first, then in list order.
  * @param bitmapSupplier provides the conditions bitmaps.
  * @param androidExecutor execute the actions requiring an interaction with Android..
  * @param endConditionOperator the operator to apply between the end conditions.
@@ -48,7 +51,7 @@ import kotlinx.coroutines.yield
 internal class ScenarioProcessor(
     private val imageDetector: ImageDetector,
     private val detectionQuality: Int,
-    private val events: List<Event>,
+    events: List<Event>,
     private val bitmapSupplier: (String, Int, Int) -> Bitmap?,
     androidExecutor: AndroidExecutor,
     @ConditionOperator endConditionOperator: Int,
@@ -59,6 +62,8 @@ internal class ScenarioProcessor(
     bridge: () -> Bridge = { Bridge(DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT, "") },
 ) {
 
+    /** The events in the order they are checked. */
+    private val events: List<Event> = events.inCheckOrder()
     /** Execute the detected event actions. */
     private val actionExecutor = ActionExecutor(androidExecutor, isAdbEnabled, bridge)
     /** Verifies the end conditions of a scenario. */
@@ -182,6 +187,7 @@ internal class ScenarioProcessor(
         condition.path?.let { path ->
             bitmapSupplier(path, condition.area.width(), condition.area.height())?.let { conditionBitmap ->
                 if (condition.detectionType == WHOLE_SCREEN && !conditionBitmap.fitsIn(processedScreenBitmap)) return null
+                if (condition.detectionType == IN_AREA && !conditionBitmap.fitsIn(condition.detectionArea)) return null
                 return detect(condition, conditionBitmap)
             }
         }
@@ -201,6 +207,7 @@ internal class ScenarioProcessor(
          when (condition.detectionType) {
             EXACT -> imageDetector.detectCondition(conditionBitmap, condition.area, condition.threshold)
             WHOLE_SCREEN -> imageDetector.detectCondition(conditionBitmap, condition.threshold)
+            IN_AREA -> imageDetector.detectConditionInArea(conditionBitmap, condition.detectionArea!!, condition.threshold)
             else -> throw IllegalArgumentException("Unexpected detection type")
         }
 }
@@ -208,6 +215,10 @@ internal class ScenarioProcessor(
 /** True if this condition image is not bigger than the [screen], as the detection can't search for it otherwise. */
 private fun Bitmap.fitsIn(screen: Bitmap?): Boolean =
     screen != null && width <= screen.width && height <= screen.height
+
+/** True if this condition image is not bigger than the [area] searched for it. */
+private fun Bitmap.fitsIn(area: Rect?): Boolean =
+    area != null && width <= area.width() && height <= area.height()
 
 /**
  * Send a new detection result to the debug engine, if any.

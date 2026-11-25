@@ -33,6 +33,7 @@ import com.buzbuz.smartautoclicker.database.room.entity.ConditionEntity
  * @param threshold the accepted difference between the conditions and the screen content, in percent (0-100%).
  * @param detectionType the type of detection for this condition. Must be one of [DetectionType].
  * @param bitmap the bitmap for the condition. Not set when fetched from the repository.
+ * @param detectionArea the area searched when [detectionType] is [IN_AREA], null otherwise.
  */
 data class Condition(
     var id: Long = 0,
@@ -44,6 +45,7 @@ data class Condition(
     @DetectionType val detectionType: Int,
     val shouldBeDetected: Boolean,
     val bitmap: Bitmap? = null,
+    val detectionArea: Rect? = null,
 ) {
 
     /** @return the entity equivalent of this condition. */
@@ -59,6 +61,10 @@ data class Condition(
         threshold,
         detectionType,
         shouldBeDetected,
+        detectionArea?.left,
+        detectionArea?.top,
+        detectionArea?.right,
+        detectionArea?.bottom,
     )
 
     /** Cleanup all ids contained in this condition. Ideal for copying. */
@@ -71,18 +77,26 @@ data class Condition(
     fun deepCopy(): Condition = copy(
         path = path,
         area = Rect(area),
+        detectionArea = detectionArea?.let(::Rect),
     )
 }
 
 /** @return the condition for this entity. */
 internal fun ConditionEntity.toCondition(): Condition =
-    Condition(id, eventId, name, path, Rect(areaLeft, areaTop, areaRight, areaBottom), threshold, detectionType, shouldBeDetected)
+    Condition(
+        id, eventId, name, path, Rect(areaLeft, areaTop, areaRight, areaBottom), threshold, detectionType, shouldBeDetected,
+        detectionArea = listOf(detectionAreaLeft, detectionAreaTop, detectionAreaRight, detectionAreaBottom)
+            .takeIf { sides -> sides.all { it != null } }
+            ?.let { (left, top, right, bottom) -> Rect(left!!, top!!, right!!, bottom!!) },
+    )
 
 /** Defines the detection type to apply to a condition. */
-@IntDef(EXACT, WHOLE_SCREEN)
+@IntDef(EXACT, WHOLE_SCREEN, IN_AREA)
 @Retention(AnnotationRetention.SOURCE)
 annotation class DetectionType
 /** The condition must be detected at the exact same position. */
 const val EXACT = 1
 /** The condition can be detected anywhere on the screen. */
 const val WHOLE_SCREEN = 2
+/** The condition can be detected anywhere inside its [Condition.detectionArea]. */
+const val IN_AREA = 3

@@ -32,6 +32,7 @@ import com.buzbuz.smartautoclicker.database.room.entity.EventEntity
  * @param actions the list of action to execute when the conditions have been fulfilled
  * @param conditions the list of conditions to fulfill to execute the [actions].
  * @param stopAfter the amount of executions of this click before stopping the scenario.
+ * @param level the priority level, from [EVENT_LEVEL_MIN] to [EVENT_LEVEL_MAX]. Higher levels are checked first.
  */
 data class Event(
     var id: Long = 0,
@@ -42,10 +43,11 @@ data class Event(
     val actions: MutableList<Action>? = null,
     val conditions: MutableList<Condition>? = null,
     var stopAfter: Int? = null,
+    var level: Int = EVENT_LEVEL_MIN,
 ) {
 
     /** @return the entity equivalent of this event. */
-    internal fun toEntity() = EventEntity(id, scenarioId, name, conditionOperator, priority, stopAfter)
+    internal fun toEntity() = EventEntity(id, scenarioId, name, conditionOperator, priority, stopAfter, level)
 
     /** @return the complete entity equivalent of this event. Return null if the actions or conditions are null. */
     internal fun toCompleteEntity(): CompleteEventEntity? {
@@ -86,7 +88,7 @@ data class Event(
 }
 
 /** @return the event for this entity. */
-internal fun EventEntity.toEvent() = Event(id, scenarioId, name, conditionOperator, priority, stopAfter = stopAfter)
+internal fun EventEntity.toEvent() = Event(id, scenarioId, name, conditionOperator, priority, stopAfter = stopAfter, level = level)
 
 /** @return the complete event for this entity. */
 internal fun CompleteEventEntity.toEvent() = Event(
@@ -96,9 +98,18 @@ internal fun CompleteEventEntity.toEvent() = Event(
     conditionOperator = event.conditionOperator,
     priority = event.priority,
     stopAfter = event.stopAfter,
+    level = event.level,
     actions = actions.sortedBy { it.action.priority }.map { it.toAction() }.toMutableList(),
     conditions = conditions.map { it.toCondition() }.toMutableList(),
 )
+
+/** The normal priority level of an event. */
+const val EVENT_LEVEL_MIN = 0
+/** The highest priority level of an event. */
+const val EVENT_LEVEL_MAX = 5
+
+/** @return the events in the order they are checked: highest level first, then the list order. */
+fun List<Event>.inCheckOrder(): List<Event> = sortedWith(compareByDescending<Event> { it.level }.thenBy { it.priority })
 
 /** Defines the operators to be applied between the conditions. */
 @IntDef(AND, OR)

@@ -202,6 +202,7 @@ internal class ScenarioSerializer {
                 ?: OPERATOR_DEFAULT_VALUE,
             priority = getInt("priority")?.coerceAtLeast(0) ?: 0,
             stopAfter = getInt("stopAfter")?.coerceAtLeast(0),
+            level = getInt("level")?.coerceIn(EVENT_LEVEL_LOWER_BOUND, EVENT_LEVEL_UPPER_BOUND) ?: EVENT_LEVEL_LOWER_BOUND,
         )
     }
 
@@ -216,6 +217,13 @@ internal class ScenarioSerializer {
             val areaTop = getInt("areaTop", true) ?: return@mapNotNull null
             val areaRight = getInt("areaRight", true) ?: return@mapNotNull null
             val areaBottom = getInt("areaBottom", true) ?: return@mapNotNull null
+            val detectionArea = listOf("detectionAreaLeft", "detectionAreaTop", "detectionAreaRight", "detectionAreaBottom")
+                .map { getInt(it) }
+                .takeIf { sides -> sides.all { it != null } }
+            val detectionType = getInt("detectionType")
+                ?.coerceIn(DETECTION_TYPE_LOWER_BOUND, DETECTION_TYPE_UPPER_BOUND)
+                ?.let { type -> if (type == DETECTION_TYPE_IN_AREA && detectionArea == null) DETECTION_TYPE_WHOLE_SCREEN else type }
+                ?: DETECTION_TYPE_DEFAULT_VALUE
 
             ConditionEntity(
                 id = id,
@@ -227,12 +235,14 @@ internal class ScenarioSerializer {
                 areaBottom = areaBottom,
                 name = getString("name") ?: "",
                 shouldBeDetected = getBoolean("shouldBeDetected") ?: true,
-                detectionType = getInt("detectionType")
-                    ?.coerceIn(DETECTION_TYPE_LOWER_BOUND, DETECTION_TYPE_UPPER_BOUND)
-                    ?: DETECTION_TYPE_DEFAULT_VALUE,
+                detectionType = detectionType,
                 threshold = getInt("threshold")
                     ?.coerceIn(CONDITION_THRESHOLD_LOWER_BOUND, CONDITION_THRESHOLD_UPPER_BOUND)
                     ?: CONDITION_THRESHOLD_DEFAULT_VALUE,
+                detectionAreaLeft = detectionArea?.get(0).takeIf { detectionType == DETECTION_TYPE_IN_AREA },
+                detectionAreaTop = detectionArea?.get(1).takeIf { detectionType == DETECTION_TYPE_IN_AREA },
+                detectionAreaRight = detectionArea?.get(2).takeIf { detectionType == DETECTION_TYPE_IN_AREA },
+                detectionAreaBottom = detectionArea?.get(3).takeIf { detectionType == DETECTION_TYPE_IN_AREA },
             )
         }
     }
@@ -405,9 +415,18 @@ const val OPERATOR_DEFAULT_VALUE = OPERATOR_LOWER_BOUND
 /** Detection type lower bound on compat deserialization. */
 const val DETECTION_TYPE_LOWER_BOUND = 1
 /** Detection type upper bound on compat deserialization. */
-const val DETECTION_TYPE_UPPER_BOUND = 2
+const val DETECTION_TYPE_UPPER_BOUND = 3
+/** Whole screen detection type, used instead of an in area detection without its area. */
+const val DETECTION_TYPE_WHOLE_SCREEN = 2
+/** In area detection type. */
+const val DETECTION_TYPE_IN_AREA = 3
 /** Detection type default value on compat deserialization. */
 const val DETECTION_TYPE_DEFAULT_VALUE = DETECTION_TYPE_LOWER_BOUND
+
+/** Event priority level lower bound on compat deserialization. */
+const val EVENT_LEVEL_LOWER_BOUND = 0
+/** Event priority level upper bound on compat deserialization. */
+const val EVENT_LEVEL_UPPER_BOUND = 5
 
 /** Condition threshold lower bound on compat deserialization. */
 const val CONDITION_THRESHOLD_LOWER_BOUND = 0

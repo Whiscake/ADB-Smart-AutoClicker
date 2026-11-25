@@ -68,6 +68,11 @@ class NativeDetector : ImageDetector {
      *
      * @return the pointer of the native detector object.
      */
+    override fun detectConditionInArea(conditionBitmap: Bitmap, area: Rect, threshold: Int): DetectionResult {
+        detectInArea(conditionBitmap, area.left, area.top, area.width(), area.height(), threshold, detectionResult)
+        return detectionResult.copy()
+    }
+
     private external fun newDetector(): Long
 
     /**
@@ -106,6 +111,16 @@ class NativeDetector : ImageDetector {
      * @param result stores the results on this detection.
      */
     private external fun detectAt(
+        conditionBitmap: Bitmap,
+        x: Int,
+        y: Int,
+        width: Int,
+        height: Int,
+        threshold: Int,
+        result: DetectionResult
+    )
+
+    private external fun detectInArea(
         conditionBitmap: Bitmap,
         x: Int,
         y: Int,

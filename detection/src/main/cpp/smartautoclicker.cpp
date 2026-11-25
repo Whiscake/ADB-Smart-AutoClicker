@@ -94,6 +94,20 @@ extern "C" {
         setDetectionResult(env, result, getObject(env, self)->detectCondition(env, conditionBitmap, x, y, width, height, threshold));
     }
 
+    JNIEXPORT void JNICALL Java_com_buzbuz_smartautoclicker_detection_NativeDetector_detectInArea(
+            JNIEnv *env,
+            jobject self,
+            jobject conditionBitmap,
+            jint x,
+            jint y,
+            jint width,
+            jint height,
+            jint threshold,
+            jobject result
+    ) {
+        setDetectionResult(env, result, getObject(env, self)->detectConditionInArea(env, conditionBitmap, x, y, width, height, threshold));
+    }
+
     JNIEXPORT void JNICALL Java_com_buzbuz_smartautoclicker_detection_NativeDetector_deleteDetector(
             JNIEnv *env,
             jobject self

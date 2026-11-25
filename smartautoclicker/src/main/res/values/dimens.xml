@@ -66,4 +66,8 @@
 
     <dimen name="library_filter_label_width">96dp</dimen>
     <dimen name="tutorial_card_margin">56dp</dimen>
+
+    <dimen name="level_badge_radius">8dp</dimen>
+    <dimen name="level_badge_padding">6dp</dimen>
+
 </resources>

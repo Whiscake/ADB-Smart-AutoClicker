@@ -62,6 +62,7 @@ import com.buzbuz.smartautoclicker.database.room.migrations.*
         AutoMigration (from = 7, to = 8),
         AutoMigration (from = 8, to = 9),
         AutoMigration (from = 9, to = 10),
+        AutoMigration (from = 10, to = 11),
     ]
 )
 @TypeConverters(ActionTypeStringConverter::class, IntentExtraTypeStringConverter::class)
@@ -114,4 +115,4 @@ abstract class ClickDatabase : RoomDatabase() {
 }
 
 /** Current version of the database. */
-const val CLICK_DATABASE_VERSION = 10
+const val CLICK_DATABASE_VERSION = 11

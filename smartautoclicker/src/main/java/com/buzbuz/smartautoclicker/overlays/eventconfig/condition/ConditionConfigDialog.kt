@@ -36,6 +36,7 @@ import com.buzbuz.smartautoclicker.baseui.dialog.setCustomTitle
 import com.buzbuz.smartautoclicker.baseui.dialog.OverlayDialogController
 import com.buzbuz.smartautoclicker.domain.Condition
 import com.buzbuz.smartautoclicker.domain.EXACT
+import com.buzbuz.smartautoclicker.domain.IN_AREA
 import com.buzbuz.smartautoclicker.domain.WHOLE_SCREEN
 import com.buzbuz.smartautoclicker.databinding.DialogConditionConfigBinding
 import com.buzbuz.smartautoclicker.extensions.setLeftRightCompoundDrawables
@@ -99,6 +100,16 @@ class ConditionConfigDialog(
 
             viewBinding.conditionDetectionType.setOnClickListener {
                 viewModel?.toggleDetectionType()
+            }
+
+            viewBinding.conditionDetectionArea.setOnClickListener {
+                showSubOverlay(
+                    overlayController = ConditionSelectorMenu(
+                        context = context,
+                        onConditionSelected = { area, _ -> viewModel?.setDetectionArea(area) },
+                    ),
+                    hideCurrent = true,
+                )
             }
 
             viewBinding.seekbarDiffThreshold.apply {
@@ -171,10 +182,25 @@ class ConditionConfigDialog(
                                         text = context.getString(R.string.dialog_condition_type_whole_screen)
                                         setLeftRightCompoundDrawables(R.drawable.ic_detect_whole_screen, R.drawable.ic_chevron)
                                     }
+                                    IN_AREA -> {
+                                        text = context.getString(R.string.dialog_condition_type_in_area)
+                                        setLeftRightCompoundDrawables(R.drawable.ic_detect_in_area, R.drawable.ic_chevron)
+                                    }
                                     else -> {
                                         Log.e(TAG, "Invalid condition detection type, displaying nothing.")
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    launch {
+                        viewModel?.detectionArea?.collect { area ->
+                            viewBinding.layoutDetectionArea.visibility = if (area != null) View.VISIBLE else View.GONE
+                            if (area != null) {
+                                viewBinding.conditionDetectionArea.text = context.getString(
+                                    R.string.dialog_condition_area, area.left, area.top, area.right, area.bottom
+                                )
                             }
                         }
                     }

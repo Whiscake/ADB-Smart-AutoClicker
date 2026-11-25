@@ -62,6 +62,18 @@ interface ImageDetector : AutoCloseable {
      * @return the results of the detection.
      */
     fun detectCondition(conditionBitmap: Bitmap, position: Rect, threshold: Int): DetectionResult
+
+    /**
+     * Detect if the bitmap is anywhere inside an area of the current screen bitmap.
+     * [setupDetection] must have been called first with the content of the screen.
+     *
+     * @param conditionBitmap the condition to detect in the screen.
+     * @param area the area of the screen searched for the condition.
+     * @param threshold the allowed error threshold allowed for the condition.
+     *
+     * @return the results of the detection, with the position in screen coordinates.
+     */
+    fun detectConditionInArea(conditionBitmap: Bitmap, area: Rect, threshold: Int): DetectionResult
 }
 
 /** The maximum detection quality for the algorithm. */

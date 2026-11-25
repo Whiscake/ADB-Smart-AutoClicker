@@ -249,4 +249,12 @@
     <string name="tutorial_end_title">C\'est prêt</string>
     <string name="tutorial_end_text">Pendant qu\'une configuration tourne, le menu flottant la lance et l\'arrête : un seul appui sur lecture ou stop agit tout de suite.</string>
     <string name="content_desc_show_token">Afficher ou masquer le jeton</string>
+
+    <string name="dialog_event_config_level_title">Priorité</string>
+    <string name="dialog_event_config_level_normal">Normale : vérifié dans l\'ordre de la liste</string>
+    <string name="dialog_event_config_level_value">Niveau %1$d : vérifié avant les niveaux inférieurs</string>
+    <string name="event_level_badge">★%1$d</string>
+    <string name="dialog_condition_type_in_area">N\'importe où dans une zone</string>
+    <string name="dialog_condition_area">Zone [%1$d,%2$d] [%3$d,%4$d], touchez pour la choisir à l\'écran</string>
+
 </resources>

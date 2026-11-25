@@ -24,6 +24,9 @@ import androidx.core.content.ContextCompat
 
 import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.domain.Action
+import com.buzbuz.smartautoclicker.domain.Condition
+import com.buzbuz.smartautoclicker.domain.EXACT
+import com.buzbuz.smartautoclicker.domain.IN_AREA
 
 /**
  * Get the icon for a given action.
@@ -37,6 +40,15 @@ fun Action.getIconRes() : Int =
         is Action.Pause -> R.drawable.ic_wait_aligned
         is Action.Intent -> R.drawable.ic_intent
         is Action.Adb -> R.drawable.ic_intent
+    }
+
+/** @return the icon of the detection type of this condition. */
+@DrawableRes
+fun Condition.getDetectionIconRes(): Int =
+    when (detectionType) {
+        EXACT -> R.drawable.ic_detect_exact
+        IN_AREA -> R.drawable.ic_detect_in_area
+        else -> R.drawable.ic_detect_whole_screen
     }
 
 /** @param color the tint color to apply to the ImageView. */

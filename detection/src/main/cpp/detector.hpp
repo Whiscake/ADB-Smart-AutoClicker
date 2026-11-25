@@ -68,6 +68,8 @@ namespace smartautoclicker {
 
         double getColorDiff(const cv::Mat& image, const cv::Mat& condition);
 
+        void search(const cv::Mat& image, const cv::Mat& condition, int threshold, const cv::Point& offset);
+
     public:
 
         Detector() = default;
@@ -77,6 +79,8 @@ namespace smartautoclicker {
         DetectionResult detectCondition(JNIEnv *env, jobject conditionImage, int threshold);
 
         DetectionResult detectCondition(JNIEnv *env, jobject conditionImage, int x, int y, int width, int height, int threshold);
+
+        DetectionResult detectConditionInArea(JNIEnv *env, jobject conditionImage, int x, int y, int width, int height, int threshold);
     };
 }
 

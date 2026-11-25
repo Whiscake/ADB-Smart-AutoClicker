@@ -562,8 +562,34 @@ class ScenarioSerializerTests {
                 .deserializeConditionsCompat()
 
             assertEquals(DETECTION_TYPE_LOWER_BOUND, conditions[0].detectionType)
-            assertEquals(DETECTION_TYPE_UPPER_BOUND, conditions[1].detectionType)
+            assertEquals(DETECTION_TYPE_WHOLE_SCREEN, conditions[1].detectionType)
             assertEquals(DETECTION_TYPE_DEFAULT_VALUE, conditions[2].detectionType)
+        }
+    }
+
+    @Test
+    fun deserialization_condition_inArea() {
+        val condition = JsonObject(mapOf(
+            "id" to JsonPrimitive(1),
+            "eventId" to JsonPrimitive(1),
+            "path" to JsonPrimitive("/Toto/Tutu"),
+            "areaLeft" to JsonPrimitive(1),
+            "areaTop" to JsonPrimitive(2),
+            "areaRight" to JsonPrimitive(10),
+            "areaBottom" to JsonPrimitive(20),
+            "detectionType" to JsonPrimitive(DETECTION_TYPE_IN_AREA),
+            "detectionAreaLeft" to JsonPrimitive(0),
+            "detectionAreaTop" to JsonPrimitive(0),
+            "detectionAreaRight" to JsonPrimitive(100),
+            "detectionAreaBottom" to JsonPrimitive(200),
+        ))
+
+        ScenarioSerializer().apply {
+            val conditions = JsonArray(listOf(condition)).deserializeConditionsCompat()
+
+            assertEquals(DETECTION_TYPE_IN_AREA, conditions[0].detectionType)
+            assertEquals(100, conditions[0].detectionAreaRight)
+            assertEquals(200, conditions[0].detectionAreaBottom)
         }
     }
 
