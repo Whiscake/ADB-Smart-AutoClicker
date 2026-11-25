@@ -303,4 +303,8 @@
     <string name="dialog_settings_menu_compact">Compact: only pause while a config runs, drag it to move the menu</string>
     <string name="dialog_settings_menu_scale">Size: %1$d%%</string>
 
+    <string name="dialog_news_whats_new">What\'s new in %1$s</string>
+    <string name="dialog_news_previous">Previous versions</string>
+    <string name="dialog_news_version">Version %1$s</string>
+
 </resources>

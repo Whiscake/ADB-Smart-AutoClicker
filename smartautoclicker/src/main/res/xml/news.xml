@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * Copyright (C) 2026 Whiscake
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; If not, see <http://www.gnu.org/licenses/>.
+-->
+<!-- One version block per release, the newest first. Each block holds feature, fix, balance and debug entries. -->
+<news>
+
+    <version name="1.8.0">
+        <feature>New name: SmartAutoclicker+</feature>
+        <feature>Priority: each event has a level from 0 to 5. Higher levels are checked first, events of the same level in list order. A ★ shows the level in the event list</feature>
+        <feature>A condition can be searched anywhere in an area you draw on the screen, besides its exact position or the whole screen</feature>
+        <feature>Library: Preview shows the events of a config, its condition images, its clicks on a map of the screen and its ADB actions in red, without importing it</feature>
+        <feature>Creators: with a creator code in Settings, Post sends a config to the library, online for everyone a few minutes later</feature>
+        <feature>Settings: a compact floating menu that shows only pause while a config runs, and the size of the menu buttons</feature>
+        <feature>Settings: the bridge section shows only when ADB actions are on; the library address is no longer there</feature>
+        <feature>News: what is new in this version comes first, the older versions are below</feature>
+        <balance>A condition searched in an area is found faster than on the whole screen</balance>
+    </version>
+
+    <version name="1.7.1">
+        <fix>The clicker could freeze for good on a screen (pause and play did not help, only turning it off and on): the detection waited on itself while loading a condition image. Condition images are now loaded on the detection thread itself</fix>
+    </version>
+
+    <version name="1.7.0">
+        <feature>Library: each config shows the date it was added or last updated, next to it and in its info page</feature>
+        <feature>Library: the list starts with the newest configs; Sort switches to names</feature>
+        <fix>When the emulator stops sending screen images (for example after the computer screen went to sleep), the clicker starts the screen capture again by itself instead of standing still</fix>
+    </version>
+
+    <version name="1.6.0">
+        <feature>Library: ready-made configs to download, with an info page, colored tags, search and filters by resolution, author and tags</feature>
+        <feature>A red ! on the Library button when the library changes, and on the i button when a new version of the clicker is out</feature>
+        <feature>News page and a tutorial of the config list, from the i button</feature>
+        <feature>Settings: the ADB bridge used by ADB actions with empty fields, a switch for ADB actions and the library address</feature>
+        <feature>Each config shows the resolution it was made for, set from the pencil with Resolution</feature>
+        <feature>Export and delete several configs at once</feature>
+        <feature>Dual can resume the last config, export, import and set the bridge without opening the app</feature>
+        <feature>Play and stop in the floating menu act on the first touch</feature>
+        <feature>The bridge token is hidden behind dots, the eye next to it shows it</feature>
+        <feature>Dual can open a config by its name and press play on it when it is already open</feature>
+        <fix>Tapping a config while selecting configs to export or delete selects it instead of starting it</fix>
+        <fix>The floating menu opens in the top right corner until you move it</fix>
+        <fix>Two condition images with the same hash no longer replace each other when saving or importing</fix>
+        <fix>A config downloaded from the Library takes the resolution written in the library; other imports no longer guess it</fix>
+        <balance>Detection waits 10 ms when there is no new screen image instead of spinning, using less CPU</balance>
+        <balance>After an error, detection waits half a second before the next image</balance>
+        <debug>An action that fails is skipped and logged, the config keeps running</debug>
+        <debug>An image that fails is logged and detection goes on with the next one</debug>
+        <debug>A whole-screen condition bigger than the screen is skipped instead of closing the app</debug>
+        <debug>A damaged condition image is ignored instead of closing the app</debug>
+        <debug>Export and import requests from Dual always answer, even when they fail</debug>
+    </version>
+
+</news>

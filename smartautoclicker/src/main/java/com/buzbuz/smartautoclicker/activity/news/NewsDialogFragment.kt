@@ -24,14 +24,18 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
 import android.text.style.ForegroundColorSpan
 import android.text.style.LeadingMarginSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 
-import androidx.annotation.ArrayRes
+import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -43,8 +47,16 @@ import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.databinding.DialogNewsBinding
 import com.buzbuz.smartautoclicker.databinding.ViewLibraryTitleBinding
 
-/** What changed in this version of the clicker, and the newer published version when there is one. */
+/**
+ * What changed in this version of the clicker, and the newer published version when there is one. The older versions
+ * are listed below, closed until tapped.
+ */
 class NewsDialogFragment : DialogFragment() {
+
+    /** True when the list of the older versions is open. */
+    private var showPrevious = false
+    /** The older versions opened to show their changes. */
+    private val openVersions = mutableSetOf<String>()
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val binding = DialogNewsBinding.inflate(layoutInflater)
@@ -53,7 +65,9 @@ class NewsDialogFragment : DialogFragment() {
             btnFilter.visibility = View.GONE
         }
 
-        binding.changes.text = changes(binding.changes.paint.measureText(BULLET).toInt())
+        val versions = requireContext().readNews()
+        binding.changes.movementMethod = LinkMovementMethod.getInstance()
+        binding.changes.showChanges(versions)
         RemoteStatus.release.value?.let { release ->
             binding.update.visibility = View.VISIBLE
             binding.updateTitle.text = getString(R.string.dialog_news_update_title, release.name)
@@ -74,24 +88,71 @@ class NewsDialogFragment : DialogFragment() {
     }
 
     /** The four sections of this version's changes, each item a bullet with its next lines aligned after the bullet. */
-    private fun changes(indent: Int): CharSequence = SpannableStringBuilder().apply {
+    /** Show the newest version opened, then the older ones, opened or closed as the user left them. */
+    private fun TextView.showChanges(versions: List<NewsVersion>) {
+        val indent = paint.measureText(BULLET).toInt()
         val items = mutableListOf<IntRange>()
-        section(R.string.dialog_news_features, R.array.news_features, R.color.primary, items)
-        section(R.string.dialog_news_fixes, R.array.news_fixes, R.color.badge, items)
-        section(R.string.dialog_news_balance, R.array.news_balance, R.color.library, items)
-        section(R.string.dialog_news_debug, R.array.news_debug, R.color.accent, items)
-        items.forEach { setSpan(LeadingMarginSpan.Standard(0, indent), it.first, it.last, Spanned.SPAN_PARAGRAPH) }
+        text = SpannableStringBuilder().apply {
+            versions.firstOrNull()?.let { newest ->
+                title(getString(R.string.dialog_news_whats_new, newest.name), 1.25f)
+                changes(newest, items)
+            }
+
+            val older = versions.drop(1)
+            if (older.isEmpty()) return@apply
+            append("\n")
+            toggle(getString(R.string.dialog_news_previous), showPrevious, 1.15f) {
+                showPrevious = !showPrevious
+                showChanges(versions)
+            }
+            if (!showPrevious) return@apply
+            older.forEach { version ->
+                val open = version.name in openVersions
+                toggle(getString(R.string.dialog_news_version, version.name), open, 1.05f) {
+                    if (!openVersions.remove(version.name)) openVersions.add(version.name)
+                    showChanges(versions)
+                }
+                if (open) changes(version, items)
+            }
+        }.apply {
+            items.forEach { setSpan(LeadingMarginSpan.Standard(0, indent), it.first, it.last, Spanned.SPAN_PARAGRAPH) }
+        }
+    }
+
+    private fun SpannableStringBuilder.changes(version: NewsVersion, items: MutableList<IntRange>) {
+        section(R.string.dialog_news_features, version.features, R.color.primary, items)
+        section(R.string.dialog_news_fixes, version.fixes, R.color.badge, items)
+        section(R.string.dialog_news_balance, version.balance, R.color.library, items)
+        section(R.string.dialog_news_debug, version.debug, R.color.accent, items)
+    }
+
+    private fun SpannableStringBuilder.title(text: String, size: Float) {
+        val start = length
+        append(text).append("\n")
+        setSpan(StyleSpan(Typeface.BOLD), start, length, SPAN)
+        setSpan(RelativeSizeSpan(size), start, length, SPAN)
+    }
+
+    /** A title with an arrow, opened or closed, that runs [onClick] when tapped. */
+    private fun SpannableStringBuilder.toggle(text: String, open: Boolean, size: Float, onClick: () -> Unit) {
+        val start = length
+        title((if (open) ARROW_OPEN else ARROW_CLOSED) + text, size)
+        setSpan(object : ClickableSpan() {
+            override fun onClick(widget: View) = onClick()
+            override fun updateDrawState(paint: TextPaint) {
+                paint.isUnderlineText = false
+            }
+        }, start, length - 1, SPAN)
     }
 
     private fun SpannableStringBuilder.section(
         @StringRes title: Int,
-        @ArrayRes items: Int,
-        color: Int,
+        entries: List<String>,
+        @ColorRes color: Int,
         ranges: MutableList<IntRange>,
     ) {
-        val entries = resources.getStringArray(items)
         if (entries.isEmpty()) return
-        if (isNotEmpty()) append("\n")
+        append("\n")
         val start = length
         append(getString(title)).append("\n")
         setSpan(ForegroundColorSpan(ContextCompat.getColor(requireContext(), color)), start, length, SPAN)
@@ -119,3 +180,5 @@ class NewsDialogFragment : DialogFragment() {
 
 private const val SPAN = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
 private const val BULLET = "\u2022  "
+private const val ARROW_OPEN = "\u25BE  "
+private const val ARROW_CLOSED = "\u25B8  "

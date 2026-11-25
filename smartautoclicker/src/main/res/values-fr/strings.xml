@@ -261,4 +261,8 @@
     <string name="dialog_settings_menu_compact">Compact : seulement pause pendant qu\'une config tourne, faites-le glisser pour déplacer le menu</string>
     <string name="dialog_settings_menu_scale">Taille : %1$d %%</string>
 
+    <string name="dialog_news_whats_new">Nouveautés de la %1$s</string>
+    <string name="dialog_news_previous">Versions précédentes</string>
+    <string name="dialog_news_version">Version %1$s</string>
+
 </resources>

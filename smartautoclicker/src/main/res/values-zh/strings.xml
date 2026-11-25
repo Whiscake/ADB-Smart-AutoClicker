@@ -289,4 +289,8 @@
     <string name="dialog_settings_menu_compact">紧凑：配置运行时只显示暂停键，拖动它可移动菜单</string>
     <string name="dialog_settings_menu_scale">大小：%1$d%%</string>
 
+    <string name="dialog_news_whats_new">%1$s 新内容</string>
+    <string name="dialog_news_previous">以前的版本</string>
+    <string name="dialog_news_version">版本 %1$s</string>
+
 </resources>
