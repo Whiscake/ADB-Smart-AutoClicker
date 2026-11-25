@@ -72,19 +72,6 @@
                 android:layout_width="match_parent"
                 tools:text="900x1600"/>
 
-            <com.buzbuz.smartautoclicker.activity.library.ScreenMapView
-                android:id="@+id/map"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/preview_map_height"
-                android:layout_marginTop="@dimen/margin_vertical_small"/>
-
-            <TextView
-                style="@style/LibraryInfoValue"
-                android:layout_width="match_parent"
-                android:layout_marginTop="@dimen/margin_vertical_small"
-                android:textSize="@dimen/text_size_preview_small"
-                android:text="@string/dialog_preview_legend"/>
-
             <LinearLayout
                 android:id="@+id/events"
                 android:layout_width="match_parent"

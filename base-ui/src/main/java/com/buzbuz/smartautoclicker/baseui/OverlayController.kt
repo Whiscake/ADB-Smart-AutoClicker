@@ -52,6 +52,10 @@ abstract class OverlayController(protected val context: Context) : LifecycleOwne
      * Null if none has been shown, or if a previous sub OverlayController has been dismissed.
      */
     private var subOverlayController: OverlayController? = null
+    /** The overlay this one was opened from, if any. */
+    private var parentController: OverlayController? = null
+    /** The overlays hidden by [showSubOverlayAlone], shown again when its sub overlay is dismissed. */
+    private var hiddenForSubOverlay: List<OverlayController> = emptyList()
     /**
      * Listener called when the overlay shown by the controller is dismissed.
      * Null unless the overlay is shown.
@@ -169,6 +173,7 @@ abstract class OverlayController(protected val context: Context) : LifecycleOwne
         Log.d(TAG, "show sub overlay: ${overlayController.hashCode()}; hide=$hideCurrent; parent=${hashCode()}")
 
         subOverlayController = overlayController
+        overlayController.parentController = this
         stop(hideCurrent)
 
         overlayController.create { onSubOverlayDismissed(overlayController) }
@@ -179,11 +184,31 @@ abstract class OverlayController(protected val context: Context) : LifecycleOwne
      *
      * @param dismissedOverlay the sub overlay dismissed.
      */
+    /**
+     * Show a sub overlay alone on the screen: this overlay and all the ones it was opened from are hidden until the sub
+     * overlay is dismissed, as needed to capture the screen.
+     *
+     * @param overlayController the sub overlay to show.
+     */
+    protected fun showSubOverlayAlone(overlayController: OverlayController) {
+        hiddenForSubOverlay = generateSequence(parentController) { it.parentController }.toList()
+        hiddenForSubOverlay.forEach { it.setHiddenBehind(true) }
+        showSubOverlay(overlayController, true)
+    }
+
+    /**
+     * Hide or show the ui of this overlay while one opened from it is shown alone, without changing its lifecycle.
+     * @param hidden true to hide the ui, false to show it again.
+     */
+    internal open fun setHiddenBehind(hidden: Boolean) = Unit
+
     private fun onSubOverlayDismissed(dismissedOverlay: OverlayController) {
         Log.d(TAG, "sub overlay dismissed: ${dismissedOverlay.hashCode()}; parent=${hashCode()}")
 
         if (dismissedOverlay == subOverlayController) {
             subOverlayController = null
+            hiddenForSubOverlay.forEach { it.setHiddenBehind(false) }
+            hiddenForSubOverlay = emptyList()
 
             if (lifecycleRegistry.currentState == Lifecycle.State.DESTROYED) return
 

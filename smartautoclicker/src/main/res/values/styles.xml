@@ -213,6 +213,20 @@
         <item name="android:textSize">@dimen/text_size_big</item>
     </style>
 
+    <style name="DetectionChoice">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingTop">@dimen/margin_vertical_small</item>
+        <item name="android:paddingBottom">@dimen/margin_vertical_small</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">@dimen/margin_vertical_mini</item>
+        <item name="android:textSize">@dimen/text_size_preview_small</item>
+        <item name="android:background">@drawable/bg_detection_choice</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
     <style name="LevelBadge">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

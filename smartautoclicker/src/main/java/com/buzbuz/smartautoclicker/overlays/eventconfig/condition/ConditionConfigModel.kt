@@ -24,9 +24,8 @@ import com.buzbuz.smartautoclicker.baseui.OverlayViewModel
 import com.buzbuz.smartautoclicker.baseui.ScreenMetrics
 import com.buzbuz.smartautoclicker.domain.Repository
 import com.buzbuz.smartautoclicker.domain.Condition
-import com.buzbuz.smartautoclicker.domain.EXACT
+import com.buzbuz.smartautoclicker.domain.DetectionType
 import com.buzbuz.smartautoclicker.domain.IN_AREA
-import com.buzbuz.smartautoclicker.domain.WHOLE_SCREEN
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -54,11 +53,10 @@ class ConditionConfigModel(context: Context) : OverlayViewModel(context) {
     val name: Flow<String?> = configuredCondition.map { it?.name }.take(1)
     /** Tells if the condition should be present or not on the screen. */
     val shouldBeDetected: Flow<Boolean> = configuredCondition.mapNotNull { it?.shouldBeDetected }
-    /** The type of detection currently selected by the user. */
-    val detectionType: Flow<Int> = configuredCondition.mapNotNull { it?.detectionType }
-    /** The area searched by an in area detection, null for the other detection types. */
-    val detectionArea: Flow<Rect?> = configuredCondition.map { condition ->
-        condition?.detectionArea?.takeIf { condition.detectionType == IN_AREA }
+    /** The type of detection currently selected by the user, with the area searched by an in area detection. */
+    val detection: Flow<Pair<Int, Rect?>> = configuredCondition.mapNotNull { condition ->
+        condition ?: return@mapNotNull null
+        condition.detectionType to condition.detectionArea?.takeIf { condition.detectionType == IN_AREA }
     }
     /** The condition threshold value currently edited by the user. */
     val threshold: Flow<Int> = configuredCondition.mapNotNull { it?.threshold }
@@ -103,22 +101,20 @@ class ConditionConfigModel(context: Context) : OverlayViewModel(context) {
     }
 
     /**
-     * Go to the next detection type: exact, whole screen, in area. Entering in area without an area yet searches around
-     * the condition, its own size on every side.
+     * Set the detection type: exact, whole screen or in area. Choosing in area without an area yet searches around the
+     * condition, its own size on every side.
+     *
+     * @param type the new detection type.
      */
-    fun toggleDetectionType() {
+    fun setDetectionType(@DetectionType type: Int) {
         configuredCondition.value?.let { condition ->
-            configuredCondition.value = when (condition.detectionType) {
-                EXACT -> condition.copy(detectionType = WHOLE_SCREEN)
-                WHOLE_SCREEN -> condition.copy(
-                    detectionType = IN_AREA,
-                    detectionArea = condition.detectionArea ?: fitted(condition, Rect(condition.area).apply {
-                        inset(-condition.area.width(), -condition.area.height())
-                    }),
-                )
-                else -> condition.copy(detectionType = EXACT)
-            }
-        } ?: throw IllegalStateException("Can't toggle condition detection type, condition is null!")
+            configuredCondition.value = condition.copy(
+                detectionType = type,
+                detectionArea = condition.detectionArea ?: if (type != IN_AREA) null else fitted(condition, Rect(condition.area).apply {
+                    inset(-condition.area.width(), -condition.area.height())
+                }),
+            )
+        } ?: throw IllegalStateException("Can't set condition detection type, condition is null!")
     }
 
     /**

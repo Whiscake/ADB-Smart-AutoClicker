@@ -110,36 +110,55 @@
 
                 <include layout="@layout/include_view_separator"/>
 
-                <TextView
-                    android:id="@+id/condition_detection_type"
-                    style="@style/ItemView.Small"
-                    android:gravity="center_vertical"
-                    android:textSize="@dimen/text_size_list_item_text"
-                    android:drawablePadding="@dimen/margin_horizontal_small"
-                    tools:drawableEnd="@drawable/ic_chevron"
-                    tools:text="@string/dialog_condition_type_whole_screen"/>
-
                 <LinearLayout
-                    android:id="@+id/layout_detection_area"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone"
-                    tools:visibility="visible">
-
-                    <include layout="@layout/include_view_separator"/>
+                    android:layout_margin="@dimen/margin_horizontal_small"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/condition_detection_area"
-                        style="@style/ItemView.Small"
-                        android:gravity="center_vertical"
-                        android:textSize="@dimen/text_size_list_item_text"
-                        android:drawablePadding="@dimen/margin_horizontal_small"
-                        app:drawableStartCompat="@drawable/ic_detect_in_area"
-                        app:drawableEndCompat="@drawable/ic_chevron"
-                        tools:text="@string/dialog_condition_area"/>
+                        android:id="@+id/choice_exact"
+                        style="@style/DetectionChoice"
+                        android:text="@string/dialog_condition_choice_exact"
+                        app:drawableTopCompat="@drawable/ic_detect_exact"/>
+
+                    <TextView
+                        android:id="@+id/choice_whole_screen"
+                        style="@style/DetectionChoice"
+                        android:layout_marginStart="@dimen/choice_gap"
+                        android:text="@string/dialog_condition_choice_whole_screen"
+                        app:drawableTopCompat="@drawable/ic_detect_whole_screen"/>
+
+                    <TextView
+                        android:id="@+id/choice_in_area"
+                        style="@style/DetectionChoice"
+                        android:layout_marginStart="@dimen/choice_gap"
+                        android:text="@string/dialog_condition_choice_in_area"
+                        app:drawableTopCompat="@drawable/ic_detect_in_area"/>
 
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/condition_detection_type"
+                    style="@style/LibraryInfoValue"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="@dimen/margin_horizontal_small"
+                    android:layout_marginEnd="@dimen/margin_horizontal_small"
+                    android:layout_marginBottom="@dimen/margin_vertical_small"
+                    android:textSize="@dimen/text_size_preview_small"
+                    tools:text="@string/dialog_condition_area"/>
+
+                <Button
+                    android:id="@+id/btn_select_area"
+                    style="@style/Widget.AppCompat.Button.Colored"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_horizontal_small"
+                    android:layout_marginEnd="@dimen/margin_horizontal_small"
+                    android:layout_marginBottom="@dimen/margin_vertical_small"
+                    android:text="@string/dialog_condition_select_area"
+                    android:visibility="gone"
+                    tools:visibility="visible"/>
 
             </LinearLayout>
 

@@ -22,6 +22,7 @@ import android.widget.ImageView
 import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MIN
+import com.buzbuz.smartautoclicker.domain.levelArrows
 import com.buzbuz.smartautoclicker.databinding.ItemEventBinding
 import com.buzbuz.smartautoclicker.overlays.eventlist.EDITION
 import com.buzbuz.smartautoclicker.overlays.eventlist.Mode
@@ -45,7 +46,7 @@ fun ItemEventBinding.bindEvent(
     name.text = event.name
     level.apply {
         visibility = if (event.level > EVENT_LEVEL_MIN) View.VISIBLE else View.GONE
-        text = root.context.getString(R.string.event_level_badge, event.level)
+        text = levelArrows(event.level)
     }
 
     actionsLayout.removeAllViews()

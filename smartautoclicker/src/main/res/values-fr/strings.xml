@@ -251,11 +251,8 @@
 
     <string name="dialog_event_config_level_title">Priorité</string>
     <string name="dialog_event_config_level_normal">Normale : vérifié dans l\'ordre de la liste</string>
-    <string name="dialog_event_config_level_value">Niveau %1$d : vérifié avant les niveaux inférieurs</string>
-    <string name="event_level_badge">★%1$d</string>
-    <string name="dialog_condition_type_in_area">N\'importe où dans une zone</string>
-    <string name="dialog_condition_area">Zone [%1$d,%2$d] [%3$d,%4$d], touchez pour la choisir à l\'écran</string>
-
+    <string name="dialog_event_config_level_value">Niveau %1$d %2$s : vérifié avant les niveaux inférieurs</string>
+    <string name="dialog_condition_area">Cherchée dans la zone [%1$d,%2$d] [%3$d,%4$d]</string>
     <string name="dialog_settings_menu_title">Menu flottant</string>
     <string name="dialog_settings_menu_base">Normal : tous les boutons</string>
     <string name="dialog_settings_menu_compact">Compact : seulement pause pendant qu\'une config tourne, faites-le glisser pour déplacer le menu</string>
@@ -271,7 +268,6 @@
     <string name="dialog_preview_empty">elle n\'a aucun scénario</string>
     <string name="dialog_preview_adb_warning">Cette config lance des commandes ADB sur l\'ordinateur du bridge. Lisez-les, en rouge ci-dessous, avant de la télécharger.</string>
     <string name="dialog_preview_screen">Faite pour %1$dx%2$d · %3$d événements</string>
-    <string name="dialog_preview_legend">Vert : images des conditions · Tirets bleus : zones de recherche · Orange : clics · Flèches bleues : glissements. Les numéros sont ceux des événements ci-dessous.</string>
     <string name="dialog_preview_event">%1$d. %2$s</string>
     <string name="dialog_preview_operator_and">Toutes les conditions doivent être remplies</string>
     <string name="dialog_preview_operator_or">Une seule des conditions suffit</string>
@@ -310,5 +306,10 @@
     <string name="dialog_post_error">Non envoyée : %1$s</string>
     <string name="dialog_post_zip_error">la config n\'a pas pu être exportée</string>
     <string name="dialog_post_no_code">Entrez un code créateur dans les réglages pour publier des configs.</string>
+
+    <string name="dialog_condition_choice_exact">À sa position</string>
+    <string name="dialog_condition_choice_whole_screen">Partout</string>
+    <string name="dialog_condition_choice_in_area">Dans une zone</string>
+    <string name="dialog_condition_select_area">Choisir la zone à l\'écran</string>
 
 </resources>

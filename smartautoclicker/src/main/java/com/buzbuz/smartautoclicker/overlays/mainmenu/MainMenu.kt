@@ -17,6 +17,7 @@
 package com.buzbuz.smartautoclicker.overlays.mainmenu
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -24,11 +25,13 @@ import android.view.ViewGroup
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.TextView
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.vectordrawable.graphics.drawable.Animatable2Compat
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 
 import com.buzbuz.smartautoclicker.R
@@ -68,6 +71,12 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
     /** Animation from pause to play. */
     private val pauseToPlayDrawable =
         AnimatedVectorDrawableCompat.create(context, R.drawable.anim_pause_play)!!
+
+    init {
+        // The last frame of the morph is made of two halves that show a seam on small buttons: end on the plain icons.
+        playToPauseDrawable.onEnd { getMenuItemView<ImageView>(R.id.btn_play)?.setImageResource(R.drawable.ic_pause) }
+        pauseToPlayDrawable.onEnd { getMenuItemView<ImageView>(R.id.btn_play)?.setImageResource(R.drawable.ic_play_arrow) }
+    }
 
     /** Tells if the detecting state have never been updated. Use to skip animation the first time. */
     private var isFirstStateUpdate = true
@@ -274,4 +283,11 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
             }
         }
     }
+}
+
+/** Run [action] each time this animation ends. */
+private fun AnimatedVectorDrawableCompat.onEnd(action: () -> Unit) {
+    registerAnimationCallback(object : Animatable2Compat.AnimationCallback() {
+        override fun onAnimationEnd(drawable: Drawable?) = action()
+    })
 }

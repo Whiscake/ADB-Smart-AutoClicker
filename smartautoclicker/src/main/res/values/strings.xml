@@ -293,11 +293,8 @@
 
     <string name="dialog_event_config_level_title">Priority</string>
     <string name="dialog_event_config_level_normal">Normal: checked in list order</string>
-    <string name="dialog_event_config_level_value">Level %1$d: checked before the lower levels</string>
-    <string name="event_level_badge">★%1$d</string>
-    <string name="dialog_condition_type_in_area">Anywhere in an area</string>
-    <string name="dialog_condition_area">Area [%1$d,%2$d] [%3$d,%4$d], tap to select it on the screen</string>
-
+    <string name="dialog_event_config_level_value">Level %1$d %2$s: checked before the lower levels</string>
+    <string name="dialog_condition_area">Searched in the area [%1$d,%2$d] [%3$d,%4$d]</string>
     <string name="dialog_settings_menu_title">Floating menu</string>
     <string name="dialog_settings_menu_base">Base: all the buttons</string>
     <string name="dialog_settings_menu_compact">Compact: only pause while a config runs, drag it to move the menu</string>
@@ -313,7 +310,6 @@
     <string name="dialog_preview_empty">it has no scenario</string>
     <string name="dialog_preview_adb_warning">This config runs ADB commands on the computer of the bridge. Read them, in red below, before downloading it.</string>
     <string name="dialog_preview_screen">Made for %1$dx%2$d · %3$d events</string>
-    <string name="dialog_preview_legend">Green: condition images · Blue dashes: search areas · Orange: clicks · Blue arrows: swipes. The numbers are the events below.</string>
     <string name="dialog_preview_event">%1$d. %2$s</string>
     <string name="dialog_preview_operator_and">All the conditions must be fulfilled</string>
     <string name="dialog_preview_operator_or">One of the conditions is enough</string>
@@ -352,5 +348,10 @@
     <string name="dialog_post_error">Not sent: %1$s</string>
     <string name="dialog_post_zip_error">the config could not be exported</string>
     <string name="dialog_post_no_code">Set a creator code in Settings to post configs.</string>
+
+    <string name="dialog_condition_choice_exact">At its position</string>
+    <string name="dialog_condition_choice_whole_screen">Anywhere</string>
+    <string name="dialog_condition_choice_in_area">In an area</string>
+    <string name="dialog_condition_select_area">Select the area on the screen</string>
 
 </resources>

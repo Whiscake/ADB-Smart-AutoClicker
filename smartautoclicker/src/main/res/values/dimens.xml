@@ -73,5 +73,7 @@
     <dimen name="preview_condition_max_width">96dp</dimen>
     <dimen name="preview_condition_max_height">64dp</dimen>
     <dimen name="text_size_preview_small">13sp</dimen>
+    <dimen name="choice_radius">6dp</dimen>
+    <dimen name="choice_gap">6dp</dimen>
 
 </resources>

@@ -26,11 +26,21 @@
     <include layout="@layout/include_view_separator"/>
 
     <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_vertical_small"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="?attr/selectableItemBackground">
+
+        <TextView
+            android:id="@+id/arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_horizontal_small"
+            android:textSize="@dimen/text_size_list_item_text_big"
+            tools:text="▸"/>
 
         <TextView
             android:id="@+id/name"
@@ -56,6 +66,14 @@
         android:layout_width="match_parent"
         android:textSize="@dimen/text_size_preview_small"
         tools:text="@string/dialog_preview_operator_and"/>
+
+    <com.buzbuz.smartautoclicker.activity.library.ScreenMapView
+        android:id="@+id/map"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/preview_map_height"
+        android:layout_marginTop="@dimen/margin_vertical_small"
+        android:visibility="gone"
+        tools:visibility="visible"/>
 
     <LinearLayout
         android:id="@+id/conditions"

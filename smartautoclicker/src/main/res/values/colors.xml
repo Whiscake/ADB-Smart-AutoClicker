@@ -26,6 +26,9 @@
     <color name="level">#FB8C00</color>
     <color name="previewScreen">#263238</color>
     <color name="previewAdb">#D32F2F</color>
+    <color name="choiceSelected">#1A4CAF50</color>
+    <color name="choiceBorder">#BDBDBD</color>
+    <color name="textHintDark">#757575</color>
 
     <color name="textTitle">#FFFFFF</color>
     <color name="textHint">#88FFFFFF</color>

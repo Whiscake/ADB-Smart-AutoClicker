@@ -68,20 +68,22 @@ Android refuses the update, export your configs, uninstall it, install this one 
 
 **New**
 - **Priority levels**: each event has a level from 0 to 5 (event settings, **Priority**). Higher levels are checked
-  first, events of the same level in list order, and a ★ shows the level in the event list. Only one event runs per
+  first, events of the same level in list order, and up arrows show the level in the event list (one for 1 and 2, two
+  for 3 and 4, three for 5). Only one event runs per
   screen check, so an event with a high level that is always on screen keeps the ones below waiting.
 - **Search in an area**: besides its exact position or the whole screen, a condition can be searched anywhere in an
-  area drawn on the screen (tap the detection type until **Anywhere in an area**, then the area row). It is faster
+  area selected on the screen (**In an area**, then **Select the area on the screen**). It is faster
   than the whole screen, and a click on the condition goes where it was found.
-- **Library preview**: the info page of a config has a **Preview** with its events, condition images, actions and a
-  map of the screen with where it searches, clicks and swipes. ADB actions are shown in red with their command, so you
+- **Library preview**: the info page of a config has a **Preview** with its events, condition images and actions; the
+  arrow of an event opens a map of the screen with where it searches, clicks and swipes, numbered like its conditions
+  and actions. ADB actions are shown in red with their command, so you
   can see what a config would run on your computer before downloading it. Nothing is imported, and the files of the
   preview are deleted when it closes.
 - **Post (creators)**: with a creator code in **Settings → Creator**, each config of the list has a **Post** button
   that sends it to the library, online for everyone a few minutes later. The author comes from the code, and posting
   again with the same name updates one's own config. See the library README for how codes are made.
 - **Compact floating menu** (Settings): only the pause button stays while a config runs, dragged to move the menu; the
-  whole menu comes back on pause. The size of the menu buttons goes from 70% to 150%.
+  whole menu comes back on pause. The size of the menu buttons goes from 50% to 150%.
 - **News by version**: the news page shows what is new in this version first, and the older versions below.
 - **Library** (button next to the settings): ready-made configs listed in
   [ykwp-clicker-library](https://github.com/barone138/ykwp-clicker-library), with an info page (author, resolution,

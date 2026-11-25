@@ -23,6 +23,10 @@ import android.graphics.Point
 import android.graphics.Rect
 import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.util.TypedValue
 import android.view.View
 import android.widget.LinearLayout
@@ -48,6 +52,7 @@ import com.buzbuz.smartautoclicker.domain.EXACT
 import com.buzbuz.smartautoclicker.domain.IN_AREA
 import com.buzbuz.smartautoclicker.domain.Repository
 import com.buzbuz.smartautoclicker.domain.inCheckOrder
+import com.buzbuz.smartautoclicker.domain.levelArrows
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -59,9 +64,10 @@ import java.nio.ByteBuffer
 import java.util.UUID
 
 /**
- * Shows what a library config does before it is downloaded: its events, their condition images and actions, and a map
- * of the screen with where it searches, clicks and swipes. ADB actions are shown in red. Nothing is imported, and the
- * files read for the preview are deleted when it closes.
+ * Shows what a library config does before it is downloaded: its events with their condition images and actions, each
+ * with a map of the screen opened by its arrow, showing where it searches, clicks and swipes. The numbers and colors of
+ * the map are the ones of the conditions and actions written below it. ADB actions are shown in red. Nothing is
+ * imported, and the files read for the preview are deleted when it closes.
  */
 class LibraryPreviewDialogFragment : DialogFragment() {
 
@@ -112,43 +118,50 @@ class LibraryPreviewDialogFragment : DialogFragment() {
     }
 
     private suspend fun show(contents: List<BackupPreview>) {
-        val screen = contents.first().screen
-        val marks = mutableListOf<ScreenMapView.Mark>()
+        val screen = contents.first().screen.let { Point(minOf(it.x, it.y), maxOf(it.x, it.y)) }
         var number = 0
         var hasAdb = false
 
         contents.forEach { content ->
             content.events.inCheckOrder().forEach { event ->
                 number++
+                val marks = mutableListOf<ScreenMapView.Mark>()
                 val item = ItemPreviewEventBinding.inflate(layoutInflater, binding.events, true)
                 item.name.text = getString(R.string.dialog_preview_event, number, event.name)
                 item.level.visibility = if (event.level > EVENT_LEVEL_MIN) View.VISIBLE else View.GONE
-                item.level.text = getString(R.string.event_level_badge, event.level)
+                item.level.text = levelArrows(event.level)
                 item.details.text = listOfNotNull(
                     getString(if (event.conditionOperator == AND) R.string.dialog_preview_operator_and
                         else R.string.dialog_preview_operator_or),
                     event.stopAfter?.let { getString(R.string.dialog_preview_stop_after, it) },
                 ).joinToString(" · ")
 
-                event.conditions.orEmpty().forEach { condition ->
-                    marks.addCondition(number, condition)
+                event.conditions.orEmpty().forEachIndexed { index, condition ->
+                    marks.addCondition(index + 1, condition)
                     val row = ItemPreviewConditionBinding.inflate(layoutInflater, item.conditions, true)
-                    row.text.text = describe(condition)
+                    row.text.text = numbered(index + 1, R.color.primary, describe(condition))
                     image(File(folder, "$PREVIEW_IMAGES/${content.id}/${condition.path}"), condition)
                         ?.let(row.image::setImageBitmap)
                         ?: row.image.setImageResource(R.drawable.ic_cancel)
                 }
 
-                event.actions.orEmpty().forEach { action ->
-                    marks.addAction(number, action)
+                event.actions.orEmpty().forEachIndexed { index, action ->
+                    marks.addAction(index + 1, action)
                     if (action is Action.Adb) hasAdb = true
-                    item.actions.addView(actionView(requireContext(), action))
+                    item.actions.addView(actionView(requireContext(), index + 1, action))
+                }
+
+                item.map.show(screen, marks)
+                item.arrow.text = ARROW_CLOSED
+                item.header.setOnClickListener {
+                    val open = item.map.visibility != View.VISIBLE
+                    item.map.visibility = if (open) View.VISIBLE else View.GONE
+                    item.arrow.text = if (open) ARROW_OPEN else ARROW_CLOSED
                 }
             }
         }
 
         binding.screen.text = getString(R.string.dialog_preview_screen, screen.x, screen.y, number)
-        binding.map.show(screen, marks)
         binding.adbWarning.visibility = if (hasAdb) View.VISIBLE else View.GONE
         binding.loading.visibility = View.GONE
         binding.content.visibility = View.VISIBLE
@@ -169,11 +182,19 @@ class LibraryPreviewDialogFragment : DialogFragment() {
         )
     }
 
-    private fun actionView(context: Context, action: Action): TextView =
+    /** @return the [text] after its [number], written bold in the [color] it has on the map. */
+    private fun numbered(number: Int, color: Int, text: String): CharSequence = SpannableStringBuilder().apply {
+        append(number.toString())
+        setSpan(ForegroundColorSpan(ContextCompat.getColor(requireContext(), color)), 0, length, SPAN)
+        setSpan(StyleSpan(Typeface.BOLD), 0, length, SPAN)
+        append("  ").append(text)
+    }
+
+    private fun actionView(context: Context, number: Int, action: Action): TextView =
         TextView(context).apply {
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.text_size_preview_small))
-            text = when (action) {
+            val description = when (action) {
                 is Action.Click ->
                     if (action.clickOnCondition) getString(R.string.dialog_preview_click_condition, action.pressDuration ?: 0L)
                     else getString(R.string.dialog_preview_click, action.x ?: 0, action.y ?: 0, action.pressDuration ?: 0L)
@@ -190,6 +211,13 @@ class LibraryPreviewDialogFragment : DialogFragment() {
                     action.command.orEmpty(),
                 )
             }
+            val color = when (action) {
+                is Action.Click -> R.color.level
+                is Action.Swipe -> R.color.accent
+                is Action.Adb -> R.color.previewAdb
+                else -> R.color.textHintDark
+            }
+            text = numbered(number, color, description)
             if (action is Action.Adb) {
                 setTextColor(ContextCompat.getColor(context, R.color.previewAdb))
                 setTypeface(typeface, Typeface.BOLD)
@@ -212,18 +240,18 @@ class LibraryPreviewDialogFragment : DialogFragment() {
     }
 }
 
-private fun MutableList<ScreenMapView.Mark>.addCondition(event: Int, condition: Condition) {
-    add(ScreenMapView.Mark.Condition(event, Rect(condition.area)))
+private fun MutableList<ScreenMapView.Mark>.addCondition(number: Int, condition: Condition) {
+    add(ScreenMapView.Mark.Condition(number, Rect(condition.area)))
     val area = condition.detectionArea
-    if (condition.detectionType == IN_AREA && area != null) add(ScreenMapView.Mark.SearchArea(event, Rect(area)))
+    if (condition.detectionType == IN_AREA && area != null) add(ScreenMapView.Mark.SearchArea(number, Rect(area)))
 }
 
-private fun MutableList<ScreenMapView.Mark>.addAction(event: Int, action: Action) {
+private fun MutableList<ScreenMapView.Mark>.addAction(number: Int, action: Action) {
     when (action) {
         is Action.Click -> {
             val x = action.x
             val y = action.y
-            if (!action.clickOnCondition && x != null && y != null) add(ScreenMapView.Mark.Click(event, Point(x, y)))
+            if (!action.clickOnCondition && x != null && y != null) add(ScreenMapView.Mark.Click(number, Point(x, y)))
         }
         is Action.Swipe -> {
             val fromX = action.fromX
@@ -231,7 +259,7 @@ private fun MutableList<ScreenMapView.Mark>.addAction(event: Int, action: Action
             val toX = action.toX
             val toY = action.toY
             if (fromX != null && fromY != null && toX != null && toY != null) {
-                add(ScreenMapView.Mark.Swipe(event, Point(fromX, fromY), Point(toX, toY)))
+                add(ScreenMapView.Mark.Swipe(number, Point(fromX, fromY), Point(toX, toY)))
             }
         }
         else -> Unit
@@ -250,6 +278,9 @@ private suspend fun image(file: File, condition: Condition): Bitmap? = withConte
     }
 }
 
+private const val SPAN = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+private const val ARROW_OPEN = "\u25BE"
+private const val ARROW_CLOSED = "\u25B8"
 private const val ARG_URL = "url"
 private const val ARG_NAME = "name"
 private const val PREVIEW_FOLDER = "library_preview"

@@ -20,7 +20,6 @@ import android.content.Context
 import android.content.DialogInterface
 import android.graphics.Color
 import android.text.Editable
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.SeekBar
@@ -98,18 +97,15 @@ class ConditionConfigDialog(
                 viewModel?.toggleShouldBeDetected()
             }
 
-            viewBinding.conditionDetectionType.setOnClickListener {
-                viewModel?.toggleDetectionType()
-            }
+            viewBinding.choiceExact.setOnClickListener { viewModel?.setDetectionType(EXACT) }
+            viewBinding.choiceWholeScreen.setOnClickListener { viewModel?.setDetectionType(WHOLE_SCREEN) }
+            viewBinding.choiceInArea.setOnClickListener { viewModel?.setDetectionType(IN_AREA) }
 
-            viewBinding.conditionDetectionArea.setOnClickListener {
-                showSubOverlay(
-                    overlayController = ConditionSelectorMenu(
-                        context = context,
-                        onConditionSelected = { area, _ -> viewModel?.setDetectionArea(area) },
-                    ),
-                    hideCurrent = true,
-                )
+            viewBinding.btnSelectArea.setOnClickListener {
+                showSubOverlayAlone(ConditionSelectorMenu(
+                    context = context,
+                    onConditionSelected = { area, _ -> viewModel?.setDetectionArea(area) },
+                ))
             }
 
             viewBinding.seekbarDiffThreshold.apply {
@@ -165,42 +161,23 @@ class ConditionConfigDialog(
                     }
 
                     launch {
-                        viewModel?.detectionType?.collect { conditionType ->
-                            viewBinding.conditionDetectionType.apply {
-                                when (conditionType) {
-                                    EXACT -> {
-                                        text = context.getString(
-                                            R.string.dialog_condition_at,
-                                            condition.area.left,
-                                            condition.area.top,
-                                            condition.area.right,
-                                            condition.area.bottom
-                                        )
-                                        setLeftRightCompoundDrawables(R.drawable.ic_detect_exact, R.drawable.ic_chevron)
-                                    }
-                                    WHOLE_SCREEN -> {
-                                        text = context.getString(R.string.dialog_condition_type_whole_screen)
-                                        setLeftRightCompoundDrawables(R.drawable.ic_detect_whole_screen, R.drawable.ic_chevron)
-                                    }
-                                    IN_AREA -> {
-                                        text = context.getString(R.string.dialog_condition_type_in_area)
-                                        setLeftRightCompoundDrawables(R.drawable.ic_detect_in_area, R.drawable.ic_chevron)
-                                    }
-                                    else -> {
-                                        Log.e(TAG, "Invalid condition detection type, displaying nothing.")
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    launch {
-                        viewModel?.detectionArea?.collect { area ->
-                            viewBinding.layoutDetectionArea.visibility = if (area != null) View.VISIBLE else View.GONE
-                            if (area != null) {
-                                viewBinding.conditionDetectionArea.text = context.getString(
+                        viewModel?.detection?.collect { (conditionType, area) ->
+                            viewBinding.choiceExact.isSelected = conditionType == EXACT
+                            viewBinding.choiceWholeScreen.isSelected = conditionType == WHOLE_SCREEN
+                            viewBinding.choiceInArea.isSelected = conditionType == IN_AREA
+                            viewBinding.btnSelectArea.visibility = if (conditionType == IN_AREA) View.VISIBLE else View.GONE
+                            viewBinding.conditionDetectionType.text = when {
+                                conditionType == EXACT -> context.getString(
+                                    R.string.dialog_condition_at,
+                                    condition.area.left,
+                                    condition.area.top,
+                                    condition.area.right,
+                                    condition.area.bottom
+                                )
+                                conditionType == IN_AREA && area != null -> context.getString(
                                     R.string.dialog_condition_area, area.left, area.top, area.right, area.bottom
                                 )
+                                else -> context.getString(R.string.dialog_condition_type_whole_screen)
                             }
                         }
                     }
@@ -242,6 +219,3 @@ class ConditionConfigDialog(
         dismiss()
     }
 }
-
-/** Tag for logs. */
-private const val TAG = "ConditionConfigDialog"

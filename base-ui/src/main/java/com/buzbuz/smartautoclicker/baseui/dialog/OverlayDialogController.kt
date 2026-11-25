@@ -135,6 +135,10 @@ abstract class OverlayDialogController(context: Context) : OverlayController(con
         super.stop(hideUi)
     }
 
+    final override fun setHiddenBehind(hidden: Boolean) {
+        dialog?.window?.decorView?.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
+    }
+
     final override fun onDismissed() {
         dialog?.dismiss()
     }

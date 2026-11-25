@@ -240,6 +240,11 @@ abstract class OverlayMenuController(context: Context) : OverlayController(conte
      * Change the menu view visibility.
      * @param visibility the new visibility to apply.
      */
+    override fun setHiddenBehind(hidden: Boolean) {
+        menuLayout?.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
+        screenOverlayView?.alpha = if (hidden) 0f else 1f
+    }
+
     protected fun setMenuVisibility(visibility: Int) {
         menuLayout?.visibility = visibility
     }

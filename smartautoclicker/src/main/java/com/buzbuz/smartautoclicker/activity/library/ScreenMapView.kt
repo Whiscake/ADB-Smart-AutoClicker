@@ -34,18 +34,21 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** A config drawn on its screen: where its conditions are searched, where it clicks and swipes, numbered by event. */
+/**
+ * An event drawn on the screen of its config: its condition images in green and their search areas in blue dashes,
+ * numbered like its conditions, and its clicks in orange and swipes in blue, numbered like its actions.
+ */
 class ScreenMapView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
-    /** Something a config does on the screen, tagged with the number of its event. */
-    sealed class Mark(val event: Int) {
-        class Condition(event: Int, val area: Rect) : Mark(event)
-        class SearchArea(event: Int, val area: Rect) : Mark(event)
-        class Click(event: Int, val at: Point) : Mark(event)
-        class Swipe(event: Int, val from: Point, val to: Point) : Mark(event)
+    /** Something an event does on the screen, with the number of its condition or action. */
+    sealed class Mark(val number: Int) {
+        class Condition(number: Int, val area: Rect) : Mark(number)
+        class SearchArea(number: Int, val area: Rect) : Mark(number)
+        class Click(number: Int, val at: Point) : Mark(number)
+        class Swipe(number: Int, val from: Point, val to: Point) : Mark(number)
     }
 
     private var screen = Point(0, 0)
@@ -67,9 +70,9 @@ class ScreenMapView @JvmOverloads constructor(
     }
     private val frame = RectF()
 
-    /** Show the [marks] of a config made for a [screen] of this size. */
+    /** Show the [marks] of an event on a [screen] of this size, always upright as the game is. */
     fun show(screen: Point, marks: List<Mark>) {
-        this.screen = screen
+        this.screen = Point(minOf(screen.x, screen.y), maxOf(screen.x, screen.y))
         this.marks = marks
         invalidate()
     }
@@ -92,7 +95,7 @@ class ScreenMapView @JvmOverloads constructor(
                 is Mark.SearchArea -> canvas.drawRect(x(mark.area.left), y(mark.area.top), x(mark.area.right), y(mark.area.bottom), areaPaint)
                 is Mark.Condition -> {
                     canvas.drawRect(x(mark.area.left), y(mark.area.top), x(mark.area.right), y(mark.area.bottom), conditionPaint)
-                    label(canvas, mark.event, x(mark.area.left), y(mark.area.top), conditionLabel)
+                    label(canvas, mark.number, x(mark.area.left), y(mark.area.top), conditionLabel)
                 }
                 is Mark.Swipe -> {
                     val fromX = x(mark.from.x)
@@ -105,17 +108,17 @@ class ScreenMapView @JvmOverloads constructor(
                     for (side in listOf(ARROW_ANGLE, -ARROW_ANGLE)) {
                         canvas.drawLine(toX, toY, toX - head * cos(angle + side), toY - head * sin(angle + side), swipePaint)
                     }
-                    label(canvas, mark.event, fromX, fromY, swipeLabel)
+                    label(canvas, mark.number, fromX, fromY, swipeLabel)
                 }
-                is Mark.Click -> label(canvas, mark.event, x(mark.at.x), y(mark.at.y), clickLabel)
+                is Mark.Click -> label(canvas, mark.number, x(mark.at.x), y(mark.at.y), clickLabel)
             }
         }
     }
 
-    /** A dot with the event number in it. */
-    private fun label(canvas: Canvas, event: Int, cx: Float, cy: Float, fill: Paint) {
+    /** A dot with a number in it. */
+    private fun label(canvas: Canvas, number: Int, cx: Float, cy: Float, fill: Paint) {
         canvas.drawCircle(cx, cy, textPaint.textSize * 0.8f, fill)
-        canvas.drawText(event.toString(), cx, cy - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
+        canvas.drawText(number.toString(), cx, cy - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
     }
 
     private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply {

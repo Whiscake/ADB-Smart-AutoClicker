@@ -36,7 +36,7 @@ private fun Context.menuPreferences() =
     getSharedPreferences(OverlayMenuController.PREFERENCE_NAME, Context.MODE_PRIVATE)
 
 /** The smallest size of the floating menu buttons, in percent. */
-const val MENU_SCALE_MIN = 70
+const val MENU_SCALE_MIN = 50
 /** The biggest size of the floating menu buttons, in percent. */
 const val MENU_SCALE_MAX = 150
 /** The normal size of the floating menu buttons, in percent. */
