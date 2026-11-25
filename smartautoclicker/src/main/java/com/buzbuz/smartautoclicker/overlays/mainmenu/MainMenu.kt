@@ -22,6 +22,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.ViewGroup
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.widget.TextView
 
@@ -32,12 +33,15 @@ import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 
 import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.baseui.menu.OverlayMenuController
+import com.buzbuz.smartautoclicker.baseui.menu.isMenuCompact
 import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.Scenario
 import com.buzbuz.smartautoclicker.overlays.eventlist.EventListDialog
 
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+
+import kotlin.math.abs
 
 /**
  * [OverlayMenuController] implementation for displaying the main menu overlay.
@@ -67,6 +71,14 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
 
     /** Tells if the detecting state have never been updated. Use to skip animation the first time. */
     private var isFirstStateUpdate = true
+    /** True when only the pause button is shown while the config runs. Read once, when the menu opens. */
+    private val isCompact = context.isMenuCompact()
+    /** The distance a touch on the pause button must travel to move the menu instead of pausing. */
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    /** The touch down on the pause button of the compact menu, kept until it becomes a tap or a drag. */
+    private var compactDown: MotionEvent? = null
+    /** True when the current touch on the pause button of the compact menu moves the menu. */
+    private var isCompactDrag = false
     /** The coroutine job for the observable used in debug mode. Null when not in debug mode. */
     private var debugObservableJob: Job? = null
 
@@ -113,6 +125,9 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
                 true
             }
             setOnTouchListener { _, event ->
+                if (isCompact && (compactDown != null || viewModel?.isDetecting() == true)) {
+                    return@setOnTouchListener onCompactPauseTouched(event)
+                }
                 val stop = event.actionMasked == MotionEvent.ACTION_DOWN && viewModel?.isDetecting() == true
                 if (stop) viewModel?.toggleDetection()
                 stop
@@ -127,7 +142,38 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
 
     override fun onDismissed() {
         super.onDismissed()
+        compactDown?.recycle()
+        compactDown = null
         viewModel = null
+    }
+
+    /**
+     * Touch on the pause button of the compact menu, the only button shown while the config runs: a tap pauses, a drag
+     * moves the menu.
+     */
+    private fun onCompactPauseTouched(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                compactDown?.recycle()
+                compactDown = MotionEvent.obtain(event)
+                isCompactDrag = false
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val down = compactDown ?: return true
+                if (!isCompactDrag && (abs(event.rawX - down.rawX) > touchSlop || abs(event.rawY - down.rawY) > touchSlop)) {
+                    isCompactDrag = true
+                    onMoveTouched(down)
+                }
+                if (isCompactDrag) onMoveTouched(event)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (event.actionMasked == MotionEvent.ACTION_UP && !isCompactDrag) viewModel?.toggleDetection()
+                compactDown?.recycle()
+                compactDown = null
+                isCompactDrag = false
+            }
+        }
+        return true
     }
 
     override fun onMenuItemClicked(viewId: Int) {
@@ -153,6 +199,13 @@ class MainMenu(context: Context, private val scenario: Scenario) : OverlayMenuCo
      * @param enabled true if we are detecting, false if not.
      */
     private fun onDetectionStateChanged(enabled: Boolean) {
+        if (isCompact) {
+            val visibility = if (enabled) View.GONE else View.VISIBLE
+            listOf(R.id.btn_stop, R.id.btn_click_list, R.id.btn_move).forEach { id ->
+                getMenuItemView<View>(id)?.visibility = visibility
+            }
+        }
+
         if (enabled) {
             setMenuItemViewEnabled(R.id.btn_click_list, false)
             if (isFirstStateUpdate) {

@@ -101,7 +101,7 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
         _state.value = LibraryState.Loading
         viewModelScope.launch {
             _state.value = try {
-                val index = application().libraryUrl()
+                val index = LIBRARY_URL
                 val configs = withContext(Dispatchers.IO) {
                     URL(index).fetchText().let { text -> parseIndex(index, text).also { application().librarySeen(text) } }
                 }
@@ -179,15 +179,8 @@ internal fun URL.download(target: File) = connect().inputStream.use { input ->
     target.outputStream().use { input.copyTo(it) }
 }
 
-fun Context.libraryUrl(): String =
-    getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE).getString(KEY_URL, null) ?: DEFAULT_LIBRARY_URL
-
-fun Context.setLibraryUrl(url: String) = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE).edit().apply {
-    val custom = url.trim().takeIf { it.isNotEmpty() && it != DEFAULT_LIBRARY_URL }
-    if (custom == null) remove(KEY_URL) else putString(KEY_URL, custom)
-}.apply()
-
-const val DEFAULT_LIBRARY_URL = "https://raw.githubusercontent.com/barone138/ykwp-clicker-library/main/index.json"
+/** The index of the library. */
+const val LIBRARY_URL = "https://raw.githubusercontent.com/barone138/ykwp-clicker-library/main/index.json"
 
 private val DATE = Regex("""\d{4}-\d{2}-\d{2}""")
 
@@ -195,8 +188,5 @@ private val DATE = Regex("""\d{4}-\d{2}-\d{2}""")
 fun displayDate(date: String): String = runCatching {
     DateFormat.getDateInstance(DateFormat.MEDIUM).format(SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date)!!)
 }.getOrDefault(date)
-
-private const val PREFERENCES_NAME = "Library"
-private const val KEY_URL = "Index_Url"
 private const val LIBRARY_FILE = "library_config.zip"
 private const val TIMEOUT_MS = 15_000

@@ -22,7 +22,7 @@ import android.util.Log
 
 import com.buzbuz.smartautoclicker.BuildConfig
 import com.buzbuz.smartautoclicker.activity.library.fetchText
-import com.buzbuz.smartautoclicker.activity.library.libraryUrl
+import com.buzbuz.smartautoclicker.activity.library.LIBRARY_URL
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,7 +50,7 @@ object RemoteStatus {
 
     suspend fun check(context: Context) = withContext(Dispatchers.IO) {
         if (!context.areNotificationsEnabled()) return@withContext
-        val index = context.libraryUrl()
+        val index = LIBRARY_URL
         try {
             val text = URL(index).fetchText()
             val seen = context.prefs().getString(KEY_LIBRARY_SEEN, null)

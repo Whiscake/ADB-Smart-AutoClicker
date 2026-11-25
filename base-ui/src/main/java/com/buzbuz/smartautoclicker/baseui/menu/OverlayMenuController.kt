@@ -163,7 +163,12 @@ abstract class OverlayMenuController(context: Context) : OverlayController(conte
         // Set the clicks listener on the menu items
         menuLayout!!.let {
             val parentLayout = it.findViewById<ViewGroup>(R.id.view_group_buttons)
+            val scale = context.menuScale() / 100f
             parentLayout.forEach { view ->
+                view.layoutParams = view.layoutParams.apply {
+                    if (width > 0) width = (width * scale).toInt()
+                    if (height > 0) height = (height * scale).toInt()
+                }
                 @SuppressLint("ClickableViewAccessibility") // View is only drag and drop, no click
                 when (view.id) {
                     R.id.btn_move -> view.setOnTouchListener { _: View, event: MotionEvent -> onMoveTouched(event) }
@@ -206,11 +211,13 @@ abstract class OverlayMenuController(context: Context) : OverlayController(conte
             loadMenuPosition(screenMetrics.orientation)
             windowManager.updateViewLayout(view, menuLayoutParams)
         }
+        menuLayout?.addOnLayoutChangeListener(keepOnScreenListener)
         setMenuItemViewEnabled(R.id.btn_hide_overlay, false , true)
     }
 
     @CallSuper
     override fun onStop() {
+        menuLayout?.removeOnLayoutChangeListener(keepOnScreenListener)
         screenOverlayView?.let {
             windowManager.removeView(it)
         }
@@ -297,7 +304,12 @@ abstract class OverlayMenuController(context: Context) : OverlayController(conte
      *
      * @return true if the event is handled, false if not.
      */
-    private fun onMoveTouched(event: MotionEvent) : Boolean {
+    /**
+     * Move the menu with a touch gesture, like the move button does.
+     * @param event the touch event, starting with [MotionEvent.ACTION_DOWN].
+     * @return true if the event has been consumed.
+     */
+    protected fun onMoveTouched(event: MotionEvent) : Boolean {
         return when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 menuLayout!!.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
@@ -323,6 +335,16 @@ abstract class OverlayMenuController(context: Context) : OverlayController(conte
      * @param x the horizontal position.
      * @param y the vertical position.
      */
+    /** Keeps the menu inside the screen when it gets bigger, as when hidden buttons come back. */
+    private val keepOnScreenListener = View.OnLayoutChangeListener { view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+        if (view !== menuLayout || (right - left == oldRight - oldLeft && bottom - top == oldBottom - oldTop)) {
+            return@OnLayoutChangeListener
+        }
+        val position = menuLayoutParams.x to menuLayoutParams.y
+        setMenuLayoutPosition(position.first, position.second)
+        if (position != menuLayoutParams.x to menuLayoutParams.y) windowManager.updateViewLayout(view, menuLayoutParams)
+    }
+
     private fun setMenuLayoutPosition(x: Int, y: Int) {
         val displaySize = screenMetrics.screenSize
         menuLayoutParams.x = x.coerceIn(0, (displaySize.x - menuLayout!!.width).coerceAtLeast(0))

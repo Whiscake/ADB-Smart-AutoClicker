@@ -30,6 +30,7 @@ import android.view.View
 import android.view.View.OnAttachStateChangeListener
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.SeekBar
 import android.widget.Toast
 
 import androidx.activity.result.ActivityResultLauncher
@@ -51,8 +52,6 @@ import com.buzbuz.smartautoclicker.activity.backup.BackupDialogFragment
 import com.buzbuz.smartautoclicker.activity.backup.BackupDialogFragment.Companion.FRAGMENT_TAG_BACKUP_DIALOG
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment
 import com.buzbuz.smartautoclicker.activity.library.LibraryDialogFragment.Companion.FRAGMENT_TAG_LIBRARY_DIALOG
-import com.buzbuz.smartautoclicker.activity.library.libraryUrl
-import com.buzbuz.smartautoclicker.activity.library.setLibraryUrl
 import com.buzbuz.smartautoclicker.activity.news.BadgeDrawable
 import com.buzbuz.smartautoclicker.activity.news.NewsDialogFragment
 import com.buzbuz.smartautoclicker.activity.news.NewsDialogFragment.Companion.FRAGMENT_TAG_NEWS_DIALOG
@@ -63,6 +62,13 @@ import com.buzbuz.smartautoclicker.activity.news.consumeNewVersion
 import com.buzbuz.smartautoclicker.activity.news.consumeReleaseNotice
 import com.buzbuz.smartautoclicker.activity.news.isFreshInstall
 import com.buzbuz.smartautoclicker.baseui.dialog.setCustomTitle
+import com.buzbuz.smartautoclicker.baseui.menu.MENU_SCALE_MAX
+import com.buzbuz.smartautoclicker.baseui.menu.MENU_SCALE_MIN
+import com.buzbuz.smartautoclicker.baseui.menu.MENU_SCALE_STEP
+import com.buzbuz.smartautoclicker.baseui.menu.isMenuCompact
+import com.buzbuz.smartautoclicker.baseui.menu.menuScale
+import com.buzbuz.smartautoclicker.baseui.menu.setMenuCompact
+import com.buzbuz.smartautoclicker.baseui.menu.setMenuScale
 import com.buzbuz.smartautoclicker.overlays.utils.hideSecret
 import com.buzbuz.smartautoclicker.domain.Scenario
 import com.buzbuz.smartautoclicker.engine.Bridge
@@ -348,12 +354,29 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
         val context = requireContext()
         val binding = DialogSettingsBinding.inflate(LayoutInflater.from(context))
         val bridge = context.bridge()
+        binding.checkAdbEnabled.setOnCheckedChangeListener { _, checked ->
+            binding.layoutBridge.visibility = if (checked) View.VISIBLE else View.GONE
+        }
         binding.checkAdbEnabled.isChecked = context.isAdbEnabled()
+        binding.layoutBridge.visibility = if (binding.checkAdbEnabled.isChecked) View.VISIBLE else View.GONE
         binding.editBridgeHost.setText(bridge.host)
         binding.editBridgePort.setText(bridge.port.toString())
         binding.editBridgeToken.setText(bridge.token)
         binding.editBridgeToken.hideSecret(binding.btnBridgeTokenEye)
-        binding.editLibraryUrl.setText(context.libraryUrl())
+        binding.groupMenuMode.check(if (context.isMenuCompact()) R.id.radio_menu_compact else R.id.radio_menu_base)
+        binding.seekbarMenuScale.apply {
+            max = (MENU_SCALE_MAX - MENU_SCALE_MIN) / MENU_SCALE_STEP
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    binding.textMenuScale.text =
+                        getString(R.string.dialog_settings_menu_scale, MENU_SCALE_MIN + progress * MENU_SCALE_STEP)
+                }
+                override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+            })
+            progress = (context.menuScale() - MENU_SCALE_MIN) / MENU_SCALE_STEP
+            binding.textMenuScale.text = getString(R.string.dialog_settings_menu_scale, context.menuScale())
+        }
         binding.checkNotifications.isChecked = context.areNotificationsEnabled()
         showDialog(AlertDialog.Builder(context)
             .setCustomTitle(R.layout.view_dialog_title, R.string.dialog_settings_title)
@@ -367,7 +390,8 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
                         token = binding.editBridgeToken.text.toString().trim(),
                     )
                 )
-                context.setLibraryUrl(binding.editLibraryUrl.text.toString())
+                context.setMenuCompact(binding.groupMenuMode.checkedRadioButtonId == R.id.radio_menu_compact)
+                context.setMenuScale(MENU_SCALE_MIN + binding.seekbarMenuScale.progress * MENU_SCALE_STEP)
                 RemoteStatus.setNotificationsEnabled(context, binding.checkNotifications.isChecked)
                 if (binding.checkNotifications.isChecked) checkRemote()
             }
