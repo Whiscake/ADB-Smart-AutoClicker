@@ -80,7 +80,7 @@ Android refuses the update, export your configs, uninstall it, install this one 
   preview are deleted when it closes.
 - **Post (creators)**: with a creator code in **Settings → Creator**, the pencil of a config has a **Post** button
   that sends it to the library, online for everyone a few minutes later, with the resolution you choose. The author
-  comes from the code, and posting again with the same name updates one's own config. The **Creator** page (⋮ menu)
+  comes from the code, and posting again with the same name updates one's own config. The **Creator** page (its own button in the toolbar)
   posts a config too and lists one's configs in the library, each with a button to remove it. The creator mode can be
   turned off in the settings without removing the code. See the library README for how codes are made.
 - **Compact floating menu** (Settings): only the pause button stays while a config runs, dragged to move the menu; the
@@ -92,7 +92,7 @@ Android refuses the update, export your configs, uninstall it, install this one 
   gets the resolution written in the library. Each config shows the date it was added or last updated, and the list
   starts with the newest ones (**Sort** switches to names). A red **!** on the button means the library changed since you last
   opened it. The library is updated online, with no new APK.
-- **News and tutorial** (the **i** button): what changed in this version, and a tour of the buttons of the config list.
+- **News and tutorial** (⋮ menu → **News**): what changed in this version, and a tour of the buttons of the config list.
   A red **!** on it means a new version of the clicker is out, with a Download button.
 - **Settings** (gear): the bridge address, port and token used by every ADB action whose fields are left empty, shown
   while ADB actions are on, a switch to turn ADB actions off, the floating menu, the creator code and a switch for the

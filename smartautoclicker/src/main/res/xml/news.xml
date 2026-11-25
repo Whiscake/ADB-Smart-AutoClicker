@@ -23,10 +23,10 @@
         <feature>Priority: each event has a level from 0 to 5. Higher levels are checked first, events of the same level in list order. Up arrows show the level in the event list, one per level</feature>
         <feature>A condition can be searched at its position, anywhere, or in an area you select on the screen, chosen from three boxes</feature>
         <feature>Library: Preview shows the events of a config with their condition images and actions, each with a map of the screen opened by its arrow, and its ADB actions in red, without importing it</feature>
-        <feature>Creators: with a creator code in Settings, Post (in the pencil of a config, or in the Creator page) sends a config to the library, online for everyone a few minutes later; the Creator page lists your configs and removes them</feature>
+        <feature>Creators: with a creator code in Settings, Post (in the pencil of a config, or in the Creator page of its toolbar button) sends a config to the library, online for everyone a few minutes later; the Creator page lists your configs and removes them</feature>
         <feature>Settings: a compact floating menu that shows only pause while a config runs, and the size of the menu buttons, from 50% to 150%</feature>
         <feature>Settings: the bridge section shows only when ADB actions are on; the library address is no longer there</feature>
-        <feature>News: what is new in this version comes first, the older versions are below</feature>
+        <feature>News: now in the ⋮ menu, with a red ! on it when a new version is out; what is new in this version comes first, the older versions are below</feature>
         <balance>A condition searched in an area is found faster than on the whole screen</balance>
     </version>
 

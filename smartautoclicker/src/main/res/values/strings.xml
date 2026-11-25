@@ -276,9 +276,7 @@
     <string name="tutorial_config_title">Your configs</string>
     <string name="tutorial_config_text">Tap a config to start it. Under its name: number of events and the resolution it was made for.</string>
     <string name="tutorial_edit_title">Edit</string>
-    <string name="tutorial_edit_text">Renames the config. The same window sets its resolution and deletes it.</string>
-    <string name="tutorial_news_title">News</string>
-    <string name="tutorial_news_text">What changed in this version, and this tutorial. A red ! means a new version of the clicker is out.</string>
+    <string name="tutorial_edit_text">Renames the config. The same window sets its resolution and deletes it, and for creators posts it to the library.</string>
     <string name="tutorial_library_title">Library</string>
     <string name="tutorial_library_text">Ready-made configs to download, with search and filters by resolution, author and tags. A red ! means the library changed since you last opened it.</string>
     <string name="tutorial_settings_title">Settings</string>
@@ -286,7 +284,7 @@
     <string name="tutorial_search_title">Search</string>
     <string name="tutorial_search_text">Finds a config by name.</string>
     <string name="tutorial_more_title">More</string>
-    <string name="tutorial_more_text">Import and Export configs as zip files, and Delete selected. To export or delete, tap the configs to select them, then tap the button again.</string>
+    <string name="tutorial_more_text">News of this version, with this tutorial; Import and Export configs as zip files, and Delete selected. To export or delete, tap the configs to select them, then tap the button again. A red ! means a new version of the clicker is out.</string>
     <string name="tutorial_end_title">All set</string>
     <string name="tutorial_end_text">While a config runs, the floating menu starts and stops it: one tap on play or stop acts right away.</string>
     <string name="content_desc_show_token">Show or hide the token</string>
@@ -370,5 +368,9 @@
     <string name="dialog_settings_creator_mode">Creator mode: Post and the Creator page</string>
     <string name="dialog_post_screen_hint">Like 900x1600</string>
     <string name="dialog_post_screen_invalid">Write it like 900x1600</string>
+
+    <string name="tutorial_creator_title">Creator</string>
+    <string name="tutorial_creator_text">For creators: post a config to the library, and see or remove the ones you posted.</string>
+    <string name="dialog_creator_remove_failed">Not removed, try again</string>
 
 </resources>

@@ -234,9 +234,7 @@
     <string name="tutorial_config_title">Vos configurations</string>
     <string name="tutorial_config_text">Touchez une configuration pour la lancer. Sous son nom : le nombre d\'événements et la résolution pour laquelle elle a été faite.</string>
     <string name="tutorial_edit_title">Modifier</string>
-    <string name="tutorial_edit_text">Renomme la configuration. La même fenêtre règle sa résolution et la supprime.</string>
-    <string name="tutorial_news_title">Nouveautés</string>
-    <string name="tutorial_news_text">Ce qui a changé dans cette version, et ce tutoriel. Un ! rouge signale une nouvelle version du clicker.</string>
+    <string name="tutorial_edit_text">Renomme la configuration. La même fenêtre règle sa résolution et la supprime, et pour les créateurs la publie dans la bibliothèque.</string>
     <string name="tutorial_library_title">Bibliothèque</string>
     <string name="tutorial_library_text">Des configurations prêtes à télécharger, avec recherche et filtres par résolution, auteur et tags. Un ! rouge signale que la bibliothèque a changé depuis votre dernière visite.</string>
     <string name="tutorial_settings_title">Paramètres</string>
@@ -244,7 +242,7 @@
     <string name="tutorial_search_title">Recherche</string>
     <string name="tutorial_search_text">Trouve une configuration par son nom.</string>
     <string name="tutorial_more_title">Plus</string>
-    <string name="tutorial_more_text">Importer et Exporter des configurations en fichiers zip, et Supprimer la sélection. Pour exporter ou supprimer, touchez les configurations pour les sélectionner, puis touchez à nouveau le bouton.</string>
+    <string name="tutorial_more_text">Les nouveautés de cette version, avec ce tutoriel ; Importer et Exporter des configurations en fichiers zip, et Supprimer la sélection. Pour exporter ou supprimer, touchez les configurations pour les sélectionner, puis touchez à nouveau le bouton. Un ! rouge signale une nouvelle version du clicker.</string>
     <string name="tutorial_end_title">C\'est prêt</string>
     <string name="tutorial_end_text">Pendant qu\'une configuration tourne, le menu flottant la lance et l\'arrête : un seul appui sur lecture ou stop agit tout de suite.</string>
     <string name="content_desc_show_token">Afficher ou masquer le jeton</string>
@@ -328,5 +326,9 @@
     <string name="dialog_settings_creator_mode">Mode créateur : Publier et la page Créateur</string>
     <string name="dialog_post_screen_hint">Par exemple 900x1600</string>
     <string name="dialog_post_screen_invalid">Écrivez-la comme 900x1600</string>
+
+    <string name="tutorial_creator_title">Créateur</string>
+    <string name="tutorial_creator_text">Pour les créateurs : publier une configuration dans la bibliothèque, et voir ou retirer celles publiées.</string>
+    <string name="dialog_creator_remove_failed">Non retirée, réessayez</string>
 
 </resources>

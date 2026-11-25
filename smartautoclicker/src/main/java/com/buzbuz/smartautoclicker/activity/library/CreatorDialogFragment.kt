@@ -32,14 +32,15 @@ import com.buzbuz.smartautoclicker.databinding.DialogCreatorBinding
 import com.buzbuz.smartautoclicker.databinding.ItemCreatorPostBinding
 import com.buzbuz.smartautoclicker.databinding.ViewLibraryTitleBinding
 
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 import org.json.JSONObject
 
 import java.net.URL
-import java.net.URLDecoder
 
 /**
  * The page of a creator: a shortcut to post one of the configs of this device, and the configs the creator has in the
@@ -90,12 +91,12 @@ class CreatorDialogFragment : DialogFragment() {
             .show()
     }
 
-    /** Read the library and list the configs of the [creator]. */
+    /** Read the library and list the configs of the [creator], marking the ones whose removal was already sent. */
     private fun load(creator: Creator) {
         lifecycleScope.launch {
             val posts = runCatching {
                 withContext(Dispatchers.IO) {
-                    val configs = JSONObject(URL(LIBRARY_URL).fetchText()).getJSONArray("configs")
+                    val configs = JSONObject(URL(freshLibraryUrl()).fetchText()).getJSONArray("configs")
                     (0 until configs.length()).map { configs.getJSONObject(it) }
                         .filter { it.optString("author").equals(creator.name, ignoreCase = true) }
                         .sortedByDescending { it.optString("updated") }
@@ -107,6 +108,9 @@ class CreatorDialogFragment : DialogFragment() {
                 binding.message.text = getString(R.string.dialog_creator_error, it.message ?: it.javaClass.simpleName)
             }
             posts.onSuccess { list ->
+                val context = requireContext()
+                val listed = list.map { configStem(it.optString("file")) }.toSet()
+                context.pendingRemovals().filterNot { it in listed }.forEach { context.setPendingRemoval(it, false) }
                 binding.message.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
                 binding.message.setText(R.string.dialog_creator_no_posts)
                 list.forEach { show(creator, it) }
@@ -115,7 +119,7 @@ class CreatorDialogFragment : DialogFragment() {
     }
 
     private fun show(creator: Creator, config: JSONObject) {
-        val stem = URLDecoder.decode(config.optString("file"), "UTF-8").removePrefix("configs/").removeSuffix(".zip")
+        val stem = configStem(config.optString("file"))
         val name = config.optString("name").ifEmpty { stem }
         val item = ItemCreatorPostBinding.inflate(layoutInflater, binding.posts, true)
         item.name.text = name
@@ -131,21 +135,32 @@ class CreatorDialogFragment : DialogFragment() {
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
         }
+        if (stem in requireContext().pendingRemovals()) setRemoving(item)
     }
 
+    /**
+     * Send the removal of a config. It is remembered at once, so it can't be sent twice while the library still lists
+     * the config, and it goes on when this page is closed.
+     */
     private fun remove(creator: Creator, stem: String, item: ItemCreatorPostBinding) {
-        item.btnRemove.isEnabled = false
-        lifecycleScope.launch {
+        val context = requireContext().applicationContext
+        context.setPendingRemoval(stem, true)
+        setRemoving(item)
+        requestScope.launch {
             try {
                 creator.remove(stem)
-                setRemoving(item)
             } catch (ex: Exception) {
-                item.btnRemove.isEnabled = true
+                context.setPendingRemoval(stem, false)
                 Toast.makeText(
-                    requireContext(),
-                    getString(R.string.dialog_post_error, ex.message ?: ex.javaClass.simpleName),
+                    context,
+                    context.getString(R.string.dialog_post_error, ex.message ?: ex.javaClass.simpleName),
                     Toast.LENGTH_LONG,
                 ).show()
+                if (isAdded) {
+                    item.btnRemove.isEnabled = true
+                    item.btnRemove.alpha = 1f
+                    item.details.setText(R.string.dialog_creator_remove_failed)
+                }
             }
         }
     }
@@ -162,3 +177,6 @@ class CreatorDialogFragment : DialogFragment() {
 }
 
 private const val DISABLED_ALPHA = 0.4f
+
+/** Runs the requests to the library past the page that sent them. */
+private val requestScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)

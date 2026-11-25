@@ -39,6 +39,7 @@ import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLDecoder
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -101,10 +102,11 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
         _state.value = LibraryState.Loading
         viewModelScope.launch {
             _state.value = try {
-                val index = LIBRARY_URL
+                val index = freshLibraryUrl()
+                val removed = application().pendingRemovals()
                 val configs = withContext(Dispatchers.IO) {
                     URL(index).fetchText().let { text -> parseIndex(index, text).also { application().librarySeen(text) } }
-                }
+                }.filterNot { configStem(it.url) in removed }
                 LibraryState.Loaded(configs)
             } catch (ex: Exception) {
                 LibraryState.Error(ex.message ?: ex.javaClass.simpleName)
@@ -181,6 +183,13 @@ internal fun URL.download(target: File) = connect().inputStream.use { input ->
 
 /** The index of the library. */
 const val LIBRARY_URL = "https://raw.githubusercontent.com/barone138/ykwp-clicker-library/main/index.json"
+
+/** @return the address of the index asking for its latest version, past the few minutes GitHub keeps a copy. */
+fun freshLibraryUrl(): String = "$LIBRARY_URL?t=${System.currentTimeMillis()}"
+
+/** @return the file name of a config without its extension, from its address in the library. */
+fun configStem(url: String): String =
+    URLDecoder.decode(url.substringAfterLast('/').substringBefore('?'), "UTF-8").removeSuffix(".zip")
 
 private val DATE = Regex("""\d{4}-\d{2}-\d{2}""")
 

@@ -18,9 +18,13 @@ package com.buzbuz.smartautoclicker.activity
 
 import android.content.DialogInterface
 import android.content.Intent
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.media.projection.MediaProjectionManager
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.Menu
@@ -38,6 +42,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
+import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -181,13 +187,15 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
             }
         }
 
-        val newsIcon = menu.findItem(R.id.action_news).icon
+        val toolbar = requireActivity().findViewById<Toolbar>(R.id.toolbar)
+        val newsTitle = menu.findItem(R.id.action_news).title.toString()
         val libraryIcon = menu.findItem(R.id.action_library).icon
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 RemoteStatus.release.combine(RemoteStatus.libraryChanged) { release, changed -> (release != null) to changed }
                     .collect { (newVersion, libraryChanged) ->
-                        menu.findItem(R.id.action_news).icon = newsIcon?.withBadge(newVersion)
+                        toolbar?.overflowIcon = toolbar?.overflowIcon?.withBadge(newVersion)
+                        menu.findItem(R.id.action_news).title = if (newVersion) newsBadgeTitle(newsTitle) else newsTitle
                         menu.findItem(R.id.action_library).icon = libraryIcon?.withBadge(libraryChanged)
                     }
             }
@@ -583,6 +591,12 @@ private val SCENARIO_SCREENS = listOf(720 to 1280, 900 to 1600, 1080 to 1920)
 
 private fun showAsAction(inToolbar: Boolean): Int =
     if (inToolbar) MenuItem.SHOW_AS_ACTION_ALWAYS else MenuItem.SHOW_AS_ACTION_NEVER
+
+/** @return the title of the news with a red ! after it, telling a new version is out. */
+private fun Fragment.newsBadgeTitle(title: String): CharSequence = SpannableString("$title  !").apply {
+    setSpan(ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.badge)), title.length, length, 0)
+    setSpan(StyleSpan(Typeface.BOLD), title.length, length, 0)
+}
 
 private fun Drawable.withBadge(badge: Boolean): Drawable = when {
     badge && this !is BadgeDrawable -> BadgeDrawable(this)

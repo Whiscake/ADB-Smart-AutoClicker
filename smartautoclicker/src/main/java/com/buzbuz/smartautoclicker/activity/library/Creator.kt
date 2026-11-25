@@ -68,6 +68,28 @@ fun Context.setCreatorCode(code: String) = prefs().edit().apply {
     if (trimmed.isEmpty()) remove(PREF_CODE) else putString(PREF_CODE, trimmed)
 }.apply()
 
+/**
+ * @return the configs, by file name without extension, whose removal was sent from this device less than a quarter of
+ * an hour ago: the library may still list them for a few minutes.
+ */
+fun Context.pendingRemovals(): Set<String> {
+    val now = System.currentTimeMillis()
+    return prefs().getStringSet(PREF_REMOVING, emptySet()).orEmpty()
+        .mapNotNull { entry -> entry.split(SEPARATOR, limit = 2).takeIf { it.size == 2 } }
+        .filter { (time, _) -> (time.toLongOrNull() ?: 0L) > now - PENDING_REMOVAL_MS }
+        .map { (_, stem) -> stem }
+        .toSet()
+}
+
+/** Remember that the removal of a config was sent, or forget it when it failed or the library no longer lists it. */
+fun Context.setPendingRemoval(stem: String, pending: Boolean) {
+    val kept = prefs().getStringSet(PREF_REMOVING, emptySet()).orEmpty()
+        .filterNot { it.substringAfter(SEPARATOR) == stem }
+        .toMutableSet()
+    if (pending) kept.add("${System.currentTimeMillis()}$SEPARATOR$stem")
+    prefs().edit().putStringSet(PREF_REMOVING, kept).apply()
+}
+
 private fun Context.prefs() = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
 
 private const val CODE_PREFIX = "SACP1:"
@@ -78,3 +100,6 @@ private const val KEY_TOKEN = "t"
 private const val PREFERENCES_NAME = "Creator"
 private const val PREF_CODE = "Code"
 private const val PREF_MODE = "Mode"
+private const val PREF_REMOVING = "Removing"
+private const val SEPARATOR = "|"
+private const val PENDING_REMOVAL_MS = 15 * 60 * 1000L

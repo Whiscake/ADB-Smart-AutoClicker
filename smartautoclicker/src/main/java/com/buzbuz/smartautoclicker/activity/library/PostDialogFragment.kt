@@ -125,7 +125,7 @@ class PostDialogFragment : DialogFragment() {
         lifecycleScope.launch {
             published = runCatching {
                 withContext(Dispatchers.IO) {
-                    val configs = JSONObject(URL(LIBRARY_URL).fetchText()).getJSONArray("configs")
+                    val configs = JSONObject(URL(freshLibraryUrl()).fetchText()).getJSONArray("configs")
                     (0 until configs.length()).map { configs.getJSONObject(it) }
                         .associateBy { URLDecoder.decode(it.optString("file").removePrefix("configs/"), "UTF-8") }
                 }

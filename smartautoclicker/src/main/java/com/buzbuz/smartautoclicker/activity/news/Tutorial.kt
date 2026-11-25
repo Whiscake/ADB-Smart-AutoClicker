@@ -62,9 +62,9 @@ class Tutorial private constructor(private val activity: AppCompatActivity) {
         Step(R.string.tutorial_edit_title, R.string.tutorial_edit_text) {
             view<RecyclerView>(R.id.list)?.getChildAt(0)?.findViewById(R.id.btn_rename)
         },
-        Step(R.string.tutorial_news_title, R.string.tutorial_news_text) { view(R.id.action_news) },
         Step(R.string.tutorial_library_title, R.string.tutorial_library_text) { view(R.id.action_library) },
         Step(R.string.tutorial_settings_title, R.string.tutorial_settings_text) { view(R.id.action_settings) },
+        Step(R.string.tutorial_creator_title, R.string.tutorial_creator_text) { view(R.id.action_creator) },
         Step(R.string.tutorial_search_title, R.string.tutorial_search_text) { view(R.id.action_search) },
         Step(R.string.tutorial_more_title, R.string.tutorial_more_text) { overflowButton() },
         Step(R.string.tutorial_end_title, R.string.tutorial_end_text),

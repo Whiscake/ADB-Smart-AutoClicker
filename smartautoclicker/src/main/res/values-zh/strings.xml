@@ -262,9 +262,7 @@
     <string name="tutorial_config_title">你的配置</string>
     <string name="tutorial_config_text">点一个配置即可启动。名称下方显示事件数量和它适用的分辨率。</string>
     <string name="tutorial_edit_title">编辑</string>
-    <string name="tutorial_edit_text">重命名配置。同一窗口还可以设置分辨率或删除配置。</string>
-    <string name="tutorial_news_title">更新内容</string>
-    <string name="tutorial_news_text">本版本的改动和这个教程。红色 ! 表示点击器有新版本。</string>
+    <string name="tutorial_edit_text">重命名配置。同一窗口还可以设置分辨率或删除配置，创作者还可以将其发布到配置库。</string>
     <string name="tutorial_library_title">配置库</string>
     <string name="tutorial_library_text">可下载的现成配置，支持搜索并按分辨率、作者和标签筛选。红色 ! 表示配置库自上次打开后有变化。</string>
     <string name="tutorial_settings_title">设置</string>
@@ -272,7 +270,7 @@
     <string name="tutorial_search_title">搜索</string>
     <string name="tutorial_search_text">按名称查找配置。</string>
     <string name="tutorial_more_title">更多</string>
-    <string name="tutorial_more_text">以 zip 文件导入和导出配置，以及删除所选。导出或删除时，先点配置进行选择，再点一次该按钮。</string>
+    <string name="tutorial_more_text">本版本的更新内容和本教程；以 zip 文件导入和导出配置，以及删除所选。导出或删除时，先点配置进行选择，再点一次该按钮。红色 ! 表示有新版本。</string>
     <string name="tutorial_end_title">准备就绪</string>
     <string name="tutorial_end_text">配置运行时，悬浮菜单负责启动和停止：点一下播放或停止即可立即生效。</string>
     <string name="content_desc_show_token">显示或隐藏令牌</string>
@@ -356,5 +354,9 @@
     <string name="dialog_settings_creator_mode">创作者模式：发布和创作者页面</string>
     <string name="dialog_post_screen_hint">例如 900x1600</string>
     <string name="dialog_post_screen_invalid">请写成 900x1600 的格式</string>
+
+    <string name="tutorial_creator_title">创作者</string>
+    <string name="tutorial_creator_text">创作者专用：将配置发布到配置库，查看或移除已发布的配置。</string>
+    <string name="dialog_creator_remove_failed">未移除，请重试</string>
 
 </resources>
