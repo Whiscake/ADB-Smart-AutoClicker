@@ -356,7 +356,5 @@
 
     <string name="dialog_preview_show_map">%1$s Show on the screen</string>
     <string name="dialog_preview_hide_map">%1$s Hide the screen</string>
-    <string name="dialog_preview_conditions">Conditions</string>
-    <string name="dialog_preview_actions">Actions</string>
 
 </resources>

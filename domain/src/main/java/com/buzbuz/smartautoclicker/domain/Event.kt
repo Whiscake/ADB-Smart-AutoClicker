@@ -108,11 +108,10 @@ const val EVENT_LEVEL_MIN = 0
 /** The highest priority level of an event. */
 const val EVENT_LEVEL_MAX = 5
 
-/** @return the level of the event as up arrows: one for levels 1 and 2, two for 3 and 4, three for 5; "" for 0. */
-fun levelArrows(level: Int): String = LEVEL_ARROW.repeat((level.coerceIn(EVENT_LEVEL_MIN, EVENT_LEVEL_MAX) + 1) / 2)
+/** @return the level of the event as up arrows, one per level; "" for 0. */
+fun levelArrows(level: Int): String = LEVEL_ARROW.repeat(level.coerceIn(EVENT_LEVEL_MIN, EVENT_LEVEL_MAX))
 
-/** The up arrow showing the priority level of an event. */
-const val LEVEL_ARROW = "▲"
+private const val LEVEL_ARROW = "▲"
 
 /** @return the events in the order they are checked: highest level first, then the list order. */
 fun List<Event>.inCheckOrder(): List<Event> = sortedWith(compareByDescending<Event> { it.level }.thenBy { it.priority })

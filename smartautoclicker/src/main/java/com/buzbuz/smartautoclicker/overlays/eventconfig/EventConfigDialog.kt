@@ -37,7 +37,7 @@ import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MAX
 import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MIN
 import com.buzbuz.smartautoclicker.domain.OR
-import com.buzbuz.smartautoclicker.domain.LEVEL_ARROW
+import com.buzbuz.smartautoclicker.domain.levelArrows
 import com.buzbuz.smartautoclicker.databinding.DialogEventConfigBinding
 import com.buzbuz.smartautoclicker.extensions.setLeftRightCompoundDrawables
 import com.buzbuz.smartautoclicker.overlays.eventconfig.condition.ConditionConfigDialog
@@ -177,7 +177,7 @@ class EventConfigDialog(
                         viewBinding.seekbarLevel.progress = level - EVENT_LEVEL_MIN
                         viewBinding.textLevel.text =
                             if (level == EVENT_LEVEL_MIN) context.getString(R.string.dialog_event_config_level_normal)
-                            else context.getString(R.string.dialog_event_config_level_value, level, LEVEL_ARROW.repeat(level))
+                            else context.getString(R.string.dialog_event_config_level_value, level, levelArrows(level))
                     }
                 }
 

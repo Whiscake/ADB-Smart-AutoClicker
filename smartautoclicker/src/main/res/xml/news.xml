@@ -20,7 +20,7 @@
 
     <version name="1.8.0">
         <feature>New name: SmartAutoclicker+</feature>
-        <feature>Priority: each event has a level from 0 to 5. Higher levels are checked first, events of the same level in list order. Up arrows show the level in the event list: one for 1 and 2, two for 3 and 4, three for 5</feature>
+        <feature>Priority: each event has a level from 0 to 5. Higher levels are checked first, events of the same level in list order. Up arrows show the level in the event list, one per level</feature>
         <feature>A condition can be searched at its position, anywhere, or in an area you select on the screen, chosen from three boxes</feature>
         <feature>Library: Preview shows the events of a config with their condition images and actions, each with a map of the screen opened by its arrow, and its ADB actions in red, without importing it</feature>
         <feature>Creators: with a creator code in Settings, Post sends a config to the library, online for everyone a few minutes later</feature>

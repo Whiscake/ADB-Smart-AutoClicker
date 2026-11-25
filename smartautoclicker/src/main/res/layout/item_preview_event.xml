@@ -39,6 +39,7 @@
             android:layout_weight="1"
             android:textSize="@dimen/text_size_list_item_text_big"
             android:textStyle="bold"
+            android:textColor="@color/primary"
             tools:text="1. Close the popup"/>
 
         <TextView
@@ -77,26 +78,17 @@
         android:visibility="gone"
         tools:visibility="visible"/>
 
-    <TextView
-        style="@style/PreviewSection"
-        android:textColor="@color/primary"
-        android:text="@string/dialog_preview_conditions"/>
-
     <LinearLayout
         android:id="@+id/conditions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"/>
 
-    <TextView
-        style="@style/PreviewSection"
-        android:textColor="@color/level"
-        android:text="@string/dialog_preview_actions"/>
-
     <LinearLayout
         android:id="@+id/actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_vertical_small"
         android:orientation="vertical"/>
 
 </LinearLayout>

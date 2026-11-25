@@ -68,8 +68,7 @@ Android refuses the update, export your configs, uninstall it, install this one 
 
 **New**
 - **Priority levels**: each event has a level from 0 to 5 (event settings, **Priority**). Higher levels are checked
-  first, events of the same level in list order, and up arrows show the level in the event list (one for 1 and 2, two
-  for 3 and 4, three for 5). Only one event runs per
+  first, events of the same level in list order, and up arrows show the level in the event list, one per level. Only one event runs per
   screen check, so an event with a high level that is always on screen keeps the ones below waiting.
 - **Search in an area**: besides its exact position or the whole screen, a condition can be searched anywhere in an
   area selected on the screen (**In an area**, then **Select the area on the screen**). It is faster

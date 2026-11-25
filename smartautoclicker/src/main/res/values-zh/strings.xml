@@ -342,7 +342,5 @@
 
     <string name="dialog_preview_show_map">%1$s 在屏幕上显示</string>
     <string name="dialog_preview_hide_map">%1$s 隐藏屏幕</string>
-    <string name="dialog_preview_conditions">条件</string>
-    <string name="dialog_preview_actions">动作</string>
 
 </resources>
