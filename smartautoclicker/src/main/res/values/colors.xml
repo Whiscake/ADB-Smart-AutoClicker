@@ -18,7 +18,7 @@
 <resources>
     <color name="primary">#4CAF50</color>
     <!-- Launcher icon background, matches the average of the icon artwork gradient -->
-    <color name="icon_background">#34D585</color>
+    <color name="icon_background">#00A9FF</color>
     <color name="primaryDark">#388E3C</color>
     <color name="accent">#448AFF</color>
     <color name="library">#0099CC</color>
