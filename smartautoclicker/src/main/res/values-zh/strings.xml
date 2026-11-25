@@ -16,7 +16,7 @@
  * along with this program; If not, see <http://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name" translatable="false">智能点击器</string>
+    <string name="app_name" translatable="false">SmartAutoclicker+</string>
 
     <string name="activity_scenario_title">脚本列表</string>
     <string name="menu_search_item_title">搜索</string>
@@ -26,13 +26,13 @@
     </plurals>
 
     <string name="dialog_permissions_title">需要以下权限</string>
-    <string name="dialog_permissions_header">智能点击器将使用以下权限</string>
+    <string name="dialog_permissions_header">SmartAutoclicker+ 将使用以下权限</string>
     <string name="dialog_permission_overlay">显示在其他应用的上层</string>
     <string name="dialog_permission_overlay_desc">允许该应用显示在其他应用的上层以得知您点按的位置</string>
     <string name="dialog_permission_accessibility">无障碍服务</string>
     <string name="dialog_permission_accessibility_desc">通过”无障碍“服务模拟点击某个位置。</string>
 
-    <string name="notification_channel_name" translatable="false">智能点击器</string>
+    <string name="notification_channel_name" translatable="false">SmartAutoclicker+</string>
     <string name="notification_title">脚本: %1$s</string>
     <string name="notification_message">点击停止运行</string>
 

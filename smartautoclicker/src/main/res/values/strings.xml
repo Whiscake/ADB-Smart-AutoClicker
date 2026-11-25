@@ -16,7 +16,7 @@
  * along with this program; If not, see <http://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name" translatable="false">Smart ADB AutoClicker</string>
+    <string name="app_name" translatable="false">SmartAutoclicker+</string>
 
     <string name="activity_scenario_title">Scenarios</string>
     <string name="menu_search_item_title">Search</string>
@@ -27,7 +27,7 @@
     </plurals>
 
     <string name="dialog_permissions_title">Permissions required</string>
-    <string name="dialog_permissions_header">The following permissions are required to use Smart AutoClicker:</string>
+    <string name="dialog_permissions_header">The following permissions are required to use SmartAutoclicker+:</string>
     <string name="dialog_permission_overlay">Overlay</string>
     <string name="dialog_permission_overlay_desc">The overlay permission allows this application to display a menu
                                                   over other apps.</string>
@@ -35,7 +35,7 @@
     <string name="dialog_permission_accessibility_desc">The accessibility service allows this application to click on
                                                         other apps for you.</string>
 
-    <string name="notification_channel_name" translatable="false">Smart AutoClicker</string>
+    <string name="notification_channel_name" translatable="false">SmartAutoclicker+</string>
     <string name="notification_title">Scenario: %1$s</string>
     <string name="notification_message">Press to change the scenario</string>
 
@@ -168,7 +168,7 @@
     <string name="content_desc_event_action_btn">Edit this event</string>
     <string name="content_desc_delete_scenario">Delete scenario</string>
     <string name="content_desc_play_pause_scenario">Play or pause the scenario</string>
-    <string name="content_desc_stop_clicker">Stop Smart AutoClicker</string>
+    <string name="content_desc_stop_clicker">Stop SmartAutoclicker+</string>
     <string name="content_desc_open_event_list">Open the event list</string>
     <string name="content_desc_move_menu">Move the floating menu</string>
     <string name="content_desc_confirm">Confirm</string>

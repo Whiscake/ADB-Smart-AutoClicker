@@ -26,7 +26,7 @@
         <item quantity="many">%d évènements</item>
     </plurals>
     <string name="dialog_permissions_title">Permissions requises</string>
-    <string name="dialog_permissions_header">Les permissions suivantes sont nécessaires pour utiliser Smart AutoClicker :</string>
+    <string name="dialog_permissions_header">Les permissions suivantes sont nécessaires pour utiliser SmartAutoclicker+ :</string>
     <string name="dialog_permission_overlay">Superposition</string>
     <string name="dialog_permission_overlay_desc">La permission de superposition permet à cette application d\'afficher
                                                   un menu au dessus des autres applications.</string>
@@ -87,7 +87,7 @@
     <string name="content_desc_event_action_btn">Editer cet évènement</string>
     <string name="content_desc_delete_scenario">Supprimer le scenario</string>
     <string name="content_desc_play_pause_scenario">Jouer ou arrêter le scenario</string>
-    <string name="content_desc_stop_clicker">Quitter Smart AutoClicker</string>
+    <string name="content_desc_stop_clicker">Quitter SmartAutoclicker+</string>
     <string name="content_desc_open_event_list">Ouvrir la liste des évènements</string>
     <string name="content_desc_move_menu">Déplacer le menu flottant</string>
     <string name="content_desc_confirm">Confirmer</string>
