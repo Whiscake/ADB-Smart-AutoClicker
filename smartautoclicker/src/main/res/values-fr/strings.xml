@@ -329,4 +329,6 @@
     <string name="tutorial_creator_text">Pour les créateurs : publier une configuration dans la bibliothèque, et voir ou retirer celles publiées.</string>
     <string name="dialog_creator_remove_failed">Non retirée, réessayez</string>
 
+    <string name="dialog_post_author_hint">Auteur affiché dans la bibliothèque</string>
+
 </resources>

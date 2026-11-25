@@ -71,6 +71,7 @@ class PostDialogFragment : DialogFragment() {
         val arguments = requireArguments()
         binding = DialogPostBinding.inflate(layoutInflater)
         binding.author.text = getString(R.string.dialog_post_author, creator.name)
+        binding.editAuthor.setText(creator.name)
         val preset = screen().takeIf { it in SCREENS } ?: SCREENS[DEFAULT_SCREEN]
         SCREENS.forEach { screen ->
             binding.groupScreen.addView(RadioButton(context).apply {
@@ -113,12 +114,15 @@ class PostDialogFragment : DialogFragment() {
         binding.file.text = getString(
             when {
                 existing == null -> R.string.dialog_post_file_new
-                existing.optString("author").equals(creator.name, ignoreCase = true) -> R.string.dialog_post_file_update
+                existing.postedBy().equals(creator.name, ignoreCase = true) -> R.string.dialog_post_file_update
                 else -> R.string.dialog_post_file_taken
             },
             file,
         )
-        if (!fillIn || existing == null || !existing.optString("author").equals(creator.name, ignoreCase = true)) return
+        if (!fillIn || existing == null || !existing.postedBy().equals(creator.name, ignoreCase = true)) return
+        if (binding.editAuthor.text.toString().trim() == creator.name) {
+            binding.editAuthor.setText(existing.optString("author").ifEmpty { creator.name })
+        }
         if (binding.editDescription.text.isNullOrBlank()) binding.editDescription.setText(existing.optString("description"))
         val tags = existing.optJSONArray("tags")?.let { array -> (0 until array.length()).map { array.optString(it) } }.orEmpty()
         val other = mutableListOf<String>()
@@ -151,10 +155,11 @@ class PostDialogFragment : DialogFragment() {
         }
         val stem = postStem(name)
         val existing = published["$stem.zip"]
-        if (existing != null && !existing.optString("author").equals(creator.name, ignoreCase = true)) {
+        if (existing != null && !existing.postedBy().equals(creator.name, ignoreCase = true)) {
             binding.editName.error = getString(R.string.dialog_post_file_taken, "$stem.zip")
             return
         }
+        val author = binding.editAuthor.text.toString().trim().ifEmpty { creator.name }
         val screen = binding.groupScreen.findViewById<RadioButton>(binding.groupScreen.checkedRadioButtonId)?.tag as String?
             ?: SCREENS[DEFAULT_SCREEN]
         val tags = ((0 until binding.tags.childCount).map { binding.tags.getChildAt(it) as CheckBox }
@@ -173,7 +178,7 @@ class PostDialogFragment : DialogFragment() {
                     .first { it is Backup.Completed || it is Backup.Error }
                 if (backup !is Backup.Completed || !zip.exists()) throw IllegalStateException(getString(R.string.dialog_post_zip_error))
 
-                creator.send(LibraryPost(stem, zip, name, binding.editDescription.text.toString().trim(), tags, screen))
+                creator.send(LibraryPost(stem, zip, name, author, binding.editDescription.text.toString().trim(), tags, screen))
                 Toast.makeText(requireContext(), getString(R.string.dialog_post_sent, name), Toast.LENGTH_LONG).show()
                 dismiss()
             } catch (ex: Exception) {

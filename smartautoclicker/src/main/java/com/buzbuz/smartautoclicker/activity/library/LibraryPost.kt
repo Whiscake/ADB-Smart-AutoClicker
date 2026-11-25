@@ -42,6 +42,7 @@ import javax.crypto.spec.SecretKeySpec
  * @param stem the file name of the config, without extension. The same name updates the config posted before.
  * @param zip the backup of the config.
  * @param name the name shown in the library.
+ * @param author the author shown in the library, the creator name unless another one is written.
  * @param description what the config does.
  * @param tags the tags of the config.
  * @param screen the resolution the config was made for, like 900x1600.
@@ -50,6 +51,7 @@ data class LibraryPost(
     val stem: String,
     val zip: File,
     val name: String,
+    val author: String,
     val description: String,
     val tags: List<String>,
     val screen: String,
@@ -67,7 +69,8 @@ suspend fun Creator.send(post: LibraryPost): String = withContext(Dispatchers.IO
     val info = (JSONObject()
         .put("name", post.name)
         .put("description", post.description)
-        .put("author", name)
+        .put("author", post.author)
+        .put("creator", name)
         .put("tags", JSONArray(post.tags))
         .put("screen", post.screen)
         .toString(2) + "\n").toByteArray(Charsets.UTF_8)
@@ -122,6 +125,12 @@ private fun Creator.push(action: String, file: String, message: String, files: M
     github("POST", "git/refs", JSONObject().put("ref", "refs/heads/$branch").put("sha", commit))
     return branch
 }
+
+/**
+ * @return the creator who posted a config of the library index, or its author for a config posted before the author
+ * could be changed.
+ */
+fun JSONObject.postedBy(): String = optString("creator").ifEmpty { optString("author") }
 
 /** @return the config file name for a [name]: letters, digits, spaces and - _ ( ) only. */
 fun postStem(name: String): String =

@@ -371,4 +371,6 @@
     <string name="tutorial_creator_text">For creators: post a config to the library, and see or remove the ones you posted.</string>
     <string name="dialog_creator_remove_failed">Not removed, try again</string>
 
+    <string name="dialog_post_author_hint">Author shown in the library</string>
+
 </resources>

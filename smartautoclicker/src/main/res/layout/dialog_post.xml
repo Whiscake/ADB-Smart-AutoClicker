@@ -37,6 +37,17 @@
             tools:text="@string/dialog_post_author"/>
 
         <EditText
+            android:id="@+id/edit_author"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/item_height"
+            android:layout_marginTop="@dimen/margin_vertical_small"
+            android:hint="@string/dialog_post_author_hint"
+            android:inputType="textPersonName"
+            android:maxLength="@integer/name_max_length"
+            android:importantForAutofill="no"/>
+
+        <EditText
             android:id="@+id/edit_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

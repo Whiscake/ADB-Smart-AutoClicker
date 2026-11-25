@@ -98,7 +98,7 @@ class CreatorDialogFragment : DialogFragment() {
                 withContext(Dispatchers.IO) {
                     val configs = JSONObject(URL(freshLibraryUrl()).fetchText()).getJSONArray("configs")
                     (0 until configs.length()).map { configs.getJSONObject(it) }
-                        .filter { it.optString("author").equals(creator.name, ignoreCase = true) }
+                        .filter { it.postedBy().equals(creator.name, ignoreCase = true) }
                         .sortedByDescending { it.optString("updated") }
                 }
             }

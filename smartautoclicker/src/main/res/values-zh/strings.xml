@@ -357,4 +357,6 @@
     <string name="tutorial_creator_text">创作者专用：将配置发布到配置库，查看或移除已发布的配置。</string>
     <string name="dialog_creator_remove_failed">未移除，请重试</string>
 
+    <string name="dialog_post_author_hint">配置库中显示的作者</string>
+
 </resources>
