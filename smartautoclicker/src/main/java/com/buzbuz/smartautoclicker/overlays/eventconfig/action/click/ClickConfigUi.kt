@@ -17,6 +17,7 @@
 package com.buzbuz.smartautoclicker.overlays.eventconfig.action.click
 
 import android.content.Context
+import android.graphics.PointF
 import android.text.Editable
 import android.view.View
 
@@ -31,6 +32,8 @@ import com.buzbuz.smartautoclicker.extensions.setLeftRightCompoundDrawables
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ClickSwipeSelectorMenu
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ClickTargetChoice
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.CoordinatesSelector
+import com.buzbuz.smartautoclicker.overlays.rng.setupActionLatency
+import com.buzbuz.smartautoclicker.overlays.rng.setupActionRng
 import com.buzbuz.smartautoclicker.overlays.utils.DurationInputFilter
 import com.buzbuz.smartautoclicker.overlays.utils.MultiChoiceDialog
 import com.buzbuz.smartautoclicker.overlays.utils.OnAfterTextChangedListener
@@ -61,11 +64,13 @@ fun IncludeClickConfigBinding.setupClickUi(
                         ClickTargetChoice.OnCondition -> clickModel.setClickOnCondition(true)
 
                         ClickTargetChoice.AtPosition -> {
+                            val current = clickModel.currentPosition()
                             clickModel.setClickOnCondition(false)
                             showSubOverlay(
                                 ClickSwipeSelectorMenu(
                                     context = context,
                                     selector = CoordinatesSelector.One(),
+                                    currentPositions = listOfNotNull(current),
                                     onCoordinatesSelected = { selector ->
                                         clickModel.setPosition((selector as CoordinatesSelector.One).coordinates!!)
                                     },
@@ -80,6 +85,16 @@ fun IncludeClickConfigBinding.setupClickUi(
         )
     }
     textClickPosition.setLeftRightCompoundDrawables(R.drawable.ic_click, R.drawable.ic_chevron)
+
+    actionRng.setupActionRng(
+        context = context,
+        isSwipe = false,
+        initial = clickModel.currentRng(),
+        positions = { clickModel.currentPosition()?.let { PointF(it) to null } },
+        onRngChanged = clickModel::setRng,
+        showSubOverlay = showSubOverlay,
+    )
+    actionLatency.setupActionLatency(context, clickModel.currentLatency(), clickModel::setLatency)
 
     editPressDuration.apply {
         setSelectAllOnFocus(true)

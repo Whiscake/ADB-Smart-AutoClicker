@@ -49,6 +49,10 @@ import kotlinx.serialization.Transient
  * @param toY [ActionType.SWIPE] only: the swipe end y coordinates. Null for others [ActionType].
  * @param swipeDuration [ActionType.SWIPE] only: the delay between the swipe start and end in milliseconds.
  *                      Null for others [ActionType].
+ * @param rng [ActionType.CLICK] and [ActionType.SWIPE] only: how the position is randomized. Null to use the global
+ *            settings, "off" to never randomize, otherwise the encoded area.
+ * @param latency [ActionType.CLICK] and [ActionType.SWIPE] only: the extra delay before the gesture. Null to use the
+ *                global settings, "off" for none, otherwise "min-max" in milliseconds.
  *
  * @param pauseDuration [ActionType.PAUSE] only: the duration of the pause in milliseconds.
  *
@@ -93,6 +97,11 @@ data class ActionEntity(
     @ColumnInfo(name = "toX") val toX: Int? = null,
     @ColumnInfo(name = "toY") val toY: Int? = null,
     @ColumnInfo(name = "swipeDuration") val swipeDuration: Long? = null,
+
+    // ActionType.CLICK and ActionType.SWIPE: position randomization, null to use the global settings
+    @ColumnInfo(name = "rng") val rng: String? = null,
+    // ActionType.CLICK and ActionType.SWIPE: extra delay before the gesture, null to use the global settings
+    @ColumnInfo(name = "latency") val latency: String? = null,
 
     // ActionType.PAUSE
     @ColumnInfo(name = "pauseDuration") val pauseDuration: Long? = null,

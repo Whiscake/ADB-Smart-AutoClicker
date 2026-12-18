@@ -59,6 +59,16 @@ class ClickSelectorView(context: Context) : View(context) {
     private val innerToPaint = Paint()
     /** Paint for the background of the circles. */
     private val backgroundPaint = Paint()
+    /** Paint drawing the outer circles of the [shadows]. */
+    private val outerShadowPaint = Paint()
+    /** Paint drawing the inner circles of the [shadows]. */
+    private val innerShadowPaint = Paint()
+    /** Paint drawing the line between the two points of a swipe, current and new. */
+    private val shadowLinePaint = Paint()
+    private val newLinePaint = Paint()
+
+    /** Positions the action had before this selection, drawn under the new ones. Empty for a new action. */
+    private var shadows: List<PointF> = emptyList()
 
     /** The circle radius. */
     private var outerRadius: Float = 0f
@@ -102,6 +112,26 @@ class ClickSelectorView(context: Context) : View(context) {
                 color = innerFromPaint.color
             }
 
+            outerShadowPaint.apply {
+                set(outerFromPaint)
+                alpha = SHADOW_ALPHA
+            }
+
+            innerShadowPaint.apply {
+                set(innerFromPaint)
+                alpha = SHADOW_ALPHA
+            }
+
+            shadowLinePaint.apply {
+                set(outerShadowPaint)
+                strokeWidth = thickness / 2
+            }
+
+            newLinePaint.apply {
+                set(outerToPaint)
+                strokeWidth = thickness / 2
+            }
+
             backgroundPaint.apply {
                 isAntiAlias = true
                 style = Paint.Style.STROKE
@@ -109,6 +139,17 @@ class ClickSelectorView(context: Context) : View(context) {
                 strokeWidth = backgroundCircleStroke
             }
         }
+    }
+
+    /**
+     * Show the positions the action has before this selection: they stay on screen in the first color, half
+     * transparent, while every new position is drawn in the second color.
+     *
+     * @param points the current positions, one for a click, two for a swipe.
+     */
+    fun setShadow(points: List<PointF>) {
+        shadows = points
+        invalidate()
     }
 
     /**
@@ -160,8 +201,15 @@ class ClickSelectorView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        position1?.let { drawSelectorCircle(canvas, it, outerFromPaint, innerFromPaint) }
-        position2?.let { drawSelectorCircle(canvas, it, outerToPaint, innerToPaint) }
+        if (shadows.size == 2) canvas.drawLine(shadows[0].x, shadows[0].y, shadows[1].x, shadows[1].y, shadowLinePaint)
+        shadows.forEach { drawSelectorCircle(canvas, it, outerShadowPaint, innerShadowPaint) }
+
+        val isMove = shadows.isNotEmpty()
+        val p1 = position1
+        val p2 = position2
+        if (isMove && p1 != null && p2 != null) canvas.drawLine(p1.x, p1.y, p2.x, p2.y, newLinePaint)
+        p1?.let { drawSelectorCircle(canvas, it, if (isMove) outerToPaint else outerFromPaint, innerFromPaint) }
+        p2?.let { drawSelectorCircle(canvas, it, outerToPaint, innerToPaint) }
     }
 
     /**
@@ -187,3 +235,5 @@ annotation class SelectionIndex
 const val FIRST = 1
 /** The user is selecting the second click. */
 const val SECOND = 2
+/** Opacity of the positions an action had before the selection. */
+private const val SHADOW_ALPHA = 130

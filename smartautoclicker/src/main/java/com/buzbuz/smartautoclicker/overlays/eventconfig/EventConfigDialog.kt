@@ -18,10 +18,13 @@ package com.buzbuz.smartautoclicker.overlays.eventconfig
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.PointF
 import android.text.Editable
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.SeekBar
+import android.widget.TextView
+import android.widget.Toast
 
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Lifecycle
@@ -31,8 +34,8 @@ import androidx.recyclerview.widget.ItemTouchHelper
 
 import com.buzbuz.smartautoclicker.R
 import com.buzbuz.smartautoclicker.baseui.dialog.OverlayDialogController
-import com.buzbuz.smartautoclicker.baseui.dialog.setCustomTitle
 import com.buzbuz.smartautoclicker.domain.AND
+import com.buzbuz.smartautoclicker.domain.Action
 import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MAX
 import com.buzbuz.smartautoclicker.domain.EVENT_LEVEL_MIN
@@ -45,6 +48,9 @@ import com.buzbuz.smartautoclicker.overlays.eventconfig.condition.ConditionSelec
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ActionConfigDialog
 import com.buzbuz.smartautoclicker.overlays.copy.actions.ActionCopyDialog
 import com.buzbuz.smartautoclicker.overlays.copy.conditions.ConditionCopyDialog
+import com.buzbuz.smartautoclicker.overlays.rng.PositionMarker
+import com.buzbuz.smartautoclicker.overlays.rng.RngOverlayContent
+import com.buzbuz.smartautoclicker.overlays.rng.RngOverlayMenu
 import com.buzbuz.smartautoclicker.overlays.utils.MultiChoiceDialog
 import com.buzbuz.smartautoclicker.overlays.utils.OnAfterTextChangedListener
 
@@ -119,11 +125,44 @@ class EventConfigDialog(
     override fun onCreateDialog(): AlertDialog.Builder {
         viewBinding = DialogEventConfigBinding.inflate(LayoutInflater.from(context))
 
+        val titleView = LayoutInflater.from(context).inflate(R.layout.view_dialog_title_eye, null)
+        titleView.findViewById<TextView>(android.R.id.title).setText(R.string.dialog_event_config_title)
+        titleView.findViewById<View>(R.id.btn_title_eye).setOnClickListener { showEventPositions() }
+
         return AlertDialog.Builder(context)
-            .setCustomTitle(R.layout.view_dialog_title, R.string.dialog_event_config_title)
+            .setCustomTitle(titleView)
             .setView(viewBinding.root)
             .setPositiveButton(android.R.string.ok, null)
             .setNegativeButton(android.R.string.cancel, null)
+    }
+
+    /** Show on the screen where the clicks and swipes of the event are, numbered as in the action list. */
+    private fun showEventPositions() {
+        val actions = viewModel?.actions?.value ?: return
+        val onCondition = mutableListOf<Int>()
+        val markers = actions.mapIndexedNotNull { index, action ->
+            when {
+                action is Action.Click && action.clickOnCondition -> {
+                    onCondition.add(index + 1)
+                    null
+                }
+                action is Action.Click && action.x != null && action.y != null ->
+                    PositionMarker(index + 1, PointF(action.x!!.toFloat(), action.y!!.toFloat()))
+                action is Action.Swipe && action.fromX != null && action.fromY != null
+                        && action.toX != null && action.toY != null -> PositionMarker(
+                    index + 1,
+                    PointF(action.fromX!!.toFloat(), action.fromY!!.toFloat()),
+                    PointF(action.toX!!.toFloat(), action.toY!!.toFloat()),
+                )
+                else -> null
+            }
+        }
+        showSubOverlay(RngOverlayMenu(context, RngOverlayContent.Positions(markers)), true)
+        if (onCondition.isNotEmpty()) {
+            val numbers = onCondition.joinToString(", ")
+            Toast.makeText(context, context.getString(R.string.event_positions_on_condition, numbers), Toast.LENGTH_LONG)
+                .show()
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")

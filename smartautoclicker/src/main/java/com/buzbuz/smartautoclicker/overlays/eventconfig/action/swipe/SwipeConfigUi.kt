@@ -17,6 +17,7 @@
 package com.buzbuz.smartautoclicker.overlays.eventconfig.action.swipe
 
 import android.content.Context
+import android.graphics.PointF
 import android.text.Editable
 import android.view.View
 
@@ -30,6 +31,8 @@ import com.buzbuz.smartautoclicker.databinding.IncludeSwipeConfigBinding
 import com.buzbuz.smartautoclicker.extensions.setLeftRightCompoundDrawables
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ClickSwipeSelectorMenu
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.CoordinatesSelector
+import com.buzbuz.smartautoclicker.overlays.rng.setupActionLatency
+import com.buzbuz.smartautoclicker.overlays.rng.setupActionRng
 import com.buzbuz.smartautoclicker.overlays.utils.DurationInputFilter
 import com.buzbuz.smartautoclicker.overlays.utils.OnAfterTextChangedListener
 
@@ -51,6 +54,7 @@ fun IncludeSwipeConfigBinding.setupSwipeUi(
             ClickSwipeSelectorMenu(
                 context = context,
                 selector = CoordinatesSelector.Two(),
+                currentPositions = swipeModel.currentPositions()?.toList() ?: emptyList(),
                 onCoordinatesSelected = { selector ->
                     (selector as CoordinatesSelector.Two).let {
                         swipeModel.setPositions(it.coordinates1!!, it.coordinates2!!)
@@ -61,6 +65,16 @@ fun IncludeSwipeConfigBinding.setupSwipeUi(
         )
     }
     textSwipePosition.setLeftRightCompoundDrawables(R.drawable.ic_swipe, R.drawable.ic_chevron)
+
+    actionRng.setupActionRng(
+        context = context,
+        isSwipe = true,
+        initial = swipeModel.currentRng(),
+        positions = { swipeModel.currentPositions()?.let { (from, to) -> PointF(from) to PointF(to) } },
+        onRngChanged = swipeModel::setRng,
+        showSubOverlay = showSubOverlay,
+    )
+    actionLatency.setupActionLatency(context, swipeModel.currentLatency(), swipeModel::setLatency)
 
     editSwipeDuration.apply {
         setSelectAllOnFocus(true)

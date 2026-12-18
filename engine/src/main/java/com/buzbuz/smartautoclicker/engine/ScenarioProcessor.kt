@@ -17,6 +17,7 @@
 package com.buzbuz.smartautoclicker.engine
 
 import android.graphics.Bitmap
+import android.graphics.Point
 import android.graphics.Rect
 import android.media.Image
 
@@ -29,7 +30,9 @@ import com.buzbuz.smartautoclicker.domain.EndCondition
 import com.buzbuz.smartautoclicker.domain.Event
 import com.buzbuz.smartautoclicker.domain.EXACT
 import com.buzbuz.smartautoclicker.domain.IN_AREA
+import com.buzbuz.smartautoclicker.domain.LatencySettings
 import com.buzbuz.smartautoclicker.domain.OR
+import com.buzbuz.smartautoclicker.domain.RngSettings
 import com.buzbuz.smartautoclicker.domain.WHOLE_SCREEN
 import com.buzbuz.smartautoclicker.domain.inCheckOrder
 
@@ -47,6 +50,9 @@ import kotlinx.coroutines.yield
  * @param endConditions the list of end conditions for the current scenario.
  * @param onEndConditionReached called when a end condition of the scenario have been reached.
  * @param debugEngine the engine for the debugging. Can be null if not required.
+ * @param rngSettings the global randomization of the click and swipe positions.
+ * @param screenSize the size of the screen, to keep the random positions on it.
+ * @param latencySettings the global extra delay before the clicks and swipes.
  */
 internal class ScenarioProcessor(
     private val imageDetector: ImageDetector,
@@ -60,12 +66,15 @@ internal class ScenarioProcessor(
     private val debugEngine: DebugEngine? = null,
     isAdbEnabled: () -> Boolean = { true },
     bridge: () -> Bridge = { Bridge(DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT, "") },
+    rngSettings: () -> RngSettings = { RngSettings() },
+    screenSize: () -> Point? = { null },
+    latencySettings: () -> LatencySettings = { LatencySettings() },
 ) {
 
     /** The events in the order they are checked. */
     private val events: List<Event> = events.inCheckOrder()
     /** Execute the detected event actions. */
-    private val actionExecutor = ActionExecutor(androidExecutor, isAdbEnabled, bridge)
+    private val actionExecutor = ActionExecutor(androidExecutor, isAdbEnabled, bridge, rngSettings, screenSize, latencySettings)
     /** Verifies the end conditions of a scenario. */
     private val endConditionVerifier = EndConditionVerifier(endConditions, endConditionOperator, onEndConditionReached)
 

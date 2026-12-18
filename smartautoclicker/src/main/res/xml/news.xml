@@ -18,6 +18,16 @@
 <!-- One version block per release, the newest first. Each block holds feature, fix, balance and debug entries. -->
 <news>
 
+    <version name="1.9.0">
+        <feature>Clicker RNG (Settings): clicks and swipes land at a random point around the chosen position, in a circle, square, rectangle or triangle of the size you set. Points gather toward the center, like a finger, or spread evenly</feature>
+        <feature>Clicker RNG for swipes: the area goes from the first point to the second, never shorter than the swipe; both points are drawn inside it or on its border, keeping a minimum length and a maximum change of direction</feature>
+        <feature>Clicker RNG on a detected condition can be turned off in Settings</feature>
+        <feature>Each click and swipe follows the global RNG, has its own (also an area drawn by hand around it) or none; Show the area draws where it can land. Nothing about RNG shows while it is off in Settings</feature>
+        <feature>Latency (Settings): a random extra delay before each click and swipe, between two values in milliseconds (5 to 10 by default); each click and swipe follows it, has its own range or none</feature>
+        <feature>Moving a click or a swipe shows its current position in green and the new one in blue</feature>
+        <feature>The eye at the top of an event shows on the screen where its clicks and swipes are, numbered as in the list</feature>
+    </version>
+
     <version name="1.8.1">
         <feature>Creators: Post has the author shown in the library, your creator name unless you write another one; the config stays yours to update and remove</feature>
     </version>

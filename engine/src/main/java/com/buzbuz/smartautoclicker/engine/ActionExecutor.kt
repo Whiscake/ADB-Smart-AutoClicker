@@ -26,6 +26,11 @@ import com.buzbuz.smartautoclicker.domain.Action
 import com.buzbuz.smartautoclicker.domain.Action.Click
 import com.buzbuz.smartautoclicker.domain.Action.Pause
 import com.buzbuz.smartautoclicker.domain.Action.Swipe
+import com.buzbuz.smartautoclicker.domain.ActionLatency
+import com.buzbuz.smartautoclicker.domain.ClickRandomizer
+import com.buzbuz.smartautoclicker.domain.LatencySettings
+import com.buzbuz.smartautoclicker.domain.RngPoint
+import com.buzbuz.smartautoclicker.domain.RngSettings
 import com.buzbuz.smartautoclicker.domain.putExtra
 
 import kotlinx.coroutines.CancellationException
@@ -44,11 +49,18 @@ import java.net.URLEncoder
  * Execute the actions of an event.
  *
  * @param androidExecutor the executor for the actions requiring an interaction with Android.
+ * @param rngSettings the global randomization of the click and swipe positions.
+ * @param screenSize the size of the screen, to keep the random positions on it.
+ * @param latencySettings the global extra delay before the clicks and swipes.
  */
 internal class ActionExecutor(
     private val androidExecutor: AndroidExecutor,
     private val isAdbEnabled: () -> Boolean = { true },
     private val bridge: () -> Bridge = { Bridge(DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT, "") },
+    private val rngSettings: () -> RngSettings = { RngSettings() },
+    private val screenSize: () -> Point? = { null },
+    private val latencySettings: () -> LatencySettings = { LatencySettings() },
+    private val randomizer: ClickRandomizer = ClickRandomizer(),
 ) {
 
     private val adbScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -81,19 +93,22 @@ internal class ActionExecutor(
      * @param click the click to be executed.
      */
     private suspend fun executeClick(click: Click, conditionPosition: Point?) {
+        waitLatency(click.latency)
         val clickPath = Path()
         val clickBuilder = GestureDescription.Builder()
 
-        if (click.clickOnCondition) {
-            conditionPosition?.let { conditionCenter ->
-                clickPath.moveTo(conditionCenter.x.toFloat(), conditionCenter.y.toFloat())
-            } ?: run {
+        val target = if (click.clickOnCondition) {
+            conditionPosition ?: run {
                 Log.w(TAG, "Can't click on position, there is no condition position")
                 return
             }
         } else {
-            clickPath.moveTo(click.x!!.toFloat(), click.y!!.toFloat())
+            Point(click.x!!, click.y!!)
         }
+        val position = rngSettings().areaFor(click.rng, click.clickOnCondition)
+            ?.let { area -> randomizer.click(target.x.toFloat(), target.y.toFloat(), area).onScreen() }
+            ?: RngPoint(target.x.toFloat(), target.y.toFloat())
+        clickPath.moveTo(position.x, position.y)
         clickBuilder.addStroke(GestureDescription.StrokeDescription(clickPath, 0, click.pressDuration!!))
 
         withContext(Dispatchers.Main) {
@@ -107,17 +122,35 @@ internal class ActionExecutor(
      * @param swipe the swipe to be executed.
      */
     private suspend fun executeSwipe(swipe: Swipe) {
+        waitLatency(swipe.latency)
         val swipePath = Path()
         val clickBuilder = GestureDescription.Builder()
 
-        swipePath.moveTo(swipe.fromX!!.toFloat(), swipe.fromY!!.toFloat())
-        swipePath.lineTo(swipe.toX!!.toFloat(), swipe.toY!!.toFloat())
+        val from = RngPoint(swipe.fromX!!.toFloat(), swipe.fromY!!.toFloat())
+        val to = RngPoint(swipe.toX!!.toFloat(), swipe.toY!!.toFloat())
+        val (start, end) = rngSettings().areaFor(swipe.rng)
+            ?.let { area -> randomizer.swipe(from.x, from.y, to.x, to.y, area) }
+            ?.let { (start, end) -> start.onScreen() to end.onScreen() }
+            ?: (from to to)
+        swipePath.moveTo(start.x, start.y)
+        swipePath.lineTo(end.x, end.y)
         clickBuilder.addStroke(GestureDescription.StrokeDescription(swipePath, 0, swipe.swipeDuration!!))
 
         withContext(Dispatchers.Main) {
             androidExecutor.executeGesture(clickBuilder.build())
         }
         delay(swipe.swipeDuration!!)
+    }
+
+    /** Wait the extra delay of a click or a swipe, if any. */
+    private suspend fun waitLatency(latency: ActionLatency) {
+        latencySettings().rangeFor(latency)?.let { range -> delay(range.draw()) }
+    }
+
+    /** @return this position moved inside the screen, if its size is known. */
+    private fun RngPoint.onScreen(): RngPoint {
+        val size = screenSize() ?: return RngPoint(x.coerceAtLeast(0f), y.coerceAtLeast(0f))
+        return RngPoint(x.coerceIn(0f, size.x - 1f), y.coerceIn(0f, size.y - 1f))
     }
 
     /**

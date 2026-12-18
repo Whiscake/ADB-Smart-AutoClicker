@@ -373,4 +373,46 @@
 
     <string name="dialog_post_author_hint">Author shown in the library</string>
 
+    <string name="dialog_settings_rng_title">Clicker RNG</string>
+    <string name="dialog_settings_rng_enabled">Clicker RNG: click and swipe at a random position around the chosen one</string>
+    <string name="dialog_settings_rng_on_condition">Also randomize the clicks on a detected condition</string>
+    <string name="rng_shape">Shape: %1$s</string>
+    <string name="rng_shape_title">Shape of the random area</string>
+    <string name="rng_shape_circle">Circle</string>
+    <string name="rng_shape_square">Square</string>
+    <string name="rng_shape_rectangle">Rectangle</string>
+    <string name="rng_shape_triangle">Triangle</string>
+    <string name="rng_shape_drawn">Drawn by hand</string>
+    <string name="rng_size_diameter">Diameter (px)</string>
+    <string name="rng_size_side">Side (px)</string>
+    <string name="rng_size_width">Width (px)</string>
+    <string name="rng_size_height">Height (px)</string>
+    <string name="rng_distribution_title">Spread</string>
+    <string name="rng_distribution_center">Toward the center</string>
+    <string name="rng_distribution_uniform">Uniform</string>
+    <string name="rng_swipe_title">Swipe</string>
+    <string name="rng_swipe_hint">The area goes from the first point to the second and is never shorter than the swipe.</string>
+    <string name="rng_swipe_inside">Points inside the area</string>
+    <string name="rng_swipe_edge">Points on the border</string>
+    <string name="rng_swipe_margin">Extra length (px)</string>
+    <string name="rng_swipe_min_length">Shortest swipe (%)</string>
+    <string name="rng_swipe_max_angle">Max direction change (°)</string>
+    <string name="rng_draw">Draw the area</string>
+    <string name="rng_draw_none">No area drawn yet</string>
+    <string name="rng_draw_done">Area drawn (%1$d points)</string>
+    <string name="rng_show">Show the area</string>
+    <string name="rng_action_title">Position RNG</string>
+    <string name="rng_action_global">Global</string>
+    <string name="rng_action_custom">Custom</string>
+    <string name="rng_action_off">Off</string>
+    <string name="toast_rng_draw">Draw the area around the marker, then confirm</string>
+    <string name="toast_rng_preview">The dots show where the clicks can fall. Confirm or cancel to close.</string>
+    <string name="toast_event_positions">Positions of the event\'s clicks and swipes. Confirm or cancel to close.</string>
+    <string name="event_positions_on_condition">On condition: %1$s</string>
+    <string name="content_desc_event_positions">Show the positions of the event\'s clicks</string>
+    <string name="dialog_settings_latency_title">Latency</string>
+    <string name="dialog_settings_latency_enabled">Latency: wait a random extra delay before each click and swipe</string>
+    <string name="latency_min">From (ms)</string>
+    <string name="latency_max">To (ms)</string>
+    <string name="latency_action_title">Latency</string>
 </resources>

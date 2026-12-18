@@ -20,6 +20,8 @@ import android.content.SharedPreferences
 import android.graphics.Point
 
 import com.buzbuz.smartautoclicker.domain.Action
+import com.buzbuz.smartautoclicker.domain.ActionLatency
+import com.buzbuz.smartautoclicker.domain.ActionRng
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ActionModel
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.isValidDuration
 import com.buzbuz.smartautoclicker.overlays.utils.putSwipeDurationConfig
@@ -76,6 +78,39 @@ class SwipeConfigModel(
                 null to null
             }
         }
+
+    /** The current start and end positions of the swipe, null if it has none yet. */
+    fun currentPositions(): Pair<Point, Point>? = (configuredAction.value as? Action.Swipe)?.let { swipe ->
+        if (swipe.fromX != null && swipe.fromY != null && swipe.toX != null && swipe.toY != null) {
+            Point(swipe.fromX!!, swipe.fromY!!) to Point(swipe.toX!!, swipe.toY!!)
+        } else {
+            null
+        }
+    }
+
+    /** The extra delay of the swipe when the dialog opens. */
+    fun currentLatency(): ActionLatency = (configuredAction.value as? Action.Swipe)?.latency ?: ActionLatency.Global
+
+    /** Set the extra delay of the swipe. */
+    fun setLatency(latency: ActionLatency) {
+        (configuredAction.value as Action.Swipe).let { swipe ->
+            viewModelScope.launch {
+                configuredAction.value = swipe.copy(latency = latency)
+            }
+        }
+    }
+
+    /** The position randomization of the swipe when the dialog opens. */
+    fun currentRng(): ActionRng = (configuredAction.value as? Action.Swipe)?.rng ?: ActionRng.Global
+
+    /** Set the position randomization of the swipe. */
+    fun setRng(rng: ActionRng) {
+        (configuredAction.value as Action.Swipe).let { swipe ->
+            viewModelScope.launch {
+                configuredAction.value = swipe.copy(rng = rng)
+            }
+        }
+    }
 
     /**
      * Set the start and end positions of the swipe.

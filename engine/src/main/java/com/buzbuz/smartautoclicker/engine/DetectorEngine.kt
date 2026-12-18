@@ -300,6 +300,9 @@ class DetectorEngine(context: Context) {
                 debugEngine = if (debugMode) debugEngine else null,
                 isAdbEnabled = appContext::isAdbEnabled,
                 bridge = appContext::bridge,
+                rngSettings = appContext::rngSettings,
+                screenSize = { screenMetrics.screenSize },
+                latencySettings = appContext::latencySettings,
             )
 
             processLatestImage(scenarioProcessor)

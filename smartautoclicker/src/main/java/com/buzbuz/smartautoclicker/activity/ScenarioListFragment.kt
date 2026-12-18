@@ -86,10 +86,22 @@ import com.buzbuz.smartautoclicker.baseui.menu.setMenuCompact
 import com.buzbuz.smartautoclicker.baseui.menu.setMenuScale
 import com.buzbuz.smartautoclicker.overlays.utils.hideSecret
 import com.buzbuz.smartautoclicker.domain.Scenario
+import com.buzbuz.smartautoclicker.domain.LatencySettings
+import com.buzbuz.smartautoclicker.domain.RngSettings
+import com.buzbuz.smartautoclicker.domain.RngShape
+import com.buzbuz.smartautoclicker.overlays.rng.GLOBAL_RNG_SHAPES
+import com.buzbuz.smartautoclicker.overlays.rng.RngAreaEditor
+import com.buzbuz.smartautoclicker.overlays.rng.bindLatencyRange
+import com.buzbuz.smartautoclicker.overlays.rng.readLatencyRange
+import com.buzbuz.smartautoclicker.overlays.rng.title
 import com.buzbuz.smartautoclicker.engine.Bridge
 import com.buzbuz.smartautoclicker.engine.DEFAULT_BRIDGE_HOST
 import com.buzbuz.smartautoclicker.engine.DEFAULT_BRIDGE_PORT
 import com.buzbuz.smartautoclicker.engine.bridge
+import com.buzbuz.smartautoclicker.engine.latencySettings
+import com.buzbuz.smartautoclicker.engine.rngSettings
+import com.buzbuz.smartautoclicker.engine.setLatencySettings
+import com.buzbuz.smartautoclicker.engine.setRngSettings
 import com.buzbuz.smartautoclicker.engine.isAdbEnabled
 import com.buzbuz.smartautoclicker.engine.setAdbEnabled
 import com.buzbuz.smartautoclicker.engine.setBridge
@@ -407,6 +419,27 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
         binding.textCreator.text = context.creator()?.let { getString(R.string.dialog_settings_creator_valid, it.name) }
             ?: getString(R.string.dialog_settings_creator_none)
         binding.checkCreatorMode.isChecked = context.isCreatorModeOn()
+        val rng = context.rngSettings()
+        val rngEditor = RngAreaEditor(
+            binding = binding.settingsRngArea,
+            isSwipe = true,
+            shapes = GLOBAL_RNG_SHAPES,
+            chooseShape = { current, onChosen -> showRngShapeDialog(current, onChosen) },
+        )
+        rngEditor.show(rng.area)
+        binding.checkRngEnabled.setOnCheckedChangeListener { _, checked ->
+            binding.layoutRng.visibility = if (checked) View.VISIBLE else View.GONE
+        }
+        binding.checkRngEnabled.isChecked = rng.enabled
+        binding.layoutRng.visibility = if (rng.enabled) View.VISIBLE else View.GONE
+        binding.checkRngOnCondition.isChecked = rng.onCondition
+        val latency = context.latencySettings()
+        binding.settingsLatencyRange.bindLatencyRange(latency.range)
+        binding.checkLatencyEnabled.setOnCheckedChangeListener { _, checked ->
+            binding.settingsLatencyRange.root.visibility = if (checked) View.VISIBLE else View.GONE
+        }
+        binding.checkLatencyEnabled.isChecked = latency.enabled
+        binding.settingsLatencyRange.root.visibility = if (latency.enabled) View.VISIBLE else View.GONE
         val dialog = AlertDialog.Builder(context)
             .setCustomTitle(R.layout.view_dialog_title, R.string.dialog_settings_title)
             .setView(binding.root)
@@ -434,12 +467,39 @@ class ScenarioListFragment : Fragment(), PermissionsDialogFragment.PermissionDia
                 RemoteStatus.setNotificationsEnabled(context, binding.checkNotifications.isChecked)
                 context.setCreatorCode(code)
                 context.setCreatorModeOn(binding.checkCreatorMode.isChecked)
+                context.setLatencySettings(
+                    LatencySettings(
+                        enabled = binding.checkLatencyEnabled.isChecked,
+                        range = binding.settingsLatencyRange.readLatencyRange(latency.range),
+                    )
+                )
+                context.setRngSettings(
+                    RngSettings(
+                        enabled = binding.checkRngEnabled.isChecked,
+                        onCondition = binding.checkRngOnCondition.isChecked,
+                        area = rngEditor.area,
+                    )
+                )
                 lastMenuState?.let(::updateMenu)
                 if (binding.checkNotifications.isChecked) checkRemote()
                 dialog.dismiss()
             }
         }
         showDialog(dialog)
+    }
+
+    private fun showRngShapeDialog(current: RngShape, onChosen: (RngShape) -> Unit) {
+        AlertDialog.Builder(requireContext())
+            .setCustomTitle(R.layout.view_dialog_title, R.string.rng_shape_title)
+            .setSingleChoiceItems(
+                GLOBAL_RNG_SHAPES.map { getString(it.title()) }.toTypedArray(),
+                GLOBAL_RNG_SHAPES.indexOf(current),
+            ) { dialog, index ->
+                onChosen(GLOBAL_RNG_SHAPES[index])
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showMediaProjectionWarning() {

@@ -20,6 +20,8 @@ import android.content.SharedPreferences
 import android.graphics.Point
 
 import com.buzbuz.smartautoclicker.domain.Action
+import com.buzbuz.smartautoclicker.domain.ActionLatency
+import com.buzbuz.smartautoclicker.domain.ActionRng
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.ActionModel
 import com.buzbuz.smartautoclicker.overlays.eventconfig.action.isValidDuration
 import com.buzbuz.smartautoclicker.overlays.utils.putClickPressDurationConfig
@@ -80,6 +82,35 @@ class ClickConfigModel(
         .map { click ->
             click.clickOnCondition
         }
+
+    /** The current position of the click, null if it has none yet or it clicks on the condition. */
+    fun currentPosition(): Point? = (configuredAction.value as? Action.Click)?.let { click ->
+        if (!click.clickOnCondition && click.x != null && click.y != null) Point(click.x!!, click.y!!) else null
+    }
+
+    /** The extra delay of the click when the dialog opens. */
+    fun currentLatency(): ActionLatency = (configuredAction.value as? Action.Click)?.latency ?: ActionLatency.Global
+
+    /** Set the extra delay of the click. */
+    fun setLatency(latency: ActionLatency) {
+        (configuredAction.value as Action.Click).let { click ->
+            viewModelScope.launch {
+                configuredAction.value = click.copy(latency = latency)
+            }
+        }
+    }
+
+    /** The position randomization of the click when the dialog opens. */
+    fun currentRng(): ActionRng = (configuredAction.value as? Action.Click)?.rng ?: ActionRng.Global
+
+    /** Set the position randomization of the click. */
+    fun setRng(rng: ActionRng) {
+        (configuredAction.value as Action.Click).let { click ->
+            viewModelScope.launch {
+                configuredAction.value = click.copy(rng = rng)
+            }
+        }
+    }
 
     /**
      * Set if this click should be made on the detected condition.

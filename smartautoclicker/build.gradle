@@ -35,8 +35,8 @@ android {
         applicationId "com.puni.smartautoclicker"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.compileSdkVersion
-        versionCode 22
-        versionName "1.8.1"
+        versionCode 23
+        versionName "1.9.0"
 
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }

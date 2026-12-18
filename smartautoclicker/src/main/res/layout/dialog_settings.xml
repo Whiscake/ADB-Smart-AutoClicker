@@ -94,6 +94,54 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_vertical_default"
+            android:text="@string/dialog_settings_rng_title"
+            style="@style/HeaderTitle"/>
+
+        <CheckBox
+            android:id="@+id/check_rng_enabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_settings_rng_enabled" />
+
+        <LinearLayout
+            android:id="@+id/layout_rng"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/check_rng_on_condition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dialog_settings_rng_on_condition" />
+
+            <include
+                android:id="@+id/settings_rng_area"
+                layout="@layout/include_rng_area" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_vertical_default"
+            android:text="@string/dialog_settings_latency_title"
+            style="@style/HeaderTitle"/>
+
+        <CheckBox
+            android:id="@+id/check_latency_enabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_settings_latency_enabled" />
+
+        <include
+            android:id="@+id/settings_latency_range"
+            layout="@layout/include_latency_range" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_vertical_default"
             android:text="@string/dialog_settings_menu_title"
             style="@style/HeaderTitle"/>
 

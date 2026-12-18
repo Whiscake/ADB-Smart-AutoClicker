@@ -50,6 +50,9 @@ sealed class Action {
      * @param pressDuration the duration between the click down and up in milliseconds.
      * @param x the x position of the click.
      * @param y the y position of the click.
+     * @param clickOnCondition true to click on the detected condition instead of [x] and [y].
+     * @param rng how the position of this click is randomized.
+     * @param latency the extra delay added before this click.
      */
     data class Click(
         override var id: Long = 0,
@@ -59,6 +62,8 @@ sealed class Action {
         var x: Int? = null,
         var y: Int? = null,
         var clickOnCondition: Boolean,
+        var rng: ActionRng = ActionRng.Global,
+        var latency: ActionLatency = ActionLatency.Global,
     ) : Action() {
 
         override fun isComplete(): Boolean =
@@ -77,6 +82,8 @@ sealed class Action {
                     x = x,
                     y = y,
                     clickOnCondition = clickOnCondition,
+                    rng = rng.encode(),
+                    latency = latency.encode(),
                 ),
                 intentExtras = emptyList(),
             )
@@ -101,6 +108,8 @@ sealed class Action {
      * @param fromY the y position of the swipe start.
      * @param toX the x position of the swipe end.
      * @param toY the y position of the swipe end.
+     * @param rng how the positions of this swipe are randomized.
+     * @param latency the extra delay added before this swipe.
      */
     data class Swipe(
         override var id: Long = 0,
@@ -111,6 +120,8 @@ sealed class Action {
         var fromY: Int? = null,
         var toX: Int? = null,
         var toY: Int? = null,
+        var rng: ActionRng = ActionRng.Global,
+        var latency: ActionLatency = ActionLatency.Global,
     ) : Action() {
 
         override fun isComplete(): Boolean =
@@ -131,6 +142,8 @@ sealed class Action {
                     fromY = fromY,
                     toX = toX,
                     toY = toY,
+                    rng = rng.encode(),
+                    latency = latency.encode(),
                 ),
                 intentExtras = emptyList(),
             )
@@ -298,12 +311,14 @@ internal fun CompleteActionEntity.toAction(): Action {
     return when (action.type) {
         ActionType.CLICK -> Action.Click(
             action.id, action.eventId, action.name, action.pressDuration!!,
-            action.x, action.y, action.clickOnCondition!!
+            action.x, action.y, action.clickOnCondition!!, ActionRng.decode(action.rng),
+            ActionLatency.decode(action.latency),
         )
 
         ActionType.SWIPE -> Action.Swipe(
             action.id, action.eventId, action.name, action.swipeDuration!!,
-            action.fromX!!, action.fromY!!, action.toX!!, action.toY!!
+            action.fromX!!, action.fromY!!, action.toX!!, action.toY!!, ActionRng.decode(action.rng),
+            ActionLatency.decode(action.latency),
         )
 
         ActionType.PAUSE -> Action.Pause(

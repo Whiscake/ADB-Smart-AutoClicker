@@ -19,6 +19,7 @@ package com.buzbuz.smartautoclicker.overlays.eventconfig.action
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Point
+import android.graphics.PointF
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.Toast
@@ -40,11 +41,14 @@ import com.buzbuz.smartautoclicker.baseui.menu.overlayviews.SelectionIndex
  *
  * @param context the Android Context for the overlay menu shown by this controller.
  * @param selector the count of coordinates this overlay offers to select.
+ * @param currentPositions the positions the action has before this selection, shown as a shadow. Empty for a new
+ * action.
  * @param onCoordinatesSelected listener on the type of click and area(s) to user have selected.
  */
 class ClickSwipeSelectorMenu(
     context: Context,
     private val selector: CoordinatesSelector,
+    private val currentPositions: List<Point> = emptyList(),
     private val onCoordinatesSelected: (CoordinatesSelector) -> Unit
 ) : OverlayMenuController(context) {
 
@@ -54,6 +58,7 @@ class ClickSwipeSelectorMenu(
         onTouchListener = {
             setMenuItemViewEnabled(R.id.btn_confirm, true, true)
         }
+        setShadow(currentPositions.map { PointF(it) })
     }
 
     override fun onCreateMenu(layoutInflater: LayoutInflater): ViewGroup =

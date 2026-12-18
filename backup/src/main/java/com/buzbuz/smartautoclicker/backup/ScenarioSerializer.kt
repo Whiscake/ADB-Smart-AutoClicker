@@ -299,6 +299,8 @@ internal class ScenarioSerializer {
             x = x,
             y = y,
             pressDuration = getLong("pressDuration")?.coerceAtLeast(0) ?: DEFAULT_CLICK_DURATION,
+            rng = getString("rng"),
+            latency = getString("latency"),
         )
     }
 
@@ -324,6 +326,8 @@ internal class ScenarioSerializer {
             toX = toX,
             toY = toY,
             swipeDuration = getLong("swipeDuration")?.coerceAtLeast(0) ?: DEFAULT_SWIPE_DURATION,
+            rng = getString("rng"),
+            latency = getString("latency"),
         )
     }
 

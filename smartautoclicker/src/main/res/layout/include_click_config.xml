@@ -88,4 +88,12 @@
 
     </androidx.cardview.widget.CardView>
 
+    <include
+        android:id="@+id/action_rng"
+        layout="@layout/include_action_rng" />
+
+    <include
+        android:id="@+id/action_latency"
+        layout="@layout/include_action_latency" />
+
 </LinearLayout>
